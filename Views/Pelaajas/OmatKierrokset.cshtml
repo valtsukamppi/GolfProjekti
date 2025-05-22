@@ -1,0 +1,133 @@
+﻿@model GolfProjekti.ViewModel.KierrosIndexViewModel
+
+@{   
+    ViewBag.Title = "OmatKierrokset";
+}
+<br />
+<h2 class="omattiedot-otsikko">OmatKierrokset</h2>
+
+
+<div id="filterContainer" class="card mb-3">
+    <div class="card-header">
+        @* Suodattimien toggle-linkki *@
+        <a id="filterToggle" href="#" class="text-decoration-none">
+            Suodattimet <i class="fas fa-filter"></i>
+        </a>
+    </div>
+    <div class="card-body" id="filterBody" style="display: none;">
+        @* Suodatinlomakkeen aloitus *@
+        @using (Html.BeginForm("OmatKierrokset", "Pelaajas", FormMethod.Get))
+        {
+            @* Lomakkeen rivi *@
+            <div class="gt-form-row">
+                @* Golfkentän valinta *@
+                <div class="gt-form-group gt-col-md-4">
+                    @Html.Label("Golfkenttä", new { @class = "col-form-label" })
+                    @Html.DropDownList("golfkenttaId", ViewBag.Golfkentat as SelectList, "Kaikki kentät", new { @class = "form-control" })
+                </div>
+                @* Pelipäivän valinta *@
+                <div class="gt-form-group gt-col-md-4">
+                    @Html.Label("Pelipäivä", new { @class = "col-form-label" })
+                    <input type="date" name="pelipaiva" class="form-control" value="@ViewBag.Pelipaiva" />
+                </div>
+            </div>
+            @* Lähetä- ja Tyhjennä-painikkeet *@
+            <button type="submit" class="btn gt-btn-green">Hae</button>
+            <a href="@Url.Action("OmatKierrokset", "Pelaajas")" class="btn gt-btn-secondary">Tyhjennä</a>
+
+        }
+    </div>
+</div>
+@* Ilmoitus parhaasta kierroksesta, jos sellainen on *@
+@if (Model.PieninYhteistulos.HasValue)
+{
+    <div class="alert alert-success">
+        Paras kierros: @Html.ActionLink(Model.PieninYhteistulos.ToString(), "KierrosDetails", new { id = Model.ParasKierrosId })
+    </div>
+}
+
+@* Kierrosten taulukko *@
+<div class="table-responsive">
+    <table class="table kentta-arvostelu-taulukko">
+        <thead class="kentta-taulukko-otsikko">
+            <tr>
+                <th>Pelipaivamaara</th>
+                <th>Golfkenttä</th>
+                <th>Pelaaja</th>
+                <th>Yhteistulos</th>
+                <th></th>
+
+            </tr>
+        </thead>
+        <tbody class="kentta-taulukko-runko">
+            @* Kierrosten läpikäynti *@
+            @foreach (var item in Model.Kierrokset)
+            {
+                <tr>
+                    <td>@Html.DisplayFor(modelItem => item.Pelipaiva)</td>                    
+                    <td>@Html.DisplayFor(modelItem => item.Golfkentta)</td>                   
+                    <td>@Html.DisplayFor(modelItem => item.PelaajaNimi)</td>                   
+                    <td>@Html.DisplayFor(modelItem => item.Yhteistulos)</td>
+                    <td>
+                        @Html.ActionLink("Lisätiedot", "KierrosDetails", new { id = item.KierrosID }) |
+                        @Html.ActionLink("Poista", "Poista", new { id = item.KierrosID })
+
+                    </td>
+
+                </tr>
+            }
+
+    </table>
+    @* Sivutusnavigointi *@
+    <nav aria-label="Sivutus">
+        <ul class="pagination justify-content-center">
+            @* Edellinen-linkki, jos ei olla ensimmäisellä sivulla *@
+            @if (Model.NykyinenSivu > 1)
+            {
+                <li class="page-item">
+                    <a class="page-link" href="@Url.Action("OmatKierrokset", new {
+                    sivu = Model.NykyinenSivu - 1,
+                    golfkenttaId = Model.ValittuGolfkenttaId,
+                    pelipaiva = Model.ValittuPelipaiva?.ToString("yyyy-MM-dd")
+                    })">Edellinen</a>
+                </li>
+            }
+
+            @* Sivunumerolinkit *@
+            @for (int i = 1; i <= Model.SivujaYhteensa; i++)
+            {
+                <li class="page-item @(i == Model.NykyinenSivu ? "active" : "")">
+                    <a class="page-link" href="@Url.Action("OmatKierrokset", new {
+                    sivu = i,
+                    golfkenttaId = Model.ValittuGolfkenttaId,
+                    pelipaiva = Model.ValittuPelipaiva?.ToString("yyyy-MM-dd")
+                    })">@i</a>
+                </li>
+            }
+
+            @* Seuraava-linkki, jos ei olla viimeisellä sivulla *@
+            @if (Model.NykyinenSivu < Model.SivujaYhteensa)
+            {
+                <li class="page-item">
+                    <a class="page-link" href="@Url.Action("OmatKierrokset", new {
+                    sivu = Model.NykyinenSivu + 1,
+                    golfkenttaId = Model.ValittuGolfkenttaId,
+                    pelipaiva = Model.ValittuPelipaiva?.ToString("yyyy-MM-dd")
+                    })">Seuraava</a>
+                </li>
+            }
+        </ul>
+    </nav>
+</div>
+@* Takaisin-linkki Pelaajas-sivulle *@
+<a href="@Url.Action("Index", "Pelaajas")" class="btn btn-danger">Takaisin</a>
+@section scripts {
+    <script>
+            @* jQuery-koodi suodattimien toggle-toiminnallisuudelle *@
+            $('#filterToggle').click(function (e) {
+                e.preventDefault();
+                $('#filterBody').slideToggle();
+            });
+
+    </script>
+}

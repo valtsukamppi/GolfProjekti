@@ -1,0 +1,130 @@
+﻿@model IEnumerable<GolfProjekti.ViewModel.GolfkenttaArvosteluViewModel>
+
+@{ 
+    ViewBag.Title = "Index";
+}
+<br />
+<h2 class="omattiedot-otsikko">Golfkentät</h2>
+
+<p>
+    @* Linkki uuden golfkentän luomiseen *@
+    @Html.ActionLink("Luo uusi golfkenttä", "Create", "Golfkentta", null, new { @class = "btn btn-primary" })
+</p>
+@* Kortti, jossa näytetään top 3 golfkenttää *@
+<div class="hyva-tiedot-kortti">
+    <h3>Top 3 golfkenttää</h3>
+    <div class="d-flex flex-wrap justify-content-between mb-4">
+        @* Käy läpi top 3 golfkenttää *@
+        @foreach (var item in (List<GolfProjekti.ViewModel.TopArvosteluViewModel>)ViewBag.TopArvostelut)
+        {
+            @* Yksittäisen golfkentän tiedot *@
+            <div class="golf-top-golfkentta-item" style="width: 32%; margin-bottom: 10px;">
+                <div>
+                    @* Näyttää golfkentän nimen, keskiarvon ja arvostelujen määrän *@
+                    @item.Golfkentta.Nimi - @String.Format("{0:0.0}", item.Keskiarvo) tähteä (@item.Arvosteluja arvostelua)
+                </div>
+                @* Linkki golfkentän arvosteluihin *@
+                <a href="@Url.Action("Arvostelut", "Golfkentta", new { id = item.Golfkentta.GolfkenttaID })" class="btn btn-sm golf-btn-outline-info">
+                    Näytä arvostelut
+                </a>
+            </div>
+        }
+    </div>
+</div>
+@* Kortti, jossa näytetään kaikki golfkentät *@
+<div class="hyva-tiedot-kortti">
+    <h3>Kaikki golfkentät</h3>
+    @* Suodatinkontti *@
+    <div id="filterContainer" class="card mb-3">
+        <div class="card-header">
+            @* Suodatinlinkki *@
+            <a id="filterToggle" href="#" class="text-decoration-none">
+                Suodattimet <i class="fas fa-filter"></i>
+            </a>
+        </div>
+        @* Suodatinosan sisältö *@
+        <div class="card-body" id="filterBody" style="display: none;">
+            @* Suodatinlomake *@
+            @using (Html.BeginForm("Index", "Golfkentta", FormMethod.Get))
+            {
+                <div class="golf-form-row">
+                    @* Golfkentän pudotusvalikko *@
+                    <div class="golf-form-group golf-col-md-4">
+                        @Html.Label("Golfkenttä", new { @class = "col-form-label" })
+                        @Html.DropDownList("golfkenttaId", ViewBag.Golfkentat as SelectList, "Kaikki kentät", new { @class = "form-control" })
+                    </div>
+                </div>
+                @* Hakupainike *@
+                <button type="submit" class="btn golf-btn-green">Hae</button>
+                @* Linkki haun tyhjentämiseen *@
+                @Html.ActionLink("Tyhjennä haku", "Index", null, new { @class = "btn golf-btn-secondary" })
+
+            }
+        </div>
+    </div>
+    @* Golfkenttien listaus *@
+    <div class="container">
+        <div class="row">
+            @* Käy läpi kaikki golfkentät *@
+            @foreach (var item in Model)
+            {
+                @* Yksittäisen golfkentän kortti *@
+                <div class="col-md-4">
+                    <div class="card golf-golfkentta-card">
+                        <div class="card-body">
+                            @* Näyttää golfkentän nimen *@
+                            <h5 class="card-title golf-golfkentta-nimi">@item.Golfkentta.Nimi</h5>
+                            @* Näyttää golfkentän sijainnin *@
+                            <p class="card-text golf-golfkentta-sijainti">Sijainti: @item.Golfkentta.Sijainti</p>
+                            @* Näyttää golfkentän arvostelun keskiarvon *@
+                            <p class="card-text golf-golfkentta-arvostelu">
+                                Arvostelu keskiarvo:
+                                @* Tarkistaa onko keskiarvo olemassa *@
+                                @if (item.Keskiarvo.HasValue)
+                                {
+                                    @* Näyttää keskiarvon yhden desimaalin tarkkuudella *@
+                                    @($"{item.Keskiarvo.Value:F1} / 5")
+                                }
+                                else
+                                {
+                                    @* Jos keskiarvoa ei ole, näytetään "Ei vielä arvosteluja" *@
+                                    <em>Ei vielä arvosteluja</em>
+                                }
+                            </p>
+                            @* Linkki näyttää golfkentän kartalla *@
+                            <a href="#" class="btn golf-btn-map" onclick="showGoogleMapsConfirmation('@item.Golfkentta.GoogleMapsUrl'); return false;">Kartalla</a>
+                            @* Linkki golfkentän arvosteluun *@
+                            @Html.ActionLink("Arvostele", "Arvostele", new { id = item.Golfkentta.GolfkenttaID }, new { @class = "golf-link-arvostele" })
+                            @Html.Raw(" | ")
+                            @* Linkki golfkentän arvosteluihin *@
+                            @Html.ActionLink("Arvostelut", "Arvostelut", new { id = item.Golfkentta.GolfkenttaID }, new { @class = "golf-link-arvostelut" })
+                            @Html.Raw(" | ")
+                            @* Linkki golfkentän tietoihin *@
+                            @Html.ActionLink("Info", "Info", new { id = item.Golfkentta.GolfkenttaID }, new { @class = "golf-link-info" })
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+@* JavaScript-osio *@
+@section scripts {
+    <script>
+        @* Funktio näyttää Google Maps -vahvistusikkunan *@
+        function showGoogleMapsConfirmation(url) {
+            @* Näyttää vahvistusikkunan *@
+            if (confirm("Siirrytään Google Mapsiin?")) {
+                @* Jos käyttäjä painaa OK, avaa Google Maps uuteen ikkunaan *@
+                window.open(url, '_blank');
+            }
+        }
+        @* Event listener suodatinlinkin klikkaukselle *@
+        $('#filterToggle').click(function (e) {
+            @* Estää linkin oletusarvoisen toiminnan *@
+            e.preventDefault();
+            @* Toggleaa suodatinosan näkyvyyden *@
+            $('#filterBody').slideToggle();
+        });
+    </script>
+}

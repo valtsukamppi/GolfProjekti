@@ -1,0 +1,166 @@
+﻿@model GolfProjekti.ViewModel.SyotaNormaaliTulosViewModel
+@{    
+    ViewBag.Title = "SyotaNormaaliTulos";
+}
+
+<br />
+<h2 class="omattiedot-otsikko">Syötä tulokset reikien mukaan</h2>
+
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+
+    @* Näytetään virheet yleisesti, jos ModelState ei ole validi *@
+    if (!ViewData.ModelState.IsValid)
+    {
+        <div class="alert alert-danger">
+            @Html.ValidationSummary()
+        </div>
+    }
+    @* Näytetään yhteistulos ja ero par-tulokseen *@
+    <div class="alert alert-info">
+        <strong>Yhteistulos:</strong> <span id="yhteistulos">0</span>
+        <strong>Yli/Alle Parin:</strong> <span id="pariero">0</span>
+    </div>
+
+    <div class="row">
+        <div class="col-md-6">
+            @* Reikien 1-9 taulukko *@
+            <h4>Reiät 1–9</h4>
+            <table class="kierros-table table table-bordered">
+                <thead class="kierros-thead-light">
+                    <tr>
+                        @* Reikä sarake *@
+                        <th>Reikä</th>
+                        @* Par sarake *@
+                        <th>Par</th>
+                        @* Lyönnit sarake *@
+                        <th>Lyönnit</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @* Loopataan reiät 1-9 *@
+                    @for (int i = 0; i < 9; i++)
+                    {
+                        <tr>
+                            @* Reiän numero ja piilokentät reiän tiedoille *@
+                            <td>
+                                @Html.DisplayFor(m => Model.Reikatulokset[i].ReikaNumero)
+                                @Html.HiddenFor(m => Model.Reikatulokset[i].ReikaID)
+                                @Html.HiddenFor(m => Model.Reikatulokset[i].ReikaNumero)
+                                @Html.HiddenFor(m => Model.Reikatulokset[i].Par)
+                            </td>
+                            @* Näytetään par-luku *@
+                            <td>@Html.DisplayFor(m => Model.Reikatulokset[i].Par)</td>
+                            @* Syöttökenttä lyönneille *@
+                            <td>
+                                @Html.TextBoxFor(m => Model.Reikatulokset[i].Lyonnit, new
+                                {
+                                    @class = "pisteet-input",
+                                    type = "number",
+                                    min = "1",
+                                    required = "required",
+                                    onchange = "paivitaYhteistulos()",
+                                    oninput = "paivitaYhteistulos()"
+                                })
+                                @Html.ValidationMessageFor(m => Model.Reikatulokset[i].Lyonnit, "", new { @class = "text-danger" })
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+        <div class="col-md-6">
+            @* Reikien 10-18 taulukko *@
+            <h4>Reiät 10–18</h4>
+            <table class="kierros-table table table-bordered">
+                <thead class="kierros-thead-light">
+                    <tr>                 
+                        <th>Reikä</th>                   
+                        <th>Par</th>                    
+                        <th>Lyönnit</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @* Loopataan reiät 10-18 *@
+                    @for (int i = 9; i < 18; i++)
+                    {
+                        <tr>
+                            @* Reiän numero ja piilokentät reiän tiedoille *@
+                            <td>
+                                @Html.DisplayFor(m => Model.Reikatulokset[i].ReikaNumero)
+                                @Html.HiddenFor(m => Model.Reikatulokset[i].ReikaID)
+                                @Html.HiddenFor(m => Model.Reikatulokset[i].ReikaNumero)
+                                @Html.HiddenFor(m => Model.Reikatulokset[i].Par)
+                            </td>
+                            @* Näytetään par-luku *@
+                            <td>@Html.DisplayFor(m => Model.Reikatulokset[i].Par)</td>
+                            @* Syöttökenttä lyönneille *@
+                            <td>
+                                @Html.TextBoxFor(m => Model.Reikatulokset[i].Lyonnit, new
+                                {
+                                    @class = "pisteet-input",
+                                    type = "number",
+                                    min = "1",
+                                    required = "required",
+                                    onchange = "paivitaYhteistulos()",
+                                    oninput = "paivitaYhteistulos()"
+                                })
+                                @Html.ValidationMessageFor(m => Model.Reikatulokset[i].Lyonnit, "", new { @class = "text-danger" })
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+    @* Painikkeet tulosten tallentamiseen ja takaisin navigointiin *@
+    <div class="kierros-takaisin-linkki">
+        <button type="submit" class="btn btn-primary">Tallenna tulokset</button>
+        @* Linkki takaisin *@
+        @if (TempData["TakaisinUrl"] != null)
+        {
+            <a href="@TempData["TakaisinUrl"]" class="btn btn-danger">Takaisin</a>
+        }
+        else
+        {
+            @* Oletuslinkki takaisin kilpailunäkymään *@
+            @Html.ActionLink("Takaisin", "Index", "Kilpailu", new { area = "" }, new { @class = "btn btn-danger" })
+        }
+    </div>
+}
+
+<br />
+@section Scripts {
+    <script>
+         @* Funktio yhteistuloksen ja par-eron laskemiseen ja näyttämiseen *@
+        function paivitaYhteistulos() {
+            let summa = 0;
+            let parSumma = 0;
+
+             @* Haetaan kaikkien lyöntimäärien input-kenttien arvot *@
+            document.querySelectorAll("input.lyonti").forEach((input, index) => {
+                let lyonnit = parseInt(input.value);
+                 @* Haetaan vastaavan reiän par-luku piilokentästä *@
+                let par = parseInt(document.getElementsByName(`Reikatulokset[${index}].Par`)[0].value);
+
+                if (!isNaN(lyonnit)) {
+                    summa += lyonnit;
+                }
+                if (!isNaN(par)) {
+                    parSumma += par;
+                }
+            });
+             @* Päivitetään yhteistulos näkymään *@
+            document.getElementById("yhteistulos").innerText = summa;
+             @* Lasketaan ja näytetään ero par-tulokseen *@
+            let ero = summa - parSumma;
+            let eroTeksti = ero === 0 ? "Par" : (ero > 0 ? "+" + ero : ero);
+            document.getElementById("pariero").innerText = eroTeksti;
+        }
+
+         @* Event listener sivun latautumiselle, jotta yhteistulos lasketaan heti *@
+        document.addEventListener("DOMContentLoaded", paivitaYhteistulos);
+    </script>
+}

@@ -1,0 +1,86 @@
+﻿@model GolfProjekti.ViewModel.ReikaTulosMuokkausViewModel
+@{   
+    ViewBag.Title = "MuokkaaTuloksia";
+}
+<br />
+<h2 class="omattiedot-otsikko">Muokkaa Lyöntejä</h2>
+
+@* Käyttää Html.BeginForm()-metodia lomakkeen luomiseen *@
+@using (Html.BeginForm())
+{
+    @* Generoi piilotetun kentän, joka estää väärennetyt pyynnöt (CSRF) *@
+    @Html.AntiForgeryToken()
+    @* Piilottaa kierroksen ID:n, jotta se voidaan lähettää takaisin palvelimelle *@
+    @Html.HiddenFor(m => m.KierrosID)
+
+    @* Käyttää Bootstrapin grid-järjestelmää asetteluun *@
+    <div class="row">
+        @* Ensimmäinen puolisko rei'istä (1-9) *@
+        <div class="col-md-6">          
+            <div class="kierros-table-responsive">             
+                <table class="kierros-table table table-bordered">                 
+                    <thead class="kierros-thead-light">
+                        <tr>                         
+                            <th class="kierros-table-reika">Reikä</th>
+                            <th class="kierros-table-par">Par</th>
+                            <th class="kierros-table-lyonnit">Lyönnit</th>
+                        </tr>
+                    </thead>                 
+                    <tbody>
+                        @* Loopingataan 9 ensimmäisen reiän läpi tai kaikkien reikien läpi, jos niitä on alle 9 *@
+                        @for (int i = 0; i < 9 && i < Model.Reiät.Count; i++)
+                        {
+                            <tr>
+                                
+                                @Html.HiddenFor(m => m.Reiät[i].ReikaID)                             
+                                <td class="kierros-table-reika">@Model.Reiät[i].ReikaNumero</td>                             
+                                <td class="kierros-table-par">@Model.Reiät[i].Par</td>                              
+                                <td class="kierros-table-lyonnit">
+                                    @* Luo tekstikentän lyöntien muokkaamiseen *@
+                                    @Html.EditorFor(m => m.Reiät[i].Lyonnit, new { htmlAttributes = new { @class = "form-control" } })
+                                    @* Näyttää validointivirheet lyönneille *@
+                                    @Html.ValidationMessageFor(m => m.Reiät[i].Lyonnit, "", new { @class = "text-danger" })
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        @* Toinen puolisko rei'istä (10-18) *@
+        <div class="col-md-6">
+            <div class="kierros-table-responsive">
+                <table class="kierros-table table table-bordered">
+                    <thead class="kierros-thead-light">
+                        <tr>
+                            <th class="kierros-table-reika">Reikä</th>
+                            <th class="kierros-table-par">Par</th>
+                            <th class="kierros-table-lyonnit">Lyönnit</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @* Loopingataan lopuille rei'ille (10-18) *@
+                        @for (int i = 9; i < Model.Reiät.Count; i++)
+                        {
+                            <tr>                              
+                                @Html.HiddenFor(m => m.Reiät[i].ReikaID)                             
+                                <td class="kierros-table-reika">@Model.Reiät[i].ReikaNumero</td>                              
+                                <td class="kierros-table-par">@Model.Reiät[i].Par</td>                             
+                                <td class="kierros-table-lyonnit">                                 
+                                    @Html.EditorFor(m => m.Reiät[i].Lyonnit, new { htmlAttributes = new { @class = "form-control" } })                                 
+                                    @Html.ValidationMessageFor(m => m.Reiät[i].Lyonnit, "", new { @class = "text-danger" })
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    <div class="mt-3">
+        @* Luo lähetyspainikkeen muutosten tallentamiseen *@
+        <button type="submit" class="btn btn-success">Tallenna kaikki muutokset</button>
+        @* Luo linkin, joka peruuttaa muokkaukset ja palaa kierroksen tietoihin *@
+        <a href="@Url.Action("KierrosDetails", "Pelaajas", new { id = Model.KierrosID })" class="btn btn-danger">Peruuta</a>
+    </div>
+}

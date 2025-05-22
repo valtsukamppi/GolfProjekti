@@ -1,0 +1,138 @@
+﻿@model GolfProjekti.ViewModel.GolfkenttaCreateViewModel
+@{
+    
+    ViewBag.Title = "Create";
+}
+<br />
+
+<h2 class="omattiedot-otsikko">Luo uusi golfkenttä</h2>
+<div class="pallo_create_container" aria-labelledby="title">
+    @* Aloittaa lomakkeen lähetyksen *@
+    @using (Html.BeginForm())
+    {
+        @* Generoi piilotetun kentän, joka estää väärennetyt pyynnöt (Cross-Site Request Forgery) *@
+        @Html.AntiForgeryToken()
+        @* Näyttää validointivirheet, jos niitä on *@
+        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+        <div class="row">
+            @* Nimi-kenttä *@
+            <div class="col-md-6">
+                <div class="pallo_form_group">
+                    @* Näyttää kentän otsikon "Nimi" ja ilmoittaa, että se on pakollinen *@
+                    <label>Nimi <span class="required">*</span></label>               
+                    @Html.TextBoxFor(m => m.Nimi, new { @class = "pallo_form_control" })
+                    @* Näyttää validointivirheen, jos Nimi on virheellinen *@
+                    @Html.ValidationMessageFor(m => m.Nimi, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+            @* Sijainti-kenttä *@
+            <div class="col-md-6">
+                <div class="pallo_form_group">
+                    @* Näyttää kentän otsikon "Sijainti" ja ilmoittaa, että se on pakollinen *@
+                    <label>Sijainti <span class="required">*</span></label>                  
+                    @Html.TextBoxFor(m => m.Sijainti, new { @class = "pallo_form_control" })
+                    @* Näyttää validointivirheen, jos Sijainti on virheellinen *@
+                    @Html.ValidationMessageFor(m => m.Sijainti, "", new { @class = "text-danger" })
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            @* Kuvaus-kenttä *@
+            <div class="col-md-6">
+                <div class="pallo_form_group">
+                    @* Näyttää kentän otsikon "Kuvaus" *@
+                    <label>Kuvaus</label>
+                    
+                    @Html.TextAreaFor(m => m.Kuvaus, new { @class = "pallo_form_control" })
+                    @* Näyttää validointivirheen, jos Kuvaus on virheellinen *@
+                    @Html.ValidationMessageFor(m => m.Kuvaus, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+            @* Google Maps URL *@
+            <div class="col-md-6">
+                <div class="pallo_form_group">
+                    @* Näyttää kentän otsikon "Google Maps URL" *@
+                    <label>Google Maps URL</label>
+                    
+                    @Html.TextBoxFor(m => m.GoogleMapsUrl, new { @class = "pallo_form_control" })
+                    @* Näyttää validointivirheen, jos GoogleMapsUrl on virheellinen *@
+                    @Html.ValidationMessageFor(m => m.GoogleMapsUrl, "", new { @class = "text-danger" })
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            @* Reiät 1-9 -kentän div *@
+            <div class="col-md-6">
+                <h4>Reiät 1–9</h4>
+                <table class="kierros-table table table-bordered">
+                    <thead class="kierros-thead-light">
+                        <tr>
+                            <th>#</th>
+                            <th>Par <span class="required">*</span></th>
+                            <th>Pituus</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @* цикл luo rivit reikien tiedoille 1-9 *@
+                        @for (int i = 0; i < 9 && i < Model.Reiät.Count; i++)
+                        {
+                            <tr>
+                                <td class="pallo_reika_numero">@Model.Reiät[i].ReikaNumero</td>
+                                <td>
+                                    @* Pudotusvalikko Par-ominaisuudelle *@
+                                    @Html.DropDownListFor(m => m.Reiät[i].Par, new SelectList(new List<int> { 3, 4, 5 }), "Valitse Par", new { @class = "" })
+                                    @* Näyttää validointivirheen, jos Par on virheellinen *@
+                                    @Html.ValidationMessageFor(m => m.Reiät[i].Par, "", new { @class = "pallo_form_validation_error" })
+                                </td>
+                                @* Tekstikenttä Pituus-ominaisuudelle *@
+                                <td>@Html.TextBoxFor(m => m.Reiät[i].Pituus, new { @class = "pallo_form_control" })</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+
+            @* Reiät 10-18 -kentän div *@
+            <div class="col-md-6">
+                <h4>Reiät 10–18</h4>
+                <table class="kierros-table table table-bordered">
+                    <thead class="kierros-thead-light">
+                        <tr>
+                            <th>#</th>
+                            <th>Par <span class="required">*</span></th>
+                            <th>Pituus</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @* цикл luo rivit reikien tiedoille 10-18 *@
+                        @for (int i = 9; i < 18 && i < Model.Reiät.Count; i++)
+                        {
+                            <tr>
+                                <td class="pallo_reika_numero">@Model.Reiät[i].ReikaNumero</td>
+                                <td>
+                                    @* Pudotusvalikko Par-ominaisuudelle *@
+                                    @Html.DropDownListFor(m => m.Reiät[i].Par, new SelectList(new List<int> { 3, 4, 5 }), "Valitse Par", new { @class = "" })
+                                    @* Näyttää validointivirheen, jos Par on virheellinen *@
+                                    @Html.ValidationMessageFor(m => m.Reiät[i].Par, "", new { @class = "pallo_form_validation_error" })
+                                </td>
+                                @* Tekstikenttä Pituus-ominaisuudelle *@
+                                <td>@Html.TextBoxFor(m => m.Reiät[i].Pituus, new { @class = "pallo_form_control" })</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        @* Tallennuspainike ja linkki takaisin *@
+        <div class="pallo_kierros_takaisin_linkki">
+            <button type="submit" class="pallo_tallenna_button">Tallenna </button>
+            @* Linkki, joka vie takaisin golfkenttien listaukseen *@
+            @Html.ActionLink("Takaisin", "Index", "Golfkentta", new { area = "" }, new { @class = "pallo_takaisin_linkki" })
+        </div>
+    }
+</div>

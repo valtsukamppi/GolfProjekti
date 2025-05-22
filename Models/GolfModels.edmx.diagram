@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="e4e340664c754c748175ae4229a7fb02" Name="Diagram1">
+        <EntityTypeShape EntityType="GolfTulosModel.Arvostelu" Width="1.5" PointX="3" PointY="12.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="GolfTulosModel.Golfkentta" Width="1.5" PointX="1.5" PointY="19.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="GolfTulosModel.Joukkue" Width="1.5" PointX="0.75" PointY="6.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="GolfTulosModel.JoukkueenPelaaja" Width="1.5" PointX="3" PointY="9.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="GolfTulosModel.Kierros" Width="1.5" PointX="6" PointY="12.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="GolfTulosModel.KierrosTulos" Width="1.5" PointX="8.25" PointY="12.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="GolfTulosModel.Kilpailu" Width="1.5" PointX="1.5" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="GolfTulosModel.KilpailunOsallistuja" Width="1.5" PointX="3" PointY="15.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="GolfTulosModel.KilpailuTulos" Width="1.5" PointX="6" PointY="9.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="GolfTulosModel.Login" Width="1.5" PointX="3" PointY="27.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="GolfTulosModel.MatchPlayTulos" Width="1.5" PointX="6" PointY="16.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="GolfTulosModel.Pelaaja" Width="1.5" PointX="0.75" PointY="11" IsExpanded="true" />
+        <EntityTypeShape EntityType="GolfTulosModel.Pelimuoto" Width="1.5" PointX="1.5" PointY="22.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="GolfTulosModel.Reika" Width="1.5" PointX="6" PointY="6.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="GolfTulosModel.ScrambleTulos" Width="1.5" PointX="3.75" PointY="3.625" IsExpanded="true" />
+        <AssociationConnector Association="GolfTulosModel.FK_Arvostelu_Golfkentta" ManuallyRouted="false" />
+        <AssociationConnector Association="GolfTulosModel.FK_Arvostelu_Pelaaja" ManuallyRouted="false" />
+        <AssociationConnector Association="GolfTulosModel.FK_Kierros_Golfkentta" ManuallyRouted="false" />
+        <AssociationConnector Association="GolfTulosModel.FK_Kilpailu_Golfkentta" ManuallyRouted="false" />
+        <AssociationConnector Association="GolfTulosModel.FK_Reika_Golfkentta" ManuallyRouted="false" />
+        <AssociationConnector Association="GolfTulosModel.FK_Joukkue_Kilpailu" ManuallyRouted="false" />
+        <AssociationConnector Association="GolfTulosModel.FK_JoukkueenPelaaja_Joukkue" ManuallyRouted="false" />
+        <AssociationConnector Association="GolfTulosModel.FK_ScrambleTulos_Joukkue" ManuallyRouted="false" />
+        <AssociationConnector Association="GolfTulosModel.FK_JoukkueenPelaaja_Pelaaja" ManuallyRouted="false" />
+        <AssociationConnector Association="GolfTulosModel.FK_Kierros_Pelaaja" ManuallyRouted="false" />
+        <AssociationConnector Association="GolfTulosModel.FK_KierrosTulos_Kierros" ManuallyRouted="false" />
+        <AssociationConnector Association="GolfTulosModel.FK_KierrosTulos_Reika" ManuallyRouted="false" />
+        <AssociationConnector Association="GolfTulosModel.FK_Kilpailu_Pelimuoto" ManuallyRouted="false" />
+        <AssociationConnector Association="GolfTulosModel.FK_KilpailunOsallistuja_Kilpailu" ManuallyRouted="false" />
+        <AssociationConnector Association="GolfTulosModel.FK_KilpailuTulos_Kilpailu" ManuallyRouted="false" />
+        <AssociationConnector Association="GolfTulosModel.FK_MatchPlayTulos_Kilpailu" ManuallyRouted="false" />
+        <AssociationConnector Association="GolfTulosModel.FK_ScrambleTulos_Kilpailu" ManuallyRouted="false" />
+        <AssociationConnector Association="GolfTulosModel.FK_KilpailunOsallistuja_Pelaaja" ManuallyRouted="false" />
+        <AssociationConnector Association="GolfTulosModel.FK_KilpailuTulos_Pelaaja" ManuallyRouted="false" />
+        <AssociationConnector Association="GolfTulosModel.FK_Login_Pelaaja" ManuallyRouted="false" />
+        <AssociationConnector Association="GolfTulosModel.FK_MatchPlayTulos_Pelaaja1" ManuallyRouted="false" />
+        <AssociationConnector Association="GolfTulosModel.FK_MatchPlayTulos_Pelaaja2" ManuallyRouted="false" />
+        <EntityTypeShape EntityType="GolfTulosModel.KierrosOsallistujat" Width="1.5" PointX="8.25" PointY="15.625" />
+        <AssociationConnector Association="GolfTulosModel.FK__KierrosOs__Kierr__0A9D95DB" />
+        <AssociationConnector Association="GolfTulosModel.FK__KierrosOs__Pelaa__0B91BA14" />
+        <EntityTypeShape EntityType="GolfTulosModel.NormaaliTulos" Width="1.5" PointX="6.75" PointY="2.5" />
+        <AssociationConnector Association="GolfTulosModel.FK_NormaaliTulos_Kilpailu" />
+        <AssociationConnector Association="GolfTulosModel.FK_NormaaliTulos_Pelaaja" />
+        <AssociationConnector Association="GolfTulosModel.FK_NormaaliTulos_Reika" />
+        <AssociationConnector Association="GolfTulosModel.FK_ScrambleTulos_Reika" />
+        <AssociationConnector Association="GolfTulosModel.FK__MatchPlay__Reika__2739D489" />
+        <AssociationConnector Association="GolfTulosModel.FK__MatchPlay__Voitt__2645B050" />
+        <EntityTypeShape EntityType="GolfTulosModel.PistebogeyReikaTulos" Width="1.5" PointX="8.25" PointY="7.5" />
+        <AssociationConnector Association="GolfTulosModel.FK_PistebogeyReikaTulos_Kilpailu" />
+        <AssociationConnector Association="GolfTulosModel.FK_PistebogeyReikaTulos_Pelaaja" />
+        <AssociationConnector Association="GolfTulosModel.FK_PistebogeyReikaTulos_Reika" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

@@ -1,0 +1,67 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewBag.Title - GolfScore</title>
+    @Styles.Render("~/Content/css")
+    @Scripts.Render("~/bundles/modernizr")
+    <!-- Google Fonts -fonttien esilataus ja käyttö -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    @{
+        // Tarkistetaan onko käyttäjä kirjautunut. Näytetään navigaatio sen mukaan.
+        if (Session["Kayttajatunnus"] == null)
+        {
+            Html.RenderPartial("_NavbarLoggedOut"); // Ei ole kirjautuneena navbar
+        }
+        else
+        {
+            Html.RenderPartial("_NavbarLoggedIn"); // Kirjatunut sisään navbar.
+        }
+    }
+
+    
+    <div class="container body-content">
+        <!-- Näyttää näkymän pääsisällön -->
+        @RenderBody()
+        <hr />
+        <footer class="text-center">
+            <div class="footer-content">
+                <!-- sivun footer kohta -->
+
+                <ul>
+                    <!-- Linkki About-sivulle -->
+                    <li>@Html.ActionLink("Tietoa", "About", "Home", new { area = "" }, new { @class = "nav-link" })</li>
+                </ul>
+                <div class="footer-info">
+                    <p>&copy; @DateTime.Now.Year - GolfScore</p>
+                    <p class="date-time">
+                        Päivämäärä: @DateTime.Now.ToString("dd.MM.yyyy") | Kello: @DateTime.Now.ToString("HH:mm")
+                    </p>
+                    <!-- Sosiaalisen median ikonit-->
+                    <div class="social-icons">
+                        <a href="#" class="social-icon facebook" aria-label="Facebook"></a>
+                        <a href="#" class="social-icon twitter" aria-label="Twitter"></a>
+                        <a href="#" class="social-icon instagram" aria-label="Instagram"></a>
+                        <a href="#" class="social-icon linkedin" aria-label="LinkedIn"></a>
+                        <a href="#" class="social-icon youtube" aria-label="YouTube"></a>
+                    </div>
+                </div>
+                <ul>
+                    <!-- Linkki Contact-sivulle -->
+                    <li>@Html.ActionLink("Contact", "Contact", "Home", new { area = "" }, new { @class = "nav-link" })</li>
+                </ul>
+            </div>
+        </footer>
+    </div>
+
+    @Scripts.Render("~/bundles/jquery")
+    @Scripts.Render("~/bundles/bootstrap")
+    @Scripts.Render("~/bundles/jqueryui")
+    @RenderSection("scripts", required: false)
+</body>
+</html>

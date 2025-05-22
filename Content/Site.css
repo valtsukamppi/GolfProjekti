@@ -1,0 +1,1776 @@
+﻿/* Set padding to keep content from hitting the edges */
+.body-content {
+    margin-top: 15px;
+    padding-left: 15px;
+    padding-right: 15px;
+}
+
+/* Override the default bootstrap behavior where horizontal description lists 
+   will truncate terms that are too long to fit in the left column 
+*/
+.dl-horizontal dt {
+    white-space: normal;
+}
+
+/* Set width on the form input elements since they're 100% wide by default */
+input,
+select,
+textarea {
+    max-width: 280px;
+}
+.testi {
+    width: 400px;
+    margin: 10% auto; /* Keskittää sivun */
+    padding: 20px;
+    background: #f8f9fa;
+    border-radius: 10px;
+    box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+    text-align: center;
+}
+.pelaaja-tiedot {
+    margin-bottom: 20px; /* Lisää tilaa kokonaisuuden alle */
+}
+
+.tieto-rivi {
+    margin-bottom: 8px; /* Tilaa rivien väliin */
+    display: flex; /* Mahdollistaa otsikon ja arvon vierekkäin */
+    align-items: baseline; /* Kohdistaa tekstin peruslinjan mukaan */
+}
+
+.tieto-otsikko {
+    font-weight: bold;
+    width: 120px; /* Säädä otsikon leveyttä tarpeen mukaan */
+    display: inline-block; /* Varmistaa leveyden toimivuuden */
+    margin-right: 10px;
+}
+
+.tieto-arvo {
+    display: inline-block;
+}
+
+.osoite-tiedot .osoite-kentat {
+    display: flex;
+    gap: 20px; /* Tilaa kenttien väliin */
+    margin-bottom: 8px; /* Tilaa rivien väliin */
+}
+
+    .osoite-tiedot .osoite-kentat > div {
+        flex: 1; /* Ottaa saman verran tilaa */
+    }
+
+.kuva-alue {
+    margin-top: 15px;
+}
+.golf-card-gradient {
+    background: linear-gradient(to bottom, #c8e6c9, #a5d6a7); /* Vaaleasta tummempaan vihreään */
+    color: #333;
+    border: 2px solid #28a745; /* Vihreä reuna */
+}
+.golf-theme {
+    background-color: ;
+}
+
+    .golf-theme h2 {
+        color: green; /* Kirkkaanvihreä otsikko */
+    }
+
+    .golf-theme .card {
+        background-color: #ffffff; /* Valkoinen kortti */
+        border: 1px solid #81c784; /* Vaaleanvihreä reuna */
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Hieman varjoa */
+        transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out; /* Siirtymät tehosteille */
+    }
+
+        .golf-theme .card:hover {
+            transform: translateY(-10px); /* Hieman ylöspäin liikutus */
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2); /* Suurempi varjo */
+        }
+
+    .golf-theme .card-title {
+        color: #388e3c; /* Tummempi vihreä otsikko korteissa */
+    }
+
+    .golf-theme .btn-primary {
+        background-color: #4caf50; /* Vihreä nappi */
+        border-color: #4caf50;
+        color: white;
+    }
+
+        .golf-theme .btn-primary:hover {
+            background-color: #388e3c; /* Tummempi vihreä hover-tila */
+            border-color: #388e3c;
+        }
+
+    .golf-theme .btn-outline-info {
+        color: #4caf50; /* Vihreä ääriviivanappi */
+        border-color: #4caf50;
+    }
+
+        .golf-theme .btn-outline-info:hover {
+            background-color: #f8f8f8; /* Vaaleanharmaa hover-tila */
+            color: #4caf50;
+        }
+
+    .golf-theme .list-group-item {
+        border-color: #81c784; /* Vaaleanvihreä listaelementin reuna */
+        background-color: #f1f7ed;
+    }
+
+    .golf-theme .text-muted {
+        color: #66bb6a !important; /* Vihreä harmaa teksti */
+    }
+.about-section {
+    background-size: cover;
+    background-position: center;
+    transition: background-image 0.5s ease-in-out; /* Pehmeä siirtymä */
+    display: flex; /* Flexbox käyttöön */
+    flex-direction: row; /* Asettelu riviin */
+    align-items: center; /* Pystykeskitys */
+    justify-content: space-between; /* Väliin tilaa */
+    padding-left: 1rem; /* Lisää padding vasemmalle */
+    padding-right: 1rem; /* Lisää padding oikealle */
+}
+
+    .about-section.bg-1 {
+        background-image: url('https://i.media.fi/incoming/1qs8rr/8094679.jpg/alternates/FREE_1440/8094679.jpg'); /* Oletuskuva 1 */
+    }
+
+    .about-section.bg-2 {
+        background-image: url('https://golfpassi.fi/wp-content/uploads/2017/03/Fuerteventura-Golf-Club3189x2448.jpg'); /* Kuva 2 */
+    }
+
+    .about-section.bg-3 {
+        background-image: url('https://www.golf.fi/wp-content/uploads/2020/06/sm_karsinnat_2020_1200x630.jpg'); /* Kuva 3 */
+    }
+.image-selector {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 10px;
+}
+
+    .image-selector button {
+        background: none;
+        border: none;
+        font-size: 24px;
+        color: #4caf50;
+        cursor: pointer;
+        padding: 0;
+        transition: color 0.3s ease;
+    }
+
+        .image-selector button:hover {
+            color: #388e3c;
+        }
+
+        .image-selector button:disabled {
+            color: #b0bec5;
+            cursor: not-allowed;
+        }
+.navbar {
+    background-color: #f0f4e3; /* Vaaleanvihreä tausta */
+    border-bottom: 1px solid #81c784;
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+}
+
+.navbar-brand {
+    color: #0c3001; /* Tummanvihreä teksti */
+    font-weight: 600;
+    font-size: 1.5rem;
+}
+
+    .navbar-brand:hover {
+        color: #2d7d05;
+        transform: scale(1.1); 
+    }
+
+.nav-link {
+    color: #0c3001; /* Tummanvihreä teksti */
+    margin-left: 1rem; /* Lisää hieman väliä linkkeihin */
+    margin-right: 1rem;
+    
+}
+
+    .nav-link:hover {
+        color: #2d7d05; /* Kirkkaanvihreä hover-tila */
+        background-color: transparent;
+        transform: scale(1.1)
+    }
+    .nav-link-LO:hover {
+        color: #d32f2f; /* Kirkkaanvihreä hover-tila */
+        background-color: transparent;
+        transform: scale(1.1)
+}
+.navbar-dark .navbar-toggler-icon {
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba(12, 48, 1, 1)' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'%3e%3c/path%3e%3c/svg%3e");
+}
+
+.navbar-toggler {
+    border-color: #81c784;
+}
+
+    .navbar-toggler:hover {
+        border-color: #388e3c;
+    }
+
+.login-register {
+    margin-left: auto;
+}
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: #f0f4e3; /* Vaaleanvihreä tausta */
+    color: #0c3001; /* Tummanvihreä teksti */
+}
+.container {
+    max-width: 1200px; /* Levennetty container */
+    margin: 0 auto;
+    padding-left: 15px;
+    padding-right: 15px;
+}
+/* Footer styles */
+footer {
+    background-color: #f0f4e3;
+    color: #0c3001;
+    padding: 20px 0;
+    margin-top: 2rem;
+    border-top: 1px solid #81c784;
+}
+
+    footer p {
+        margin-bottom: 0.5rem;
+        font-size: 0.9rem;
+    }
+
+    footer ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: flex;
+        gap: 1rem;
+        justify-content: center;
+    }
+
+        footer ul li a {
+            color: #0c3001;
+            text-decoration: none;
+        }
+
+            footer ul li a:hover {
+                color: #2d7d05;
+            }
+
+.social-icons {
+    display: flex;
+    gap: 1rem;
+    margin-top: 1rem;
+    justify-content: center; /* Keskitä kuvakkeet */
+}
+
+.social-icon {
+    width: 24px; /* Pienemmät kuvakkeet */
+    height: 24px;
+    display: inline-block;
+    background-size: cover;
+    opacity: 0.7; /* Hieman läpinäkyvä */
+    transition: opacity 0.2s ease-in-out, transform 0.2s ease-in-out;
+}
+
+    .social-icon:hover {
+        opacity: 1; /* Täysi läpinäkyvyys hoverilla */
+        transform: scale(1.1); /* Hieman suuremmaksi hoverilla */
+    }
+
+.facebook {
+    background-image: url('https://upload.wikimedia.org/wikipedia/commons/thumb/b/b8/2021_Facebook_icon.svg/2048px-2021_Facebook_icon.svg.png');
+}
+
+.twitter {
+    background-image: url('https://upload.wikimedia.org/wikipedia/commons/c/ce/X_logo_2023.svg');
+}
+
+.instagram {
+    background-image: url('https://upload.wikimedia.org/wikipedia/commons/thumb/e/e7/Instagram_logo_2016.svg/2048px-Instagram_logo_2016.svg.png');
+}
+
+.linkedin {
+    background-image: url('https://upload.wikimedia.org/wikipedia/commons/thumb/f/f9/Linkedin_Shiny_Icon.svg/640px-Linkedin_Shiny_Icon.svg.png');
+}
+
+.youtube {
+    background-image: url('https://upload.wikimedia.org/wikipedia/commons/thumb/5/52/YouTube_social_white_circle_%282017%29.svg/640px-YouTube_social_white_circle_%282017%29.svg.png');
+}
+
+.date-time {
+    font-size: 0.9rem;
+    color: #388e3c; /* Vihreä päivämäärä ja aika */
+}
+.footer-content {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between; /* Sijoita elementit tasaisesti */
+    align-items: center; /* Keskitä pystysuunnassa tarvittaessa */
+    width: 100%; /* Varmista, että sisältö käyttää koko leveyden */
+}
+
+.footer-info {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.login-container {
+    max-width: 400px;
+    margin: 5rem auto;
+    padding: 2rem;
+    background-color: #ffffff;
+    border: 1px solid #81c784;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+    .login-container h2 {
+        color: #2d7d05;
+        text-align: center;
+        margin-bottom: 2rem;
+    }
+
+.form-group label {
+    color: #0c3001;
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+    display: block;
+}
+
+.form-control {
+    border: 2px solid #81c784;
+    border-radius: 4px;
+    padding: 0.75rem;
+    width: 100%;
+    transition: border-color 0.3s ease;
+    font-size: 1rem;
+}
+
+    .form-control:focus {
+        border-color: #4caf50;
+        outline: none;
+        box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.1);
+    }
+
+.text-danger {
+    color: #d32f2f;
+    font-size: 0.9rem;
+    margin-top: 0.5rem;
+    display: block;
+}
+
+.btn-success {
+    background-color: #4caf50;
+    color: white;
+    border: none;
+    padding: 0.75rem 1.5rem;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    font-size: 1rem;
+    position: relative; /* Lisätty position */
+    overflow: hidden;
+}
+
+    .btn-success:hover {
+        background-color: #388e3c;
+        transform: translateY(-2px);
+    }    
+
+.btn-primary {
+    background-color: #ffffff;
+    color: #4caf50;
+    border: 2px solid #4caf50;
+    padding: 0.75rem 1.5rem;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    font-size: 1rem;
+}
+
+    .btn-primary:hover {
+        background-color: #f8f8f8;
+        transform: translateY(-2px);
+    }
+
+.text-bg-danger {
+    background-color: #fde0e0 !important;
+    color: #d32f2f !important;
+    padding: 1rem;
+    margin-top: 1rem;
+    border-radius: 4px;
+    text-align: center;
+    border: 1px solid #fecaca;
+}
+
+.form-group {
+    margin-bottom: 2rem;
+}
+
+.button-container {
+    display: flex;
+    justify-content: center;
+    margin-top: 1rem;
+}
+.login-button {
+    background-color: #4caf50;
+    color: white;
+    border: none;
+    padding: 0.75rem 1.5rem;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    font-size: 1rem;
+    position: relative; /* Lisätty position */
+    overflow: hidden;
+}
+
+    .login-button:hover {
+        background-color: #0c3001;
+        transform: translateY(-2px);
+        color: white;
+    }
+.btn-primary-register {
+    background-color: #fecaca;
+    color: #4caf50;
+    border: 2px solid #4caf50;
+    padding: 0.75rem 1.5rem;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    font-size: 1rem;
+}
+
+    .btn-primary-register:hover {
+        background-color: #f8f8f8;
+        transform: translateY(-2px);
+    }
+.register-page-container {
+    max-width: 600px; /* Levennetään hieman containeria */
+    margin: 5rem auto;
+    padding: 2rem;
+    background-color: #ffffff;
+    border: 1px solid #81c784;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+    .register-page-container h2 {
+        color: #2d7d05;
+        text-align: center;
+        margin-bottom: 2rem;
+    }
+
+.register-page-form-group label {
+    color: #0c3001;
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+    display: block;
+}
+
+.register-page-form-control {
+    border: 2px solid #81c784;
+    border-radius: 4px;
+    padding: 0.75rem;
+    width: 100%;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    font-size: 1rem;
+}
+
+    .register-page-form-control:focus {
+        border-color: #4caf50;
+        outline: none;
+        box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.1), 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+
+.register-page-text-danger {
+    color: #d32f2f;
+    font-size: 0.9rem;
+    margin-top: 0.5rem;
+    display: block;
+}
+
+.register-page-btn-primary-register {
+    background-color: #ffffff;
+    color: #4caf50;
+    border: 2px solid #4caf50;
+    padding: 0.75rem 1.5rem;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    font-size: 1rem;
+}
+
+    .register-page-btn-primary-register:hover {
+        background-color: #f8f8f8;
+        transform: translateY(-2px);
+    }
+
+.register-page-register-button {
+    background-color: #4caf50;
+    color: white;
+    border: none;
+    padding: 0.75rem 1.5rem;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    font-size: 1rem;
+    margin-top: 1rem;
+}
+
+    .register-page-register-button:hover {
+        background-color: #388e3c;
+        transform: translateY(-2px);
+    }
+
+.register-page-button-container {
+    display: flex;
+    justify-content: center;
+    margin-top: 1rem;
+}
+
+.register-page-back-to-list {
+    margin-top: 1rem;
+    text-align: center;
+}
+
+    .register-page-back-to-list a {
+        color: #0c3001;
+    }
+
+        .register-page-back-to-list a:hover {
+            color: #388e3c;
+        }
+
+.register-page-back-button {
+    background-color: #ffffff;
+    color: #4caf50;
+    border: 2px solid #4caf50;
+    padding: 0.75rem 1.5rem;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    font-size: 1rem;
+    margin-top: 1rem;
+}
+
+    .register-page-back-button:hover {
+        background-color: #f8f8f8;
+        transform: translateY(-2px);
+    }
+
+.register-page-form-row {
+    display: flex;
+    flex-wrap: wrap;
+    margin-right: -15px;
+    margin-left: -15px;
+}
+
+.register-page-form-group {
+    margin-bottom: 2rem;
+    padding-left: 15px;
+    padding-right: 15px;
+    flex: 0 0 50%; /* Jaetaan kahteen sarakkeeseen */
+    max-width: 50%;
+}
+
+@media (max-width: 768px) {
+    .register-page-form-group {
+        flex: 0 0 100%;
+        max-width: 100%;
+    }
+}
+.login-status {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 12px; /* Pienempi padding */
+    border-radius: 15px; /* Pienempi border-radius */
+    font-weight: 500;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15); /* Pienempi shadow */
+    font-size: 0.9rem; /* Pienempi fontti */
+}
+
+    .login-status.out {
+        background-color: #e53e3e;
+        color: white;
+    }
+
+        .login-status.out:hover {
+            background-color: #c53030;
+            transform: scale(1.03); /* Pienempi skaalaus */
+        }
+
+    .login-status.in {
+        background-color: #38a169;
+        color: white;
+    }
+
+        .login-status.in:hover {
+            background-color: #2b7a4e;
+            transform: scale(1.03); /* Pienempi skaalaus */
+        }
+
+    .login-status span {
+        margin-left: 6px; /* Pienempi marginaali */
+        font-size: 0.9rem; /* Pienempi fontti */
+    }
+#filterContainer {
+    background-color: white;
+    border-radius: 5px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+#filterToggle {
+    color: #2a9d8f;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.gt-btn-primary {
+    background-color: #2a9d8f;
+    color: white;
+}
+
+.gt-btn-secondary {
+    background-color: #e0e0e0;
+    color: #2c3e50;
+}
+
+.gt-btn-green {
+    background-color: #2a9d8f;
+    color: white;
+}
+
+.gt-btn-outline-secondary {
+    background-color: transparent;
+    border: 1px solid #e0e0e0;
+    color: #2c3e50;
+}
+
+.gt-table-hover tbody tr:hover {
+    background-color: rgba(0, 0, 0, 0.075);
+}
+.gt-form-row {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    margin-left: -10px;
+    margin-right: -10px;
+}
+
+.gt-form-group {
+    margin-right: 10px;
+    margin-left: 10px;
+    margin-bottom: 20px;
+    flex: 1;
+    min-width: 200px;
+}
+
+.gt-col-md-4 {
+    flex: 1;
+    min-width: 200px;
+}
+.gt-button-group {
+    display: flex;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+    .gt-button-group .btn {
+        margin-right: 10px;
+        margin-left: 10px;
+    }
+
+.gt-btn-info {
+    background-color: #86ef7d;
+    color: #0c3001;
+}
+.gt-btn-outline-dark {
+    background-color: #25a7b9;
+    color: #0c3001;
+}
+.golf-btn-green {
+    background-color: #2a9d8f;
+    color: white;
+}
+
+.golf-btn-secondary {
+    background-color: #e0e0e0;
+    color: #2c3e50;
+}
+
+.golf-btn-outline-dark {
+    background-color: transparent;
+    border: 1px solid #e0e0e0;
+    color: #2c3e50;
+}
+
+.golf-form-row {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    margin-left: -10px;
+    margin-right: -10px;
+}
+
+.golf-form-group {
+    margin-right: 10px;
+    margin-left: 10px;
+    margin-bottom: 20px;
+    flex: 1;
+    min-width: 200px;
+}
+
+.golf-col-md-4 {
+    flex: 1;
+    min-width: 200px;
+}
+
+
+
+.golf-golfkentta-card {
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+}
+
+    .golf-golfkentta-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+.golf-golfkentta-nimi {
+    color: #2a9d8f;
+    font-size: 1.2em;
+    margin-bottom: 10px;
+}
+
+.golf-golfkentta-sijainti {
+    color: #555;
+    font-size: 0.9em;
+    margin-bottom: 5px;
+}
+
+.golf-golfkentta-arvostelu {
+    font-size: 0.9em;
+    color: #777;
+    margin-bottom: 10px;
+}
+
+.golf-btn-map {
+    background-color: #007bff;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 5px;
+    font-size: 0.9em;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    margin-right: 5px;
+}
+
+    .golf-btn-map:hover {
+        background-color: #0056b3;
+    }
+
+.golf-link-arvostele {
+    color: #2a9d8f;
+}
+
+.golf-link-arvostelut {
+    color: #2a9d8f;
+}
+
+.golf-link-info {
+    color: #2a9d8f;
+}
+.golf-btn-outline-info{
+    background-color: #abad11
+}
+.golf-arvostelu-form {
+    max-width: 600px;
+    margin: auto;
+    padding: 20px;
+    background-color: #f4f4f4;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.golf-input {
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    padding: 10px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.golf-textarea {
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    padding: 10px;
+    width: 100%;
+    box-sizing: border-box;
+    resize: vertical;
+}
+
+.golf-button {
+    background-color: #28a745;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+    .golf-button:hover {
+        background-color: #218838;
+    }
+
+.golf-back-link {
+    margin-top: 20px;
+    text-align: center;
+}
+
+    .golf-back-link a {
+        color: #007bff;
+        text-decoration: none;
+    }
+
+        .golf-back-link a:hover {
+            text-decoration: underline;
+        }
+
+.validation-summary-errors {
+    color: red;
+    margin-bottom: 10px;
+}
+.kentta-arvostelu-container {
+    font-family: 'Arial', sans-serif;
+    padding: 20px;
+    background-color: #f4f4f4;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    margin: 20px auto;
+    max-width: 800px;
+}
+
+.kentta-kentta-nimi {
+    color: #2a9d8f;
+    font-size: 2.5rem;
+    margin-bottom: 15px;
+    text-align: center;
+    font-family: 'Playfair Display', serif;
+}
+
+.kentta-kentta-sijainti {
+    color: #555;
+    font-size: 1.1rem;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+    .kentta-kentta-sijainti i {
+        margin-right: 5px;
+    }
+
+.kentta-keskiarvo-otsikko {
+    color: #333;
+    font-size: 1.5rem;
+    margin-top: 30px;
+    margin-bottom: 10px;
+    font-family: 'Playfair Display', serif;
+}
+
+.kentta-keskiarvo {
+    color: #e67e22;
+    font-size: 1.2rem;
+    font-weight: bold;
+}
+
+.kentta-ei-arvosteluja {
+    font-style: italic;
+    color: #777;
+}
+
+.kentta-arvostelut-otsikko {
+    color: #333;
+    font-size: 1.5rem;
+    margin-top: 30px;
+    margin-bottom: 15px;
+    font-family: 'Playfair Display', serif;
+}
+
+.kentta-arvostelu-taulukko {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+    background-color: #fff;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+.kentta-taulukko-otsikko th {
+    background-color: #81c784;
+    color: white;
+    text-align: left;
+    padding: 12px;
+    font-weight: bold;
+}
+
+.kentta-taulukko-runko td,
+.kentta-taulukko-otsikko th {
+    border-bottom: 1px solid #ddd;
+    padding: 12px;
+    text-align: left;
+}
+
+.kentta-taulukko-runko tr:hover {
+    background-color: #f9f9f9;
+}
+
+.kentta-pelaaja {
+    font-weight: bold;
+    color: #2c3e50;
+}
+
+.kentta-arvosana {
+    color: #e74c3c;
+    font-weight: bold;
+}
+
+.kentta-kommentti {
+    color: #666;
+}
+
+.kentta-paivamaara {
+    color: #888;
+    font-size: 0.9em;
+}
+
+@media screen and (max-width: 768px) {
+    .kentta-arvostelu-taulukko {
+        display: block;
+        overflow-x: auto;
+    }
+
+    .kentta-taulukko-otsikko {
+        display: none;
+    }
+
+    .kentta-taulukko-runko td {
+        display: block;
+        text-align: left;
+     
+    }
+
+    .kentta-taulukko-runko tr {
+        margin-bottom: 15px;
+        display: block;
+        border-bottom: 1px solid #ddd;
+        padding-bottom: 15px;
+    }
+
+    .kentta-taulukko-runko td:before {
+        content: attr(data-label);
+        font-weight: bold;
+        color: #2c3e50;
+        display: block;
+        margin-bottom: 5px;
+    }
+
+    .kentta-pelaaja-sarake:before {
+        content: "Pelaaja";
+    }
+
+    .kentta-arvosana-sarake:before {
+        content: "Arvosana";
+    }
+
+    .kentta-kommentti-sarake:before {
+        content: "Kommentti";
+    }
+
+    .kentta-paivamaara-sarake:before {
+        content: "Päivämäärä";
+    }
+}
+.golfprojekti-kentta-info-container {
+    padding: 20px;  
+    border-radius: 10px;
+    margin-top: 20px;
+}
+
+.golfprojekti-kentta-nimi {
+    font-size: 2.5rem;
+    color: #2c3e50;
+    margin-bottom: 20px;
+    text-align: center;
+    font-family: 'Playfair Display', serif;
+}
+
+.golfprojekti-kentta-par {
+    font-size: 1.5rem;
+    color: #2a9d8f;
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.golfprojekti-par-luku {
+    font-weight: bold;
+}
+
+.golfprojekti-reika-otsikko {
+    font-size: 2rem;
+    color: #34495e;
+    margin-bottom: 20px;
+    font-family: 'Playfair Display', serif;
+}
+
+.golfprojekti-golf-card {
+    background: linear-gradient(135deg, #ffffff, #f0f0f0);
+    border: 1px solid #ddd;
+    border-radius: 15px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    
+}
+
+    .golfprojekti-golf-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+    }
+
+.golfprojekti-card-body {
+    text-align: center;
+    padding: 15px; /* Vähennetään paddingia hieman */
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background-color: #a5d6a7;
+    border-radius: 10px; /* Lisätään reunapyöristys */
+}
+
+.golfprojekti-reika-numero {
+    font-size: 1.2rem; /* Pienennetään hieman fonttia */
+    color: #e74c3c;
+    margin-bottom: 5px; /* Vähennetään marginaalia */
+    font-weight: bold;
+}
+
+.golfprojekti-reika-tiedot {
+    font-size: 0.9rem; /* Pienennetään fonttia */
+    color: #555;
+}
+
+    .golfprojekti-reika-tiedot p {
+        margin-bottom: 2px; /* Vähennetään marginaalia */
+    }
+
+.golfprojekti-pituus-luku {
+    font-weight: bold;
+}
+
+.golfprojekti-ei-reikia {
+    font-style: italic;
+    color: #7f8c8d;
+    text-align: center;
+    margin-top: 20px;
+    font-size: 1.2rem;
+}
+
+@media (max-width: 992px) {
+    .col-lg-4 {
+        flex: 0 0 50%;
+        max-width: 50%;
+    }
+}
+
+@media (max-width: 768px) {
+    .col-md-6 {
+        flex: 0 0 100%;
+        max-width: 100%;
+    }
+
+    .row {
+        margin-left: 0;
+        margin-right: 0;
+    }
+}
+
+@media (max-width: 576px) {
+    .golfprojekti-kentta-nimi {
+        font-size: 2rem;
+    }
+
+    .golfprojekti-kentta-par {
+        font-size: 1.2rem;
+    }
+
+    .golfprojekti-reika-otsikko {
+        font-size: 1.5rem;
+    }
+}
+.omattiedot-otsikko {
+    font-size: 2.5rem;
+    color: #2c3e50;
+    margin-bottom: 20px;
+    text-align: center;
+    font-family: 'Playfair Display', serif;
+}
+
+.pelaaja-tiedot-kortti {
+    background-color: #f8f9fa;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    margin-bottom: 20px;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.tieto-rivi {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 15px;
+    border-bottom: 1px solid #ddd;
+    padding-bottom: 10px;
+}
+
+.tieto-otsikko {
+    font-size: 1.1rem;
+    color: #34495e;
+    font-weight: bold;
+    margin-right: 10px;
+    flex-basis: 120px;
+    padding-right: 10px;
+}
+
+.tieto-arvo {
+    font-size: 1.1rem;
+    color: #2c3e50;
+    flex-grow: 1;
+}
+
+.osoite-tiedot {
+    margin-top: 10px;
+    margin-left: -130px;
+}
+
+.osoite-tiedot .tieto-rivi {
+    display: flex;
+    flex-direction: column;
+    border-bottom: none;
+    padding-bottom: 0;
+    margin-bottom: 0;
+}
+
+.osoite-tiedot .tieto-rivi div {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #ddd;
+}
+
+.osoite-kentat {
+    display: flex;
+    gap: 20px;
+    width: 100%;
+}
+
+.profiilikuva {
+    max-width: 150px;
+    border-radius: 50%;
+    margin-top: 10px;
+}
+
+.profiili-linkit {
+    margin-top: 30px;
+    text-align: center;
+}
+
+.profiili-linkit .btn {
+    margin: 0 10px;
+}
+
+.profiili-linkit .btn-primary {
+    background-color: #007bff;
+    border-color: #007bff;
+}
+
+    .profiili-linkit .btn-primary:hover {
+        background-color: #0056b3;
+        border-color: #004080;
+    }
+
+.profiili-linkit .btn-secondary {
+    background-color: #28a745;
+    border-color: #28a745;
+}
+
+    .profiili-linkit .btn-secondary:hover {
+        background-color: #218838;
+        border-color: #1e7e34;
+    }
+
+@media (max-width: 768px) {
+    .osoite-tiedot {
+        margin-left: 0px;
+    }
+
+    .osoite-kentat {
+        flex-direction: column;
+    }
+}
+.tallenna-linkki {
+    margin-top: 30px;
+    text-align: center;
+}
+
+    .tallenna-linkki .btn {
+        margin: 0 10px;
+    }
+
+    .tallenna-linkki .btn-primary {
+        background-color: #007bff;
+        border-color: #007bff;
+    }
+
+        .tallenna-linkki .btn-primary:hover {
+            background-color: #0056b3;
+            border-color: #004080;
+        }
+
+    .tallenna-linkki .btn-secondary {
+        background-color: #28a745;
+        border-color: #28a745;
+    }
+
+        .tallenna-linkki .btn-secondary:hover {
+            background-color: #218838;
+            border-color: #1e7e34;
+        }
+.kilpailu-otsikko {
+    font-size: 2.5rem;
+    color: #2c3e50;
+    margin-bottom: 20px;
+    text-align: center;
+    font-family: 'Playfair Display', serif;
+}
+
+.kilpailu-form {
+    background-color: #f8f9fa;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    margin-bottom: 20px;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+}
+.golfkentta-card {
+    background-color: #fff;
+    border-radius: 10px;
+    padding: 15px;
+    margin-bottom: 10px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    border: 1px solid #ddd;
+    text-align: center;
+    min-height: 100px; /* varmistaa, että kortit ovat vähintään tietyn korkuisia */
+    display: flex;
+    align-items: center; /* keskittää sisällön pystysuunnassa */
+    justify-content: center;
+}
+
+    .golfkentta-card:hover {
+        background-color: #f0f0f0;
+    }
+
+    .golfkentta-card.active {
+        background-color: #d4edda;
+        border-color: #c3e6cb;
+        color: #155724;
+    }
+.kierros-tiedot-otsikko {
+    font-size: 2.5rem;
+    color: #1e3d10; /* Tummanvihreä otsikko */
+    margin-bottom: 20px;
+    text-align: center;
+    font-family: 'Playfair Display', serif;
+}
+
+.kierros-details-form {
+    background-color: #81c784; /* Vaaleanvihreä tausta */
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    margin-bottom: 20px;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.kierros-form-group {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.kierros-tieto-otsikko {
+    font-size: 1.1rem;
+    color: #34495e;
+    font-weight: bold;
+    margin-right: 10px;
+    flex-basis: 120px;
+    padding-right: 10px;
+}
+
+.kierros-tieto-arvo {
+    font-size: 1.1rem;
+    color: #0c3001; /* Tummanvihreä teksti */
+    flex-grow: 1;
+}
+
+.kierros-table {
+    background-color: #ffffff;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    margin-top: 20px;
+}
+
+.kierros-thead-light th {
+    background-color: #81c784; /* Vaaleanvihreä headeri */
+    color: #0c3001; /* Tummanvihreä teksti */
+    font-weight: bold;
+    padding: 12px;
+    text-align: left;
+    border-bottom: 2px solid #ddd;
+}
+
+.kierros-table tbody tr:nth-child(odd) {
+    background-color: #f0f4e3; /* Vaaleanvihreä vuorottelu */
+}
+
+.kierros-table tbody tr:hover {
+    background-color: #e6f4e5; /* Hieman vaaleampi vihreä hoverille */
+}
+
+.kierros-table td {
+    padding: 12px;
+    border-bottom: 1px solid #ddd;
+}
+
+.kierros-takaisin-linkki {
+    margin-top: 30px;
+    text-align: center;
+}
+
+    .kierros-takaisin-linkki .btn {
+        margin: 0 10px;
+    }
+
+    .kierros-takaisin-linkki .btn-secondary {
+        background-color: #28a745;
+        border-color: #28a745;
+    }
+
+        .kierros-takaisin-linkki .btn-secondary:hover {
+            background-color: #218838;
+            border-color: #1e7e34;
+        }
+
+.hyva-tiedot-kortti {
+    background-color: #81c784; /* Vaaleanvihreä tausta */
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    margin-bottom: 20px;
+}
+
+    .hyva-tiedot-kortti h3 {
+        color: #0c3001; /* Tummanvihreä otsikko */
+        font-size: 1.5rem;
+        margin-bottom: 1rem;
+        text-align: center;
+    }
+.golf-top-golfkentta-item {
+    background-color: #e6f4e5; /* Hieman vaaleampi vihreä */
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 10px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05); /* Hienovarainen varjo */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+    .golf-top-golfkentta-item div {
+        font-size: 1rem;
+        color: #0c3001;
+        margin-bottom: 0.5rem;
+        font-weight: bold;
+    }
+
+.golf-btn-outline-info {
+    color: #0c3001;
+    border-color: #81c784; /* Vaaleanvihreä border */
+    background-color: transparent;
+}
+
+    .golf-btn-outline-info:hover {
+        color: #ffffff;
+        background-color: #28a745; /* Kirkkaanvihreä tausta hoverille */
+        border-color: #28a745;
+    }
+.uusikierros-kentta-kortit {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.uusikierros-kentta-kortti {
+    background-color: #e6f4e5;
+    padding: 15px;
+    border-radius: 10px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    width: calc(33% - 10px);
+    min-width: 150px;
+    text-align: center;
+    color: #0c3001;
+}
+
+    .uusikierros-kentta-kortti:hover {
+        background-color: #81c784;
+        color: #ffffff;
+    }
+
+    .uusikierros-kentta-kortti.active {
+        background-color: #81c784;
+        color: #ffffff;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    }
+
+.uusikierros-otsikko {
+    font-size: 2.5rem;
+    color: #1e3d10;
+    margin-bottom: 20px;
+    text-align: center;
+    font-family: 'Playfair Display', serif;
+}
+
+.uusikierros-form {
+    background-color: #f0f4e3;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+    margin-bottom: 20px;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+    .uusikierros-form h4 {
+        color: #0c3001;
+        text-align: center;
+        font-size: 1.5rem;
+        margin-bottom: 20px;
+    }
+
+    .uusikierros-form hr {
+        border-top: 1px solid #81c784;
+        margin-bottom: 20px;
+    }
+
+.uusikierros-form-group label {
+    font-size: 1.1rem;
+    color: #34495e;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.uusikierros-form-control {
+    border: 2px solid #81c784;
+    border-radius: 5px;
+    padding: 10px;
+    width: 100%;
+    box-sizing: border-box;
+    transition: border-color 0.3s ease;
+}
+
+    .uusikierros-form-control:focus {
+        border-color: #28a745;
+        outline: none;
+    }
+.aboutpage-main-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.aboutpage-title {
+    font-size: 2.5rem;
+    color: #1e3d10;
+    margin-bottom: 20px;
+    text-align: center;
+    font-family: 'Playfair Display', serif;
+}
+
+.aboutpage-section {
+    background-color: #f0f4e3; /* Vaaleanvihreä tausta */
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    margin-bottom: 20px;
+    line-height: 1.7;
+    color: #34495e;
+}
+
+    .aboutpage-section h3 {
+        font-size: 2rem;
+        color: #0c3001;
+        margin-bottom: 20px;
+        font-family: 'Playfair Display', serif;
+        text-align: center;
+    }
+
+.aboutpage-text {
+    font-size: 1.1rem;
+    margin-bottom: 15px;
+}
+
+.aboutpage-highlight {
+    color: #2d7d05;
+    font-weight: bold;
+}
+
+.aboutpage-golf-icon {
+    width: 50px;
+    height: 50px;
+    margin: 20px auto;
+    display: block;
+    background-image: url('https://cdn-icons-png.flaticon.com/512/2994/2994132.png');
+    background-size: cover;
+}
+
+.list-group-item {
+    background-color: #f0f4e3; /* Vaaleanvihreä listan tausta */
+    border-color: #81c784; /* Vaaleanvihreä reunus */
+    color: #0c3001;
+}
+
+    .list-group-item strong {
+        color: #2d7d05; /* Tummempi vihreä lihavoidulle tekstiille */
+    }
+.contact-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.contact-title {
+    font-size: 2.5rem;
+    color: #1e3d10;
+    margin-bottom: 20px;
+    text-align: center;
+    font-family: 'Playfair Display', serif;
+}
+
+.contact-heading {
+    font-size: 1.5rem;
+    color: #0c3001;
+    margin-bottom: 10px;
+}
+
+.contact-info {
+    background-color: #ffffff;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    margin-bottom: 20px;
+    line-height: 1.7;
+    color: #34495e;
+}
+
+    .contact-info address {
+        font-style: normal;
+        margin-bottom: 15px;
+    }
+
+        .contact-info address strong {
+            color: #2d7d05;
+        }
+
+    .contact-info a {
+        color: #2d7d05;
+        text-decoration: none;
+    }
+
+        .contact-info a:hover {
+            color: #1e3d10;
+            text-decoration: underline;
+        }
+.pallo_create_container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+    background-color: #f0f4e3;
+    border-radius: 15px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.pallo_otsikko {
+    font-size: 2.5rem;
+    color: #1e3d10;
+    margin-bottom: 20px;
+    text-align: center;
+    font-family: 'Playfair Display', serif;
+}
+
+.pallo_form_group {
+    margin-bottom: 20px;
+}
+
+    .pallo_form_group label {
+        display: block;
+        font-size: 1.2rem;
+        color: #34495e;
+        margin-bottom: 5px;
+        font-weight: bold;
+    }
+
+.pallo_form_control {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #81c784;
+    border-radius: 5px;
+    font-size: 1.1rem;
+    transition: border-color 0.3s ease;
+}
+
+    .pallo_form_control:focus {
+        border-color: #2d7d05;
+        outline: none;
+    }
+
+.pallo_form_validation_error {
+    color: #e53e3e;
+    font-size: 0.9rem;
+    margin-top: 5px;
+}
+
+.pallo_reika_taulukko {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    background-color: #ffffff;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+    .pallo_reika_taulukko thead {
+        background-color: #f0f4e3;
+    }
+
+        .pallo_reika_taulukko thead th {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 2px solid #81c784;
+            color: #0c3001;
+            font-weight: 600;
+        }
+
+    .pallo_reika_taulukko tbody tr:nth-child(odd) {
+        background-color: #ffffff;
+    }
+
+    .pallo_reika_taulukko tbody tr:nth-child(even) {
+        background-color: #f8f8f8;
+    }
+
+    .pallo_reika_taulukko tbody td {
+        padding: 15px;
+        text-align: left;
+        border-bottom: 1px solid #e0e0e0;
+        color: #34495e;
+    }
+
+    .pallo_reika_taulukko tbody tr:last-child td {
+        border-bottom: none;
+    }
+
+.pallo_reika_numero {
+    font-weight: bold;
+    color: #2d7d05;
+}
+
+.pallo_par_select {
+    width: 80px;
+    padding: 8px;
+    border: 1px solid #81c784;
+    border-radius: 5px;
+    font-size: 1.1rem;
+    transition: border-color 0.3s ease;
+}
+
+    .pallo_par_select:focus {
+        border-color: #2d7d05;
+        outline: none;
+    }
+
+.pallo_tallenna_button {
+    background-color: #2d7d05;
+    color: white;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1.1rem;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    margin-right: 10px;
+}
+
+    .pallo_tallenna_button:hover {
+        background-color: #1e3d10;
+        transform: scale(1.05);
+    }
+
+.pallo_kierros_takaisin_linkki {
+    margin-top: 20px;
+}
+
+.pallo_takaisin_linkki {
+    color: #e53e3e;
+    text-decoration: none;
+    font-size: 1.1rem;
+}
+
+    .pallo_takaisin_linkki:hover {
+        color: #c53030;
+        text-decoration: underline;
+    }
+
+.pallo_validation_summary_errors {
+    color: #e53e3e;
+    font-size: 1rem;
+    margin-bottom: 1rem;
+}

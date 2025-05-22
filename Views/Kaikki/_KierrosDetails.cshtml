@@ -1,0 +1,40 @@
+﻿@model GolfProjekti.ViewModel.KierrosDetailsViewModel
+
+@{
+    ViewBag.Title = "KierrosDetails";
+}
+
+<h3>Kierroksen Tiedot</h3>
+
+
+
+<h4>Tulokset per reikä</h4>
+<div class="table-responsive">
+    <table class="table table-bordered table-sm">
+        <thead>
+            <tr>
+                @* Luodaan taulukon otsikkorivit reikien numeroille ja par-määrille *@
+                @for (int i = 1; i <= Model.TulosPerReika.Count; i++)
+                {
+                    <th>Reikä @i <br> Par @Model.TulosPerReika[i - 1].Par</th>
+                }
+            </tr>
+            <tr>
+                @* Luodaan rivi, jossa ilmoitetaan lyöntien määrä kullekin reiälle *@
+                @for (int i = 1; i <= Model.TulosPerReika.Count; i++)
+                {
+                    <th>Lyönnit</th>
+                }
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                @* Haetaan ja näytetään lyöntien määrä kullekin reiälle *@
+                @foreach (var reikaTulos in Model.TulosPerReika)
+                {
+                    <td>@reikaTulos.Lyonnit</td>
+                }
+            </tr>
+        </tbody>
+    </table>
+</div>

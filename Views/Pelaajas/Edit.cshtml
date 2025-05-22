@@ -1,0 +1,152 @@
+﻿@model GolfProjekti.Models.Pelaaja
+
+@{
+    @* Asettaa sivun otsikon "Edit" *@
+    ViewBag.Title = "Edit";
+}
+<br />
+@* Sivun otsikko "Muokkaa profiilia" *@
+<h2 class="omattiedot-otsikko">Muokkaa profiilia</h2>
+
+@* Käyttää Html.BeginFormia lomakkeen luomiseen. Parametrit null ohjaavat oletusarvoiseen toimintaan,
+    FormMethod.Post määrittää HTTP-metodin ja enctype mahdollistaa tiedostojen lähetyksen. *@
+@using (Html.BeginForm(null, null, FormMethod.Post, new { enctype = "multipart/form-data" }))
+{
+    @* Generoi piilotetun kentän estämään väärennetyt pyynnöt (Cross-Site Request Forgery). *@
+    @Html.AntiForgeryToken()
+
+    @* Päädiv, joka sisältää pelaajan tietojen muokkauskentät. *@
+    <div class="pelaaja-tiedot-kortti">
+        @* Piilotettu kenttä pelaajan ID:lle, tarvitaan tietojen päivitykseen. *@
+        @Html.HiddenFor(model => model.PelaajaID)
+
+        @* Yksittäinen rivi, joka sisältää otsikon ja syöttökentän etunimelle. *@
+        <div class="tieto-rivi">         
+            @Html.LabelFor(model => model.Etunimi, htmlAttributes: new { @class = "tieto-otsikko" })
+            <div class="tieto-arvo">            
+                @Html.EditorFor(model => model.Etunimi, new { htmlAttributes = new { @class = "form-control" } })
+                @* Näyttää validointivirheet etunimi-kentälle, jos niitä on, css-luokalla "text-danger". *@
+                @Html.ValidationMessageFor(model => model.Etunimi, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        @* Vastaava rakenne sukunimelle. *@
+        <div class="tieto-rivi">
+            @Html.LabelFor(model => model.Sukunimi, htmlAttributes: new { @class = "tieto-otsikko" })
+            <div class="tieto-arvo">
+                @Html.EditorFor(model => model.Sukunimi, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.Sukunimi, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        @* Vastaava rakenne syntymäajalle.  Käytetään TextBoxFor:ia, jotta voidaan määrittää input-tyyppi. *@
+        <div class="tieto-rivi">
+            @Html.LabelFor(model => model.Syntymaaika, htmlAttributes: new { @class = "tieto-otsikko" })
+            <div class="tieto-arvo">
+                @Html.TextBoxFor(model => model.Syntymaaika, "{0:yyyy-MM-dd}", new { @class = "form-control", type = "date" })
+                @Html.ValidationMessageFor(model => model.Syntymaaika, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        @* Vastaava rakenne tasoitukselle. *@
+        <div class="tieto-rivi">
+            @Html.LabelFor(model => model.Tasoitus, htmlAttributes: new { @class = "tieto-otsikko" })
+            <div class="tieto-arvo">
+                @Html.EditorFor(model => model.Tasoitus, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.Tasoitus, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        @* Vastaava rakenne sähköpostille. *@
+        <div class="tieto-rivi">
+            @Html.LabelFor(model => model.Sahkoposti, htmlAttributes: new { @class = "tieto-otsikko" })
+            <div class="tieto-arvo">
+                @Html.EditorFor(model => model.Sahkoposti, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.Sahkoposti, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        @* Vastaava rakenne puhelinnumerolle. *@
+        <div class="tieto-rivi">
+            @Html.LabelFor(model => model.Puhelin, htmlAttributes: new { @class = "tieto-otsikko" })
+            <div class="tieto-arvo">
+                @Html.EditorFor(model => model.Puhelin, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.Puhelin, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        @* Vastaava rakenne osoitteelle. *@
+        <div class="tieto-rivi">
+            @Html.LabelFor(model => model.Osoite, htmlAttributes: new { @class = "tieto-otsikko" })
+            <div class="tieto-arvo">
+                @Html.EditorFor(model => model.Osoite, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.Osoite, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        @* Vastaava rakenne postinumerolle. *@
+        <div class="tieto-rivi">
+            @Html.LabelFor(model => model.Postinumero, htmlAttributes: new { @class = "tieto-otsikko" })
+            <div class="tieto-arvo">
+                @Html.EditorFor(model => model.Postinumero, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.Postinumero, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        @* Vastaava rakenne kaupungille. *@
+        <div class="tieto-rivi">
+            @Html.LabelFor(model => model.Kaupunki, htmlAttributes: new { @class = "tieto-otsikko" })
+            <div class="tieto-arvo">
+                @Html.EditorFor(model => model.Kaupunki, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.Kaupunki, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        @* Vastaava rakenne maalle. *@
+        <div class="tieto-rivi">
+            @Html.LabelFor(model => model.Maa, htmlAttributes: new { @class = "tieto-otsikko" })
+            <div class="tieto-arvo">
+                @Html.EditorFor(model => model.Maa, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.Maa, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        @* Vastaava rakenne jäsenkentälle. *@
+        <div class="tieto-rivi">
+            @Html.LabelFor(model => model.Jasenkentta, htmlAttributes: new { @class = "tieto-otsikko" })
+            <div class="tieto-arvo">
+                @Html.EditorFor(model => model.Jasenkentta, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.Jasenkentta, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        @* Osio uuden kuvan lataamiseen. *@
+        <div class="tieto-rivi">
+            @* Label tiedoston latauskentälle. *@
+            @Html.Label("Lataa uusi kuva", htmlAttributes: new { @class = "tieto-otsikko" })
+            <div class="tieto-arvo">
+                @* Input-kenttä tiedoston valitsemiseen, tyyppi "file". *@
+                <input type="file" name="KuvaTiedosto" class="form-control" />
+            </div>
+        </div>
+
+        @* Ehtollinen osio nykyisen kuvan näyttämiseen, jos sellainen on olemassa. *@
+        @if (!string.IsNullOrEmpty(Model.Kuva))
+        {
+            <div class="tieto-rivi">
+                <span class="tieto-otsikko">Nykyinen kuva:</span>
+                <div class="tieto-arvo">
+                    @* Kuvan näyttäminen img-elementillä.  Url.Content muuntaa polun oikeaksi URL-muotoon. *@
+                    <img src="@Url.Content(Model.Kuva)" alt="Nykyinen kuva" class="profiilikuva" />
+                </div>
+            </div>
+        }
+
+        @* Painikkeet tietojen tallentamiseen ja perumiseen. *@
+        <div class="profiili-linkit">
+            <input type="submit" value="Tallenna" class="btn btn-primary" />
+            @* Linkki "Index" toimintoon, eli oletettavasti pelaajalistanäkymään. *@
+            @Html.ActionLink("Takaisin", "Index", null, new { @class = "btn btn-danger" })
+        </div>
+    </div>
+}

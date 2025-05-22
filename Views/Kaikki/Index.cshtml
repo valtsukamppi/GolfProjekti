@@ -1,0 +1,184 @@
+﻿@model GolfProjekti.ViewModel.KierrosIndexViewModel
+@{ 
+    ViewBag.Title = "Kaikki kierrokset";
+}
+<br />
+<h2 class="omattiedot-otsikko">Kaikki kierrokset</h2>
+
+@* Suodatinkontti *@
+<div id="filterContainer" class="card mb-3">
+    <div class="card-header">
+        @* Suodattimen toggle-linkki *@
+        <a id="filterToggle" href="#" class="text-decoration-none">
+            Suodattimet <i class="fas fa-filter"></i>
+        </a>
+    </div>
+    @* Suodatinlomake *@
+    <div class="card-body" id="filterBody" style="display: none;">
+        @using (Html.BeginForm("Index", "Kaikki", FormMethod.Get))
+        {
+            <div class="gt-form-row">
+                @* Golfkenttä-dropdown *@
+                <div class="gt-form-group gt-col-md-4">
+                    @Html.Label("Golfkenttä", new { @class = "col-form-label" })
+                    @Html.DropDownList("golfkenttaId", ViewBag.Golfkentat as SelectList, "Kaikki kentät", new { @class = "form-control" })
+                </div>
+                @* Pelipäivä-valitsin *@
+                <div class="gt-form-group gt-col-md-4">
+                    @Html.Label("Pelipäivä", new { @class = "col-form-label" })
+                    <input type="date" name="pelipaiva" class="form-control" value="@ViewBag.Pelipaiva" />
+                </div>
+                @* Pelaaja-nimi hakukenttä *@
+                <div class="gt-form-group gt-col-md-4">
+                    @Html.Label("Pelaaja", new { @class = "col-form-label" })
+                    <input type="text" name="pelaajaNimi" class="form-control" placeholder="Hae pelaajaa..." value="@ViewBag.PelaajaNimi" />
+                </div>
+            </div>
+            @* Hae-nappi *@
+            <button type="submit" class="btn gt-btn-green">Hae</button>
+            @* Tyhjennä haku -linkki *@
+            @Html.ActionLink("Tyhjennä haku", "Index", null, new { @class = "btn gt-btn-secondary" })
+        }
+    </div>
+</div>
+
+@* Ilmoitus parhaasta kierroksesta *@
+@if (Model.PieninYhteistulos.HasValue)
+{
+    <div class="alert alert-success">
+        Paras kierros: @Model.PieninYhteistulos
+    </div>
+}
+
+@* Kierros-taulukko *@
+<div class="table-responsive">
+    <table class="table kentta-arvostelu-taulukko">
+        <thead class="kentta-taulukko-otsikko">
+            <tr>
+                <th class="kentta-pelaaja-sarake">Pelaaja</th>
+                <th class="kentta-kommentti-sarake">Golfkenttä</th>
+                <th class="kentta-pelaaja-sarake">Pelipäivä</th>
+                <th class="kentta-pelaaja-sarake">Yhteistulos</th>
+                <th class="kentta-paivamaara-sarake">Lisätiedot</th>
+            </tr>
+        </thead>
+        <tbody>
+            @* Kierrosten läpikäynti *@
+            @foreach (var kierros in Model.Kierrokset)
+            {
+                @* Kierros-rivi *@
+                <tr class="kierros-row" data-kierros-id="@kierros.KierrosID">
+                    <td class="kentta-pelaaja">@kierros.PelaajaNimi</td>
+                    <td class="kentta-kommentti">@kierros.Golfkentta</td>
+                    <td class="kentta-paivamaara">@kierros.Pelipaiva.ToString("dd.MM.yyyy")</td>
+                    <td class="kentta-pelaaja">@kierros.Yhteistulos</td>
+                    <td><a href="#" class="gt-kierros-details-link" data-kierros-id="@kierros.KierrosID">Lisätiedot</a></td>
+                </tr>
+                @* Piilotettu rivi lisätiedoille *@
+                <tr class="gt-kierros-details-row" style="display:none;">
+                    <td colspan="5" id="gt-kierrosDetailsContainer_@kierros.KierrosID">
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+@* Kontti kierroksen yksityiskohdille (ei näytetä oletuksena) *@
+<div id="kierrosDetailsContainer" style="display:none;">
+</div>
+@* Sivutusnavigointi *@
+<nav aria-label="Sivutus">
+    <ul class="pagination justify-content-center">
+        @* Edellinen sivu -linkki *@
+        @if (Model.NykyinenSivu > 1)
+        {
+            <li class="page-item">
+                <a class="page-link" href="@Url.Action("Index", new {
+                    sivu = Model.NykyinenSivu - 1,
+                    golfkenttaId = Model.ValittuGolfkenttaId,
+                    pelipaiva = Model.ValittuPelipaiva?.ToString("yyyy-MM-dd"),
+                    pelaajaNimi = Model.PelaajaNimi
+                    })">Edellinen</a>
+            </li>
+        }
+
+        @* Sivunumerolinkit *@
+        @for (int i = 1; i <= Model.SivujaYhteensa; i++)
+        {
+            <li class="page-item @(i == Model.NykyinenSivu ? "active" : "")">
+                <a class="page-link" href="@Url.Action("Index", new {
+                    sivu = i,
+                    golfkenttaId = Model.ValittuGolfkenttaId,
+                    pelipaiva = Model.ValittuPelipaiva?.ToString("yyyy-MM-dd"),
+                    pelaajaNimi = Model.PelaajaNimi
+                    })">@i</a>
+                </li>
+            }
+
+        @* Seuraava sivu -linkki *@
+        @if (Model.NykyinenSivu < Model.SivujaYhteensa)
+        {
+            <li class="page-item">
+                <a class="page-link" href="@Url.Action("Index", new {
+                    sivu = Model.NykyinenSivu + 1,
+                    golfkenttaId = Model.ValittuGolfkenttaId,
+                    pelipaiva = Model.ValittuPelipaiva?.ToString("yyyy-MM-dd"),
+                    pelaajaNimi = Model.PelaajaNimi
+                    })">Seuraava</a>
+            </li>
+        }
+    </ul>
+</nav>
+
+
+@section scripts {
+    <script>
+            $(document).ready(function () {
+                 // Kierroksen tietojen haku ja näyttäminen
+                $('.gt-kierros-details-link').click(function (e) {
+                    e.preventDefault();
+                    var kierrosId = $(this).data('kierros-id');
+                   var detailsContainer = $('#gt-kierrosDetailsContainer_' + kierrosId);
+
+                    if (detailsContainer.is(':visible')) {
+                        detailsContainer.slideUp();
+                        return;
+                    }
+
+                    $.get('/Kaikki/KierrosDetails?id=' + kierrosId, function (data) {
+                        detailsContainer.html(data).slideDown();
+                    });
+                    $('.gt-kierros-details-row').not(detailsContainer.closest('tr')).hide();
+                    detailsContainer.closest('tr').show();
+
+                });
+
+                $('.kierros-row').click(function (e) {
+                    e.preventDefault();
+                    var kierrosId = $(this).data('kierros-id');
+                    var detailsContainer = $('#gt-kierrosDetailsContainer_' + kierrosId);
+
+                    if (detailsContainer.is(':visible')) {
+                        detailsContainer.slideUp();
+                        return;
+                    }
+
+                    $.get('/Kaikki/KierrosDetails?id=' + kierrosId, function (data) {
+                        detailsContainer.html(data).slideDown();
+                    });
+                    $('.gt-kierros-details-row').not(detailsContainer.closest('tr')).hide();
+                    detailsContainer.closest('tr').show();
+
+                });
+
+                 // Suodattimen näyttäminen/piilotus 
+                $('#filterToggle').click(function (e) {
+                    e.preventDefault();
+                    $('#filterBody').slideToggle();
+                });
+
+                
+            });
+    </script>
+}

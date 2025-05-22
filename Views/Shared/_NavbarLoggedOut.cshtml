@@ -1,0 +1,95 @@
+﻿@* Tämä näkymä näytetään, kun käyttäjä ei ole kirjautunut sisään *@
+@* Ylänavigointipalkki, jossa käytetään Bootstrapin luokkia ja omaa teemaa (golf-theme) *@
+<nav class="navbar navbar-expand-sm navbar-toggleable-sm golf-theme">
+    <div class="container">
+
+        @* Sivuston nimi, toimii linkkinä etusivulle *@
+        @Html.ActionLink("GolfScore", "Index", "Home", new { area = "" }, new { @class = "navbar-brand" })
+
+        @* Hampurilaispainike mobiilinäytöille *@
+        <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" title="Toggle navigation" aria-controls="navbarSupportedContent"
+                aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        @* Navigointivalikko *@
+        <div class="collapse navbar-collapse d-sm-inline-flex justify-content-between">
+
+            @* Vasemman reunan linkkilistaus *@
+            <ul class="navbar-nav flex-grow-1 justify-content-center">
+                
+                <li>@Html.ActionLink("Home", "Index", "Home", new { area = "" }, new { @class = "nav-link" })</li>
+
+                
+                <li>@Html.ActionLink("Kierrokset", "Index", "Kaikki", new { area = "" }, new { @class = "nav-link" })</li>
+
+                
+                <li>@Html.ActionLink("Pelaa", "Create", "Kierros", new { area = "" }, new { @class = "nav-link" })</li>
+
+                
+                <li>@Html.ActionLink("Golfkenttät", "Index", "Golfkentta", new { area = "" }, new { @class = "nav-link" })</li>
+
+                @* Dropdown sisältää useita näkymiä kilpailuihin liittyen *@
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" data-bs-toggle="dropdown" href="" role="button" aria-haspopup="true" aria-expanded="false">Kilpailu</a>
+                    <div class="dropdown-menu">
+                        
+                        <a class="dropdown-item" href="@Url.Action("Index", "Kilpailu")">Kaikki kilpailut</a>
+
+                        
+                        @Html.ActionLink("Luo uusi kilpailu", "Create", "Kilpailu", null, new { @class = "dropdown-item" })
+
+                        
+                        <a class="dropdown-item" href="@Url.Action("Index", "Kilpailu", new { tila = "meneillaan" })">Meneillään olevat kilpailut</a>
+
+                        
+                        <a class="dropdown-item" href="@Url.Action("Index", "Kilpailu", new { tila = "tulevat" })">Tulevat kilpailut</a>
+                    </div>
+                </li>
+            </ul>
+
+            @* Oikean reunan käyttäjätoiminnot *@
+            <ul class="navbar-nav ml-auto">
+
+                @* Linkki kirjautumissivulle *@
+                <li>@Html.ActionLink("Login", "Login", "Home", new { area = "" }, new { @class = "nav-link" })</li>
+
+                @* Linkki rekisteröitymissivulle *@
+                <li>@Html.ActionLink("Register", "Register", "Home", new { area = "" }, new { @class = "nav-link" })</li>
+
+                @* Teksti, joka kertoo onko käyttäjä kirjautunut sisään vai ei *@
+                <span class="login-status @(ViewBag.LoggedStatus == "Out" ? "out" : "in")">
+                    @if (ViewBag.LoggedStatus == "Out")
+                    {
+                        <i class="fas fa-sign-in-alt"></i>
+                        <span>Et ole kirjautunut</span>
+                    }
+                    else
+                    {
+                        <i class="fas fa-user-check"></i>
+                        <span>Olet kirjautunut</span>
+                    }
+                </span>
+
+                @* Profiilikuva näkyy pienellä ympyräkuvalla *@
+                <span class="badge">
+                    @if (ViewBag.LoggedStatus == "Out")
+                    {
+                        <img src="~/Images/default_profile.png" alt="Kirjaudu sisään" style="width: 30px; height: 30px; border-radius: 50%;" />
+                    }
+                    else
+                    {
+                        if (Session["ProfiilikuvaUrl"] != null)
+                        {
+                            <img src="@Session["ProfiilikuvaUrl"]" alt="kuva" style="width: 30px; height: 30px; border-radius: 50%;" />
+                        }
+                        else
+                        {
+                            <img src="~/Images/default_profile.png" alt="Profiilikuva" style="width: 30px; height: 30px; border-radius: 50%;" />
+                        }
+                    }
+                </span>
+            </ul>
+        </div>
+    </div>
+</nav>

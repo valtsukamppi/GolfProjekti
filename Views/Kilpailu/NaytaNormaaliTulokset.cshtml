@@ -1,0 +1,80 @@
+﻿@model List<GolfProjekti.ViewModel.NaytaNormaaliTulosViewModel>
+@{   
+    ViewBag.Title = "NaytaNormaaliTulokset";
+}
+
+<br />
+<h2 class="omattiedot-otsikko">NaytaNormaaliTulokset</h2>
+
+<h2>Tulokset - @ViewBag.KilpailuNimi</h2>
+
+@* Taulukko tulosten näyttämiseen *@
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            @* Pelaaja sarake *@
+            <th>Pelaaja</th>
+            @* Luodaan sarakkeet jokaiselle reiälle (1-18) *@
+            @for (int i = 1; i <= 18; i++)
+            {
+                <th>@i</th>
+            }
+            <th></th>
+        <tr>
+            @* Par-sarake *@
+            <th>Par</th>
+            @* Näytetään kunkin reiän par-määrä *@
+            @for (int i = 0; i < 18; i++)
+            {
+                @* Tarkistetaan onko reikä olemassa, jotta vältetään virheet *@
+                if (Model.FirstOrDefault()?.Reikatulokset.Count > i)
+                {
+                    @* Haetaan par-määrä ensimmäisen pelaajan reikäkohtaisista tuloksista *@
+                    <th>@Model.First().Reikatulokset[i].Par</th>
+                }
+                else
+                {
+                    @* Jos reikä ei ole olemassa, näytetään "-" *@
+                    <th>-</th>
+                }
+            }
+            <th>Yhteensä</th>
+        </tr>
+
+    </thead>
+    <tbody>
+        @* Käydään läpi jokainen pelaaja *@
+        @foreach (var p in Model)
+        {
+            <tr>
+                @* Näytetään pelaajan nimi *@
+                <td>@p.PelaajaNimi</td>
+                @* Näytetään pelaajan lyönnit jokaisella reiällä *@
+                @foreach (var r in p.Reikatulokset)
+                {
+                    <td>@r.Lyonnit</td>
+                }
+                @* Jos pelaajalla on vähemmän kuin 18 reikätulosta, täytetään loput "-" merkillä *@
+                @if (p.Reikatulokset.Count < 18)
+                {
+                    for (int i = p.Reikatulokset.Count + 1; i <= 18; i++)
+                    {
+                        <td>-</td>
+                    }
+                }
+                @* Näytetään pelaajan yhteislyönnit lihavoituna *@
+                <td><strong>@p.Yhteislyonnit</strong></td>
+            </tr>
+        }
+    </tbody>
+</table>
+@* Linkki takaisin *@
+@if (TempData["TakaisinUrl"] != null)
+{
+    <a href="@TempData["TakaisinUrl"]" class="btn btn-danger">Takaisin</a>
+}
+else
+{
+    @* Oletuslinkki takaisin kilpailunäkymään *@
+    @Html.ActionLink("Takaisin", "Index", "Kilpailu", new { area = "" }, new { @class = "pallo_takaisin_linkki" })
+}

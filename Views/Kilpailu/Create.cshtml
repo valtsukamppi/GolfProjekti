@@ -1,0 +1,65 @@
+﻿@model GolfProjekti.Models.Kilpailu
+
+@{
+    ViewBag.Title = "Create";
+}
+<br />
+<h2 class="kilpailu-otsikko">Luo kilpailu</h2>
+
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+
+    <div class="kilpailu-form">
+        <h4>Kilpailu</h4>
+        <hr />
+        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+        <div class="tieto-rivi">
+            @Html.LabelFor(model => model.Nimi, htmlAttributes: new { @class = "tieto-otsikko" })
+            <div class="tieto-arvo">
+                @Html.EditorFor(model => model.Nimi, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.Nimi, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="tieto-rivi">
+            @Html.LabelFor(model => model.GolfkenttaID, "Golfkentta", htmlAttributes: new { @class = "tieto-otsikko" })
+            <div class="tieto-arvo">
+                @Html.DropDownList("GolfkenttaID", null, htmlAttributes: new { @class = "form-control" })
+                @Html.ValidationMessageFor(model => model.GolfkenttaID, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="tieto-rivi">
+            @Html.LabelFor(model => model.PelimuotoID, "Pelimuoto", htmlAttributes: new { @class = "tieto-otsikko" })
+            <div class="tieto-arvo">
+                @Html.DropDownList("PelimuotoID", null, htmlAttributes: new { @class = "form-control" })
+                @Html.ValidationMessageFor(model => model.PelimuotoID, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="tieto-rivi">
+            @Html.LabelFor(model => model.Alkupaivamaara, htmlAttributes: new { @class = "tieto-otsikko" })
+            <div class="tieto-arvo">
+                @Html.TextBoxFor(model => model.Alkupaivamaara, new { @class = "form-control", @type = "date" })
+                @Html.ValidationMessageFor(model => model.Alkupaivamaara, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="tieto-rivi">
+            @Html.LabelFor(model => model.Loppupaivamaara, htmlAttributes: new { @class = "tieto-otsikko" })
+            <div class="tieto-arvo">
+                @Html.TextBoxFor(model => model.Loppupaivamaara, new { @class = "form-control", @type = "date" })
+                @Html.ValidationMessageFor(model => model.Loppupaivamaara, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="tieto-rivi">
+            <div class="tallenna-linkki">
+                <input type="submit" value="Luo" class="btn btn-primary" />
+                @Html.ActionLink("Takaisin", "Index", null, new { @class = "btn btn-danger" })
+            </div>
+        </div>
+    </div>
+}

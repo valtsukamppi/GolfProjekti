@@ -1,0 +1,108 @@
+﻿@model GolfProjekti.ViewModel.PistebogeySyottoViewModel
+@{    
+    ViewBag.Title = "SyotaPistebogeyTulos";
+}
+
+<br />
+<h2 class="omattiedot-otsikko">SyotaPistebogeyTulos</h2>
+
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+    @Html.HiddenFor(m => m.KilpailuID)
+    @Html.HiddenFor(m => m.PelaajaID)
+
+    @* Tarkistaa, onko lomakkeen syötteissä virheitä (ModelState ei ole validi).
+        Jos virheitä on, näytetään ne käyttäjälle yleisen virheilmoituksen muodossa. *@
+    if (!ViewData.ModelState.IsValid)
+    {
+        <div class="alert alert-danger">
+            @Html.ValidationSummary()
+        </div>
+    }
+
+    <p>Pelaaja: @Model.PelaajaNimi</p>
+
+    <div class="row">
+        <div class="col-md-6">
+            @* Reiät 1-9 osio *@
+            <h4>Reiät 1–9</h4>
+            <table class="kierros-table table table-bordered">
+                <thead class="kierros-thead-light">
+                    <tr>                    
+                        <th>Reikä</th>                    
+                        <th>Par</th>                    
+                        <th>Pisteet</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @* Loopataan reiät 1-9 läpi *@
+                    @for (int i = 0; i < 9; i++)
+                    {
+                        <tr>
+                            @* Reiän numero *@
+                            <td class="reika-numero">@Model.ReikaTulokset[i].ReikaNumero</td>
+                            @* Par-luku *@
+                            <td class="par-luku">@Model.ReikaTulokset[i].Par</td>
+                            <td>
+                                @* Piilokentät reiän tiedoille *@
+                                @Html.HiddenFor(m => m.ReikaTulokset[i].ReikaID)
+                                @Html.HiddenFor(m => m.ReikaTulokset[i].ReikaNumero)
+                                @* Syöttökenttä pisteille *@
+                                @Html.TextBoxFor(m => m.ReikaTulokset[i].Pisteet, new { @class = "pisteet-input", type = "number", min = "1", required = "required" })
+                                @* Validointiviesti pisteille *@
+                                @Html.ValidationMessageFor(m => m.ReikaTulokset[i].Pisteet, "", new { @class = "text-danger" })
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+        <div class="col-md-6">
+            @* Reiät 10-18 osio *@
+            <h4>Reiät 10–18</h4>
+            <table class="kierros-table table table-bordered">
+                <thead class="kierros-thead-light">
+                    <tr>                  
+                        <th>Reikä</th>                     
+                        <th>Par</th>                     
+                        <th>Pisteet</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @* Loopataan reiät 10-18 läpi *@
+                    @for (int i = 9; i < Model.ReikaTulokset.Count; i++)
+                    {
+                        <tr>                      
+                            <td class="reika-numero">@Model.ReikaTulokset[i].ReikaNumero</td>                       
+                            <td class="par-luku">@Model.ReikaTulokset[i].Par</td>
+                            <td>
+                                @* Piilokentät reiän tiedoille *@
+                                @Html.HiddenFor(m => m.ReikaTulokset[i].ReikaID)
+                                @Html.HiddenFor(m => m.ReikaTulokset[i].ReikaNumero)
+                                @* Syöttökenttä pisteille *@
+                                @Html.TextBoxFor(m => m.ReikaTulokset[i].Pisteet, new { @class = "pisteet-input", type = "number", min = "1", required = "required" })
+                                @* Validointiviesti pisteille *@
+                                @Html.ValidationMessageFor(m => m.ReikaTulokset[i].Pisteet, "", new { @class = "text-danger" })
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+    @* Painikkeet tulosten tallentamiseen ja takaisin navigointiin *@
+    <div class="kierros-takaisin-linkki">
+        <button type="submit" class="btn btn-primary">Tallenna tulokset</button>
+        @* Linkki takaisin *@
+        @if (TempData["TakaisinUrl"] != null)
+        {
+            <a href="@TempData["TakaisinUrl"]" class="btn btn-danger">Takaisin</a>
+        }
+        else
+        {
+            @* Oletuslinkki takaisin kilpailunäkymään *@
+            @Html.ActionLink("Takaisin", "Index", "Kilpailu", new { area = "" }, new { @class = "btn btn-danger" })
+        }
+    </div>
+}

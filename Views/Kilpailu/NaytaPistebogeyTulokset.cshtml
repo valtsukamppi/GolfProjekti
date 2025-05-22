@@ -1,0 +1,63 @@
+﻿@model List<GolfProjekti.ViewModel.NaytaPistebogeyTulosViewModel>
+@{
+    ViewBag.Title = "NaytaPistebogeyTulokset";
+}
+<br />
+<h2 class="omattiedot-otsikko">Pistebogey-tulokset - @ViewBag.KilpailuNimi</h2>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Pelaaja</th>
+            @for (int i = 1; i <= 18; i++)
+            {
+                <th>@i</th>
+            }
+            <th></th>
+        </tr>
+        <tr>
+            <th>Par</th>
+            @for (int i = 0; i < 18; i++)
+            {
+                if (Model.FirstOrDefault()?.Reiakohtaiset.Count > i)
+                {
+                    <th>@Model.First().Reiakohtaiset[i].Par</th>
+                }
+                else
+                {
+                    <th>-</th>
+                }
+            }
+            <th>Yhteensä</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var p in Model)
+        {
+            <tr>
+                <td>@p.PelaajaNimi</td>
+                @foreach (var r in p.Reiakohtaiset)
+                {
+                    <td>@r.Pisteet</td>
+                }
+                @if (p.Reiakohtaiset.Count < 18)
+                {
+                    for (int i = p.Reiakohtaiset.Count + 1; i <= 18; i++)
+                    {
+                        <td>-</td>
+                    }
+                }
+                <td><strong>@p.PisteetYhteensa</strong></td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+@if (TempData["TakaisinUrl"] != null)
+{
+    <a href="@TempData["TakaisinUrl"]" class="btn btn-danger">Takaisin</a>
+}
+else
+{
+    @Html.ActionLink("Takaisin", "Index", "Kilpailu", new { area = "" }, new { @class = "pallo_takaisin_linkki" })
+}

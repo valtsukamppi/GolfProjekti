@@ -1,0 +1,104 @@
+﻿@model GolfProjekti.ViewModel.SyotaScrambleTulosViewModel
+@{
+    ViewBag.Title = "SyotaScrambleTulos";
+}
+<br />
+<h2 class="omattiedot-otsikko">Syötä Scramble-tulos</h2>
+
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+    @Html.HiddenFor(model => model.KilpailuID)
+
+    // Tarkistaa, onko lomakeen syötteissä virheitä (ModelState ei ole validi). 
+    // Jos virheitä on, näytetään ne käyttäjälle yleisen virheilmoituksen muodossa.
+    if (!ViewData.ModelState.IsValid)
+    {
+        <div class="alert alert-danger">
+            @Html.ValidationSummary()
+        </div>
+    }
+
+    <div class="row">
+        <!-- Etuysi: Reiät 1-9 -->
+        <div class="col-md-6">
+            <h4>Reiät 1–9</h4>
+            <table class="kierros-table table table-bordered">
+                <thead class="kierros-thead-light">
+                    <tr>
+                        <th>Reikä</th>
+                        <th>Par</th>
+                        <th>Lyönnit</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @for (int i = 0; i < 9 && i < Model.Reikatulokset.Count; i++)
+                    {
+                        <tr>
+                            <td>
+                                @Model.Reikatulokset[i].ReikaNumero
+                                @Html.HiddenFor(m => m.Reikatulokset[i].ReikaID)
+                                @Html.HiddenFor(m => m.Reikatulokset[i].ReikaNumero)
+                            </td>
+                            <td>
+                                @Model.Reikatulokset[i].Par
+                                @Html.HiddenFor(m => m.Reikatulokset[i].Par)
+                            </td>
+                            <td>
+                                @Html.TextBoxFor(m => m.Reikatulokset[i].Lyonnit, new { @class = "pisteet-input", type = "number", min = "1", required = "required" })
+                                @Html.ValidationMessageFor(m => m.Reikatulokset[i].Lyonnit)
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Takaysi: Reiät 10-18 -->
+        <div class="col-md-6">
+            <h4>Reiät 10–18</h4>
+            <table class="kierros-table table table-bordered">
+                <thead class="kierros-thead-light">
+                    <tr>
+                        <th>Reikä</th>
+                        <th>Par</th>
+                        <th>Lyönnit</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @for (int i = 9; i < 18 && i < Model.Reikatulokset.Count; i++)
+                    {
+                        <tr>
+                            <td>
+                                @Model.Reikatulokset[i].ReikaNumero
+                                @Html.HiddenFor(m => m.Reikatulokset[i].ReikaID)
+                                @Html.HiddenFor(m => m.Reikatulokset[i].ReikaNumero)
+                            </td>
+                            <td>
+                                @Model.Reikatulokset[i].Par
+                                @Html.HiddenFor(m => m.Reikatulokset[i].Par)
+                            </td>
+                            <td>
+                                @Html.TextBoxFor(m => m.Reikatulokset[i].Lyonnit, new { @class = "pisteet-input", type = "number", min = "1", required = "required" })
+                                @Html.ValidationMessageFor(m => m.Reikatulokset[i].Lyonnit)
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="kierros-takaisin-linkki">
+        <button type="submit" class="btn btn-primary">Tallenna tulokset</button>
+        @if (TempData["TakaisinUrl"] != null)
+        {
+            <a href="@TempData["TakaisinUrl"]" class="btn btn-danger">Takaisin</a>
+        }
+        else
+        {
+            @Html.ActionLink("Takaisin", "Index", "Kilpailu", new { area = "" }, new { @class = "btn btn-danger" })
+        }
+    </div>
+}
+

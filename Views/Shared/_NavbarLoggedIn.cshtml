@@ -1,0 +1,71 @@
+﻿@* Tämä näkymä näytetään, kun käyttäjä on kirjautunut sisään *@
+<nav class="navbar navbar-expand-sm navbar-toggleable-sm golf-theme">
+    <div class="container">
+
+        @* Sivuston otsikko tai logo, joka toimii linkkinä etusivulle *@
+        @Html.ActionLink("GolfScore", "Index", "Home", new { area = "" }, new { @class = "navbar-brand" })
+
+        @* Hamburger-menu mobiililaitteita varten *@
+        <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" title="Toggle navigation" aria-controls="navbarSupportedContent"
+                aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        @* Navigointivalikko *@
+        <div class="collapse navbar-collapse d-sm-inline-flex justify-content-between">
+            <ul class="navbar-nav flex-grow-1 justify-content-center">
+
+                <li>@Html.ActionLink("Home", "Index", "Home", new { area = "" }, new { @class = "nav-link" })</li>
+                <li>@Html.ActionLink("Kierrokset", "Index", "Kaikki", new { area = "" }, new { @class = "nav-link" })</li>
+                <li>@Html.ActionLink("Pelaa", "Create", "Kierros", new { area = "" }, new { @class = "nav-link" })</li>
+                <li>@Html.ActionLink("Golfkenttät", "Index", "Golfkentta", new { area = "" }, new { @class = "nav-link" })</li>
+
+                @*  Dropdown eri kilpailunäkymille *@
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" data-bs-toggle="dropdown" href="" role="button" aria-haspopup="true" aria-expanded="false">Kilpailu</a>
+                    <div class="dropdown-menu">
+                        <a class="dropdown-item" href="@Url.Action("Index", "Kilpailu")">Kaikki kilpailut</a>
+                        @Html.ActionLink("Luo uusi kilpailu", "Create", "Kilpailu", null, new { @class = "dropdown-item" })
+                        <a class="dropdown-item" href="@Url.Action("Index", "Kilpailu", new { tila = "meneillaan" })">Meneillään olevat kilpailut</a>
+                        <a class="dropdown-item" href="@Url.Action("Index", "Kilpailu", new { tila = "tulevat" })">Tulevat kilpailut</a>
+                    </div>
+                </li>
+
+            </ul>
+
+            @* Profiilin hallinta ja uloskirjautuminen. Asetettu vasemmalle navbar. *@
+            <ul class="navbar-nav ml-auto">
+                <form class="d-flex">
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" data-bs-toggle="dropdown" href="" role="button" aria-haspopup="true" aria-expanded="false">Profiili</a>
+                    <div class="dropdown-menu">
+                        <a class="dropdown-item" href="@Url.Action("Index", "Pelaajas")">Omat Tiedot</a>
+                        <a class="dropdown-item" href="@Url.Action("OmatKierrokset", "Pelaajas")">Omat Kierrokset</a>
+                        <a class="dropdown-item" href="@Url.Action("OmatKilpailut", "Kilpailu")">Omat Kilpailut</a>
+                    </div>
+                </li>
+                <li>@Html.ActionLink("LogOut", "LogOut", "Home", new { area = "" }, new { @class = "nav-link" })</li>
+
+                @* Profiilikuva oikeassa yläkulmassa *@
+                <span class="badge">
+                    @if (ViewBag.LoggedStatus == "Out")
+                    {
+                        <img src="~/Images/default_profile.png" alt="Kirjaudu sisään" style="width: 30px; height: 30px; border-radius: 50%;" />
+                    }
+                    else
+                    {
+                        if (Session["ProfiilikuvaUrl"] != null)
+                        {
+                            <img src="@Session["ProfiilikuvaUrl"]" alt="kuva" style="width: 30px; height: 30px; border-radius: 50%;" />
+                        }
+                        else
+                        {
+                            <img src="~/Images/default_profile.png" alt="Profiilikuva" style="width: 30px; height: 30px; border-radius: 50%;" />
+                        }
+                    }
+                </span>
+                </form>
+            </ul>
+        </div>
+    </div>
+</nav>

@@ -1,0 +1,49 @@
+﻿@model GolfProjekti.Models.Golfkentta
+@{
+    ViewBag.Title = "Info";
+}
+
+<div class="golfprojekti-kentta-info-container">
+    @* Näyttää golfkentän nimen *@
+    <h2 class="golfprojekti-kentta-nimi">@Model.Nimi</h2>
+    @* Näyttää golfkentän par-luvun *@
+    <p class="golfprojekti-kentta-par">Kentän Par: <span class="golfprojekti-par-luku">@ViewBag.yhteispar</span></p>
+
+    @* Näyttää reikien tiedot*@
+    <h3 class="golfprojekti-reika-otsikko">Reikien tiedot</h3>
+    @* Tarkistaa, onko reikiä olemassa *@
+    @if (ViewBag.reika != null && ((List<GolfProjekti.Models.Reika>)ViewBag.reika).Any())
+    {
+        // Luo rivin, jossa on 1-3 korttia riippuen näytön leveydestä
+        <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+            @* Käy läpi kaikki reiät*@
+            @foreach (var reika in (List<GolfProjekti.Models.Reika>)ViewBag.reika)
+            {
+                // Luo kortin jokaiselle reiälle
+                <div class="col">
+                    <div class="card h-100 golfprojekti-golf-card">
+                        @* Kortin sisällön div *@
+                        <div class="golfprojekti-card-body">
+                            @* Näyttää reiän numeron *@
+                            <h5 class="card-title golfprojekti-reika-numero">Reikä @reika.ReikaNumero</h5>
+                            @* Näyttää reiän par-luvun ja pituuden *@
+                            <div class="golfprojekti-reika-tiedot">
+                                <p><strong>Par:</strong> <span class="golfprojekti-par-luku">@reika.Par</span></p>
+                                <p><strong>Pituus:</strong> <span class="golfprojekti-pituus-luku">@reika.Pituus</span></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+    else
+    {
+        // Jos reikiä ei ole, näyttää viestin
+        <p class="golfprojekti-ei-reikia">Ei vielä reikiä lisätty.</p>
+    }
+</div>
+@* Linkki takaisin edelliselle sivulle *@
+<div class="golf-back-link">
+    @Html.ActionLink("Takaisin", "Index")
+</div>

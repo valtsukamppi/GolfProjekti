@@ -1,0 +1,65 @@
+﻿@model GolfProjekti.Models.Golfkentta
+@{
+    
+    ViewBag.Title = "Arvostelut";
+}
+
+<div class="kentta-arvostelu-container">
+    
+    <h2 class="kentta-kentta-nimi">@Model.Nimi</h2>
+    
+    <p class="kentta-kentta-sijainti"><i class="fas fa-map-marker-alt"></i> Sijainti: @Model.Sijainti</p>
+
+    @* Näyttää keskiarvon *@
+    <h3 class="kentta-keskiarvo-otsikko">Keskiarvo:</h3>
+    <p class="kentta-keskiarvo">
+        @* Jos keskiarvo on suurempi kuin 0, näytetään se, muuten ilmoitetaan ettei arvosteluja ole *@
+        @if ((double)ViewBag.Keskiarvo > 0)
+        {
+            <span class="kentta-arvosana">@($"{ViewBag.Keskiarvo:F1} / 5")</span>
+        }
+        else
+        {
+            <em class="kentta-ei-arvosteluja">Ei vielä arvosteluja</em>
+        }
+    </p>
+
+    @* Näyttää arvostelut *@
+    <h3 class="kentta-arvostelut-otsikko">Arvostelut:</h3>
+    @* Jos arvosteluja on, näytetään ne taulukossa, muuten ilmoitetaan ettei arvosteluja ole *@
+    @if (ViewBag.Arvostelut != null && ((List<GolfProjekti.Models.Arvostelu>)ViewBag.Arvostelut).Any())
+    {
+        <div class="table-responsive">
+            <table class="table kentta-arvostelu-taulukko">
+                <thead class="kentta-taulukko-otsikko">
+                    <tr>
+                        <th class="kentta-pelaaja-sarake">Pelaaja</th>
+                        <th class="kentta-arvosana-sarake">Arvosana</th>
+                        <th class="kentta-kommentti-sarake">Kommentti</th>
+                        <th class="kentta-paivamaara-sarake">Päivämäärä</th>
+                    </tr>
+                </thead>
+                <tbody class="kentta-taulukko-runko">
+                    @* Käydään läpi kaikki arvostelut ja näytetään niiden tiedot *@
+                    @foreach (var arvostelu in (List<GolfProjekti.Models.Arvostelu>)ViewBag.Arvostelut)
+                    {
+                        <tr>
+                            <td class="kentta-pelaaja">@arvostelu.Pelaaja.Etunimi</td>
+                            <td class="kentta-arvosana">@arvostelu.Arvosana</td>
+                            <td class="kentta-kommentti">@arvostelu.Kommentti</td>
+                            <td class="kentta-paivamaara">@arvostelu.Arvostelupaivamaara.ToShortDateString()</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+    else
+    {
+        <p class="kentta-ei-arvosteluja">Ei arvosteluja vielä.</p>
+    }
+</div>
+@* Linkki takaisin edelliselle sivulle *@
+<div class="golf-back-link">
+    @Html.ActionLink("Takaisin", "Index")
+</div>

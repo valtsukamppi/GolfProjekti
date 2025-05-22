@@ -1,0 +1,227 @@
+﻿@model List<GolfProjekti.ViewModel.OmaKilpailuViewModel>
+@{
+    
+    ViewBag.Title = "OmatKilpailut";
+    @* Hakee käyttäjän liittymät kilpailut ViewBagista, jos on, muuten luo uuden listan *@
+    var liitetytKilpailut = ViewBag.liitetytKilpailut as List<int> ?? new List<int>();
+    var syotetyt = ViewBag.SyotetytTulokset as List<int> ?? new List<int>();
+    var liitetyt = liitetytKilpailut ?? new List<int>();
+}
+<br />
+
+<h2 class="omattiedot-otsikko">Omat Kilpailut</h2>
+
+@* Näyttää ilmoituksen, jos TempData sisältää viestin (esim. onnistuneen liittymisen jälkeen) *@
+@if (TempData["Message"] != null)
+{
+    <div class="alert alert-warning">
+        @TempData["Message"]
+    </div>
+}
+@* Suodattimien sisältämä kortti *@
+<div id="filterContainer" class="card mb-3">
+    <div class="card-header">
+        @* Linkki, jolla suodattimet saa näkyviin/piiloon *@
+        <a id="filterToggle" href="#" class="text-decoration-none">
+            Suodattimet <i class="fas fa-filter"></i>
+        </a>
+    </div>
+    @* Suodattimien sisältö, joka on oletuksena piilotettu *@
+    <div class="card-body" id="filterBody" style="display: none;">
+        @* Lomake suodattimien lähettämiseen *@
+        @using (Html.BeginForm("OmatKilpailut", "Kilpailu", FormMethod.Get))
+        {
+            <div class="gt-form-row">
+                @* Golfkenttä-suodatin *@
+                <div class="gt-form-group gt-col-md-4">
+                    <label>Golfkenttä:</label>
+                    @* Pudotusvalikko golfkentän valitsemiseksi *@
+                    @Html.DropDownList("golfkenttaId", (SelectList)ViewBag.Golfkentat, "Kaikki", new { @class = "form-control mr-2" })
+                </div>
+                @* Pelimuoto-suodatin *@
+                <div class="gt-form-group gt-col-md-4">
+                    <label>Pelimuoto:</label>
+                    @* Pudotusvalikko pelimuodon valitsemiseksi *@
+                    @Html.DropDownList("pelimuotoId", (SelectList)ViewBag.Pelimuodot, "Kaikki", new { @class = "form-control" })
+                </div>
+            </div>
+            @* Lähetyspainike suodattimien käyttämiseksi *@
+            <button type="submit" class="btn gt-btn-green">Hae</button>
+            @* Linkki suodattimien tyhjentämiseksi *@
+            <a href="@Url.Action("OmatKilpailut", "Kilpailu", new { tila = Request.QueryString["tila"] })" class="btn gt-btn-secondary">Tyhjennä</a>
+        }
+    </div>
+</div>
+@* Kilpailujen näyttämiseen käytettävä taulukko *@
+<div class="table-responsive">
+    <table class="table kentta-arvostelu-taulukko">      
+        <thead class="kentta-taulukko-otsikko">
+            <tr>
+                <th>Nimi</th>
+                <th>Pelimuoto</th>
+                <th>Kenttä</th>
+                <th>Alkamispäivä</th>
+                <th>Tyyppi</th>
+                <th>Lisätiedot</th>
+                <th></th>
+            </tr>
+        </thead>       
+        <tbody class="kentta-taulukko-runko">
+            @* Käydään läpi jokainen kilpailu mallissa *@
+            @foreach (var item in Model)
+            {
+                <tr>
+                    @* Näytetään kilpailun nimi *@
+                    <td>@item.KilpailuNimi</td>                 
+                    <td>@item.Pelimuoto</td>                  
+                    <td>@item.Kentta</td>                  
+                    <td>@item.Alkupaiva.ToShortDateString()</td>                 
+                    <td>@item.Tyyppi</td>
+                    @* Näytetään lisätietoja kilpailusta riippuen tyypistä *@
+                    <td>
+                        @* Jos kilpailu on joukkuekilpailu, näytetään joukkueen pelaajat *@
+                        @if (item.Tyyppi == "Joukkue" && item.JoukkueenPelaajat != null)
+                        {
+                            <strong>Joukkue:</strong>
+                            <ul>
+                                @* Käydään läpi joukkueen pelaajat *@
+                                @foreach (var pelaaja in item.JoukkueenPelaajat)
+                                {
+                                    @* Näytetään pelaajan nimi *@
+                                    <li>@pelaaja</li>
+                                }
+                            </ul>
+                        }
+                        @* Jos kilpailu on MatchPlay-kilpailu, näytetään vastustaja *@
+                        else if (item.Tyyppi == "MatchPlay")
+                        {
+                            <strong>Vastustaja:</strong> @item.Vastustaja <br />
+                        }
+                    </td>
+                    @* Toiminnot-sarake *@
+                    <td>
+                        @* Näytetään linkit tulosten näyttämiseen ja syöttämiseen pelimuodon mukaan *@
+                        @if (item.Pelimuoto == "Normaali")
+                        {
+                            @* Linkki normaalien tulosten näyttämiseen *@
+                            @Html.ActionLink("Näytä tulokset", "NaytaNormaaliTulokset", "Kilpailu", new { kilpailuId = item.KilpailuID }, null)
+                            @* Jos käyttäjä on liittynyt kilpailuun eikä ole vielä syöttänyt tuloksia, näytetään linkki tulosten syöttämiseen *@
+                            if (liitetytKilpailut.Contains(item.KilpailuID) &&
+                                !(ViewBag.SyotetytTulokset as List<int>).Contains(item.KilpailuID))
+                            {
+                                @Html.Raw(" | ")
+                                @* Linkki normaalien tulosten syöttämiseen *@
+                                @Html.ActionLink("Syötä tulokset", "SyotaNormaaliTulos", "Kilpailu", new { kilpailuId = item.KilpailuID }, null)
+                            }
+                            @* Jos käyttäjä on jo syöttänyt tulokset, näytetään siitä ilmoitus *@
+                            else if ((ViewBag.SyotetytTulokset as List<int>).Contains(item.KilpailuID))
+                            {
+                                @Html.Raw(" | <span class='text-muted'>(Tulos syötetty)</span>")
+                            }
+                        }
+                        else if (item.Pelimuoto == "Pistebogey")
+                        {
+                            @* Linkki pistebogey-tulosten näyttämiseen *@
+                            @Html.ActionLink("Näytä Pistebogey", "NaytaPistebogeyTulokset", "Kilpailu", new { kilpailuId = item.KilpailuID }, null)
+                            @* Jos käyttäjä on liittynyt kilpailuun eikä ole vielä syöttänyt tuloksia, näytetään linkki tulosten syöttämiseen *@
+                            if (liitetyt.Contains(item.KilpailuID) && !syotetyt.Contains(item.KilpailuID))
+                            {
+                                @Html.Raw(" | ")
+                                @* Linkki pistebogey-tulosten syöttämiseen *@
+                                @Html.ActionLink("Syötä tulokset", "SyotaPistebogeyTulos", "Kilpailu", new { kilpailuId = item.KilpailuID }, null)
+                            }
+                            @* Jos käyttäjä on syöttänyt tulokset *@
+                            else if (syotetyt.Contains(item.KilpailuID))
+                            {
+                                @Html.Raw(" | <span class='text-muted'>(Tulos syötetty)</span>")
+                            }
+                        }
+                        else if (item.Pelimuoto == "Scramble")
+                        {
+                            @* Linkki scramble-tulosten näyttämiseen *@
+                            @Html.ActionLink("Näytä Scramble", "NaytaScrambleTulokset", "Kilpailu", new { kilpailuId = item.KilpailuID }, null)
+                            @* Jos käyttäjä on liittynyt kilpailuun eikä ole syöttänyt tuloksia *@
+                            if (liitetyt.Contains(item.KilpailuID) && !syotetyt.Contains(item.KilpailuID))
+                            {
+                                @Html.Raw(" | ")
+                                @* linkki scramble tulosten syöttämiseen *@
+                                @Html.ActionLink("Syötä tulokset", "SyotaScrambleTulos", "Kilpailu", new { kilpailuId = item.KilpailuID }, null)
+                            }
+                            @* Jos käyttäjä on syöttänyt tulokset *@
+                            else if (syotetyt.Contains(item.KilpailuID))
+                            {
+                                @Html.Raw(" | <span class='text-muted'>(Tulos syötetty)</span>")
+                            }
+                        }
+                        else if (item.Pelimuoto == "MatchPlay")
+                        {
+                            @* Linkki matchplay-tulosten näyttämiseen *@
+                            @Html.ActionLink("Näytä MatchPlay", "NaytaMatchPlayTulokset", "Kilpailu", new { kilpailuId = item.KilpailuID }, null)
+                            @* jos käyttäjä on liittynyt eikä ole syöttänyt tuloksia *@
+                            if (liitetyt.Contains(item.KilpailuID) && !syotetyt.Contains(item.KilpailuID))
+                            {
+                                @Html.Raw(" | ")
+                                @* linkki matchplay tulosten syöttämiseen *@
+                                @Html.ActionLink("Syötä tulokset", "SyotaMatchPlayTulos", "Kilpailu", new { kilpailuId = item.KilpailuID }, null)
+                            }
+                            @* jos käyttäjä on syöttänyt tulokset *@
+                            else if (syotetyt.Contains(item.KilpailuID))
+                            {
+                                @Html.Raw(" | <span class='text-muted'>(Tulos syötetty)</span>")
+                            }
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+    @* Sivutusnavigointi *@
+    <nav aria-label="Sivutus">
+        <ul class="pagination justify-content-center">
+            @* Jos ei olla ensimmäisellä sivulla, näytetään "Edellinen" -linkki *@
+            @if (ViewBag.NykyinenSivu > 1)
+            {
+                <li class="page-item">
+                    <a class="page-link" href="@Url.Action("OmatKilpailut", new {
+                        sivu = ViewBag.NykyinenSivu - 1,
+                        golfkenttaId = ViewBag.ValittuGolfkenttaId,
+                        pelimuotoId = ViewBag.ValittuPelimuotoId
+                    })">Edellinen</a>
+                </li>
+            }
+
+            @* Näytetään linkit kaikille sivuille *@
+            @for (int i = 1; i <= ViewBag.SivujaYhteensa; i++)
+            {
+                @* Aktiivinen sivu korostetaan *@
+                <li class="page-item @(i == ViewBag.NykyinenSivu ? "active" : "")">
+                    <a class="page-link" href="@Url.Action("OmatKilpailut", new {
+                        sivu = i,
+                        golfkenttaId = ViewBag.ValittuGolfkenttaId,
+                        pelimuotoId = ViewBag.ValittuPelimuotoId
+                    })">@i</a>
+                </li>
+            }
+            @* Jos ei olla viimeisellä sivulla, näytetään "Seuraava" -linkki *@
+            @if (ViewBag.NykyinenSivu < ViewBag.SivujaYhteensa)
+            {
+                <li class="page-item">
+                    <a class="page-link" href="@Url.Action("OmatKilpailut", new {
+                        sivu = ViewBag.NykyinenSivu + 1,
+                        golfkenttaId = ViewBag.ValittuGolfkenttaId,
+                        pelimuotoId = ViewBag.ValittuPelimuotoId
+                    })">Seuraava</a>
+                </li>
+            }
+        </ul>
+    </nav>
+</div>
+@section scripts {
+    <script>
+        @* Käsittelee suodatinlinkin klikkauksen *@
+        $('#filterToggle').click(function (e) {
+            e.preventDefault(); @* Estää linkin oletusarvoisen toiminnan *@
+            $('#filterBody').slideToggle(); @* Näyttää/piilottaa suodattimet liukuvalla animaatiolla *@
+        });
+    </script>
+}

@@ -1,0 +1,94 @@
+﻿@model GolfProjekti.ViewModel.KierrosDetailsViewModel
+
+@{
+    @* Asettaa sivun otsikon "KierrosDetails" *@
+    ViewBag.Title = "KierrosDetails";
+}
+<br />
+@* Sivun otsikko "Kierroksen tiedot" *@
+<h2 class="omattiedot-otsikko">Kierroksen tiedot</h2>
+
+@* Div elementti, joka sisältää kierroksen perustiedot *@
+<div class="kierros-details-form">
+    @* Näyttää pelaajan nimen *@
+    <div class="kierros-form-group d-flex">
+        <label class="kierros-tieto-otsikko">Pelaaja:</label>
+        <span class="kierros-tieto-arvo">@Model.PelaajaNimi</span>
+    </div>
+    @* Näyttää golfkentän nimen *@
+    <div class="kierros-form-group d-flex">
+        <label class="kierros-tieto-otsikko">Golfkenttä:</label>
+        <span class="kierros-tieto-arvo">@Model.Golfkentta</span>
+    </div>
+    @* Näyttää pelipäivän *@
+    <div class="kierros-form-group d-flex">
+        <label class="kierros-tieto-otsikko">Pelipäivä:</label>
+        <span class="kierros-tieto-arvo">@Model.Pelipaiva.ToString("dd.MM.yyyy")</span>
+    </div>
+    @* Näyttää yhteistuloksen *@
+    <div class="kierros-form-group d-flex">
+        <label class="kierros-tieto-otsikko">Yhteistulos:</label>
+        <span class="kierros-tieto-arvo">@Model.Yhteistulos</span>
+    </div>
+</div>
+
+@* Otsikko reikien tuloksille *@
+<h4 class="kierros-tulokset-otsikko">Tulokset per reikä</h4>
+<div class="row">
+    @* Vasemmanpuoleinen taulukko rei'ille 1-9 *@
+    <div class="col-md-6">
+        <div class="kierros-table-responsive">
+            <table class="kierros-table table table-bordered">
+                <thead class="kierros-thead-light">
+                    <tr>
+                        <th class="kierros-table-reika">Reikä</th>
+                        <th class="kierros-table-par">Par</th>
+                        <th class="kierros-table-lyonnit">Lyönnit</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @* Käydään läpi reiät 1-9 *@
+                    @foreach (var reika in Model.TulosPerReika.Take(9))
+                    {
+                        <tr>
+                            <td class="kierros-table-reika">@reika.ReikaNumero</td>
+                            <td class="kierros-table-par">@reika.Par</td>
+                            <td class="kierros-table-lyonnit">@reika.Lyonnit</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+    @* Oikeanpuoleinen taulukko rei'ille 10-18 *@
+    <div class="col-md-6">
+        <div class="kierros-table-responsive">
+            <table class="kierros-table table table-bordered">
+                <thead class="kierros-thead-light">
+                    <tr>
+                        <th class="kierros-table-reika">Reikä</th>
+                        <th class="kierros-table-par">Par</th>
+                        <th class="kierros-table-lyonnit">Lyönnit</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @* Käydään läpi reiät 10-18 *@
+                    @foreach (var reika in Model.TulosPerReika.Skip(9))
+                    {
+                        <tr>
+                            <td class="kierros-table-reika">@reika.ReikaNumero</td>
+                            <td class="kierros-table-par">@reika.Par</td>
+                            <td class="kierros-table-lyonnit">@reika.Lyonnit</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+@* Linkit takaisin omiin kierroksiin ja tulosten muokkaamiseen *@
+<div class="kierros-takaisin-linkki">
+    <a href="@Url.Action("OmatKierrokset", "Pelaajas")" class="btn btn-danger">Takaisin</a>
+    <a href="@Url.Action("MuokkaaTuloksia", "Pelaajas", new { kierrosId = Model.KierrosID })" class="btn btn-warning">Muokkaa</a>
+</div>

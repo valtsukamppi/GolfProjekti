@@ -1,0 +1,95 @@
+﻿@model GolfProjekti.ViewModel.RegisterViewModel
+
+@{    
+    ViewBag.Title = "Register";
+}
+
+@* Rekisteröintisivun pääkontaineri *@
+<div class="register-page-container">
+
+    <h2>Register</h2>
+
+    @* Aloitetaan lomake, joka lähettää POST-pyynnön nykyiseen kontrolleriin ja metodiin *@
+    @using (Html.BeginForm())
+    {
+        @* CSRF-suojaus väärinkäytöksiä vastaan *@
+        @Html.AntiForgeryToken()
+
+        <div class="form-horizontal">
+            <hr />
+
+            @* Näytetään mahdolliset yleiset validointivirheet *@
+            @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+            @* Ensimmäinen rivi: Etunimi ja Sukunimi *@
+            <div class="register-page-form-row">
+                <div class="form-group register-page-form-group">
+                    @Html.LabelFor(model => model.Etunimi, htmlAttributes: new { @class = "control-label" })
+                    <div class="col-md-10">
+                        @Html.EditorFor(model => model.Etunimi, new { htmlAttributes = new { @class = "form-control register-page-form-control" } })
+                        @Html.ValidationMessageFor(model => model.Etunimi, "", new { @class = "text-danger register-page-text-danger" })
+                    </div>
+                </div>
+
+                <div class="form-group register-page-form-group">
+                    @Html.LabelFor(model => model.Sukunimi, htmlAttributes: new { @class = "control-label" })
+                    <div class="col-md-10">
+                        @Html.EditorFor(model => model.Sukunimi, new { htmlAttributes = new { @class = "form-control register-page-form-control" } })
+                        @Html.ValidationMessageFor(model => model.Sukunimi, "", new { @class = "text-danger register-page-text-danger" })
+                    </div>
+                </div>
+            </div>
+
+            @* Toinen rivi: Syntymäaika ja Sähköposti *@
+            <div class="register-page-form-row">
+                <div class="form-group register-page-form-group">
+                    @Html.LabelFor(model => model.SyntymaAika, htmlAttributes: new { @class = "control-label" })
+                    <div class="col-md-10">
+                        @Html.EditorFor(model => model.SyntymaAika, new { htmlAttributes = new { @class = "form-control register-page-form-control" } })
+                        @Html.ValidationMessageFor(model => model.SyntymaAika, "", new { @class = "text-danger register-page-text-danger" })
+                    </div>
+                </div>
+
+                <div class="form-group register-page-form-group">
+                    @Html.LabelFor(model => model.Sahkoposti, htmlAttributes: new { @class = "control-label" })
+                    <div class="col-md-10">
+                        @Html.EditorFor(model => model.Sahkoposti, new { htmlAttributes = new { @class = "form-control register-page-form-control" } })
+                        @Html.ValidationMessageFor(model => model.Sahkoposti, "", new { @class = "text-danger register-page-text-danger" })
+                    </div>
+                </div>
+            </div>
+
+            @* Kolmas rivi: Käyttäjätunnus ja Salasana *@
+            <div class="register-page-form-row">
+                <div class="form-group register-page-form-group">
+                    @Html.LabelFor(model => model.Kayttajatunnus, htmlAttributes: new { @class = "control-label" })
+                    <div class="col-md-10">
+                        @Html.EditorFor(model => model.Kayttajatunnus, new { htmlAttributes = new { @class = "form-control register-page-form-control" } })
+                        @Html.ValidationMessageFor(model => model.Kayttajatunnus, "", new { @class = "text-danger register-page-text-danger" })
+                    </div>
+                </div>
+
+                <div class="form-group register-page-form-group">
+                    @Html.LabelFor(model => model.Salasana, htmlAttributes: new { @class = "control-label" })
+                    <div class="col-md-10">                      
+                        @Html.PasswordFor(model => model.Salasana, new { @class = "form-control register-page-form-control" })
+                        @Html.ValidationMessageFor(model => model.Salasana, "", new { @class = "text-danger register-page-text-danger" })
+                    </div>
+                </div>
+            </div>
+
+            @* Lomakkeen painikkeet: rekisteröidy ja palaa etusivulle *@
+            <div class="form-group register-page-form-group">
+                <div class="col-md-offset-2 col-md-10 register-page-button-container">
+                    <input type="submit" value="Register" class="btn register-page-register-button mr-2" />
+                    @Html.ActionLink("Etusivulle", "Index", null, new { @class = "btn register-page-back-button" })
+                </div>
+            </div>
+        </div>
+    }
+
+    @* Varaelementti mahdollisille lisäsisällöille *@
+    <div class="register-page-back-to-list">
+    </div>
+</div>
+

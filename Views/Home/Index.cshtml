@@ -1,0 +1,172 @@
+﻿@{
+    ViewBag.Title = "Home Page"; 
+}
+
+<div class="container golf-theme">
+    <br />
+
+    <h2 class="text-center mb-4">Tervetuloa Golf-sovellukseen!</h2> 
+    <hr class="mb-4" />
+
+    <div class="row">
+        <!-- Vasemman reunan laatikko: uusimmat lisätyt kentät -->
+        <div class="col-md-3">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h3 class="card-title">⛳ Uusimmat lisätyt golfkentät</h3>
+                    <ul class="list-group list-group-flush">
+                        @foreach (var kentta in ViewBag.UusimmatKentat) // Käydään läpi uusimmat kentät
+                        {
+                            <li class="list-group-item">@kentta.Nimi (@kentta.Sijainti)</li>
+                                // Näytetään kentän nimi ja sijainti
+                        }
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Keskimmäinen laatikko: taustakuvien vaihtelu -->
+        <div class="col-md-5">
+            <div class="card h-100">
+                <div class="card-body about-section bg-1">
+                    <!-- Taustakuvan vaihtonapit -->
+                    <button onclick="changeBackground(1)" aria-label="Vaihda tausta 1" class="mr-2">&#8592;</button>
+                    <div>
+                    </div>
+                    <button onclick="changeBackground(2)" aria-label="Vaihda tausta 2" class="ml-2">&#8594;</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Oikea laatikko: top 3 kentät ja uusimmat arvostelut -->
+        <div class="col-md-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h3 class="card-title">🏆 Top 3 kentät</h3>
+                    <ul class="list-group list-group-flush">
+                        @foreach (var item in (List<GolfProjekti.ViewModel.TopArvosteluViewModel>)ViewBag.TopArvostelut)
+                        {
+                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                <div>
+                                    @item.Golfkentta.Nimi - @String.Format("{0:0.0}", item.Keskiarvo) tähteä (@item.Arvosteluja arvostelua)
+                                    <!-- Näytetään kentän nimi, keskiarvo ja arvostelujen määrä -->
+                                </div>
+                                <a href="@Url.Action("Arvostelut", "Golfkentta", new { id = item.Golfkentta.GolfkenttaID })" class="btn btn-sm btn-outline-info">
+                                    Näytä arvostelut <!-- Linkki arvosteluihin -->
+                                </a>
+                            </li>
+                        }
+                    </ul>
+                    <hr />
+                    <h3 class="card-title">📝 Uusimmat arvostelut</h3>
+                    <ul class="list-group list-group-flush">
+                        @foreach (var arv in ViewBag.UusimmatArvostelut) // Uusimmat arvostelut
+                        {
+                            <li class="list-group-item">
+                                <div>
+                                    <strong>@arv.Golfkentta.Nimi</strong>: "@arv.Kommentti" - @arv.Arvosana tähteä
+                                </div>
+                                <small class="text-muted">@arv.Arvostelupaivamaara.ToString("dd.MM.yyyy")</small> <!-- Päivämäärä -->
+                            </li>
+                        }
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Meneillään olevat kilpailut ja tulevat kilpailut -->
+    <div class="row mt-4">
+        <!-- Meneillään olevat kilpailut -->
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-body">
+                    <h3 class="card-title">⛳ Meneillään olevat kilpailut</h3>
+                    <p class="card-text">Katso kaikki tällä hetkellä käynnissä olevat kilpailut ja liity mukaan!</p>
+
+                    @if (((List<GolfProjekti.Models.Kilpailu>)ViewBag.MenevatKilpailut).Count == 0)
+                    {
+                        <p class="text-muted">Ei meneillään olevia kilpailuja.</p> <!-- Ei kilpailuja -->
+                    }
+                    else
+                    {
+                        <ul class="list-group list-group-flush">
+                            @foreach (var kilpailu in (List<GolfProjekti.Models.Kilpailu>)ViewBag.MenevatKilpailut)
+                            {
+                                
+                                <li class="list-group-item">
+                                    <strong>@kilpailu.Nimi</strong> (@kilpailu.Golfkentta.Nimi) –
+                                    @kilpailu.Alkupaivamaara.ToShortDateString() –
+                                    @kilpailu.Loppupaivamaara.ToShortDateString() <!-- Kilpailun ajankohta -->
+                                </li>
+                            }
+                        </ul>
+                    }
+                </div>
+                <div class="card-footer">
+                    <a href="@Url.Action("Index", "Kilpailu", new { tila = "meneillaan" })" class="btn btn-sm btn-success">
+                        Näytä meneillään olevat <!-- Linkki -->
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tulevat kilpailut -->
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-body">
+                    <h3 class="card-title">📅 Tulevat kilpailut</h3>
+                    <p class="card-text">Katso kaikki tulevat kilpailut ja liity mukaan!</p>
+
+                    @if (((List<GolfProjekti.Models.Kilpailu>)ViewBag.TulevatKilpailut).Count == 0)
+                    {
+                        <p class="text-muted">Ei tulevia kilpailuja.</p> <!-- Ei tulevia kilpailuja -->
+                    }
+                    else
+                    {
+                        <ul class="list-group list-group-flush">
+                            @foreach (var kilpailu in (List<GolfProjekti.Models.Kilpailu>)ViewBag.TulevatKilpailut)
+                            {
+                                <li class="list-group-item">
+                                    <strong>@kilpailu.Nimi</strong> (@kilpailu.Golfkentta.Nimi) –
+                                    alkaa @kilpailu.Alkupaivamaara.ToShortDateString() <!-- Tulevan kilpailun aloitus -->
+                                </li>
+                            }
+                        </ul>
+                    }
+                </div>
+                <div class="card-footer">
+                    <a href="@Url.Action("Index", "Kilpailu", new { tila = "tulevat" })" class="btn btn-sm btn-success">
+                        Kaikki tulevat kilpailut <!-- Linkki -->
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- JavaScript taustakuvien vaihtamiseen -->
+<script>
+    const images = [
+        'https://i.media.fi/incoming/1qs8rr/8094679.jpg/alternates/FREE_1440/8094679.jpg',
+        'https://golfpassi.fi/wp-content/uploads/2017/03/Fuerteventura-Golf-Club3189x2448.jpg',
+        'https://www.golftalma.fi/wp-content/uploads/2021/02/1-1536x1043.jpg'
+    ]; // Taustakuvien URL-lista
+    let currentImageIndex = 0; // Nykyinen kuva
+    const aboutSection = document.querySelector('.about-section'); // Elementti, johon kuva asetetaan
+    const prevButton = document.querySelector('.image-selector button:nth-child(1)');
+    const nextButton = document.querySelector('.image-selector button:nth-child(2)');
+
+    function changeBackground(direction) {
+        if (direction === 1) {
+            currentImageIndex = (currentImageIndex - 1 + images.length) % images.length; // Edellinen kuva
+        } else {
+            currentImageIndex = (currentImageIndex + 1) % images.length; // Seuraava kuva
+        }
+        aboutSection.style.backgroundImage = `url('${images[currentImageIndex]}')`; // Aseta uusi taustakuva
+    }
+
+    // Nappien toiminnallisuus
+    prevButton.addEventListener('click', () => changeBackground(1));
+    nextButton.addEventListener('click', () => changeBackground(2));
+</script>

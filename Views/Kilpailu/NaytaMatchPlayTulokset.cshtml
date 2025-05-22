@@ -1,0 +1,113 @@
+﻿@model GolfProjekti.ViewModel.NaytaMatchPlayTulosViewModel
+@{
+    @* Asettaa sivun otsikon *@
+    ViewBag.Title = "NaytaMatchPlayTulokset";
+    @* Alustetaan muuttuja tilanteen seuraamiseen (pelaaja 1:n näkökulmasta) *@
+    int tilanne = 0;
+    @* Alustetaan listat pelaajien tilanteiden tallentamiseen *@
+    List<string> pelaaja1Tilanteet = new List<string>();
+    List<string> pelaaja2Tilanteet = new List<string>();
+}
+<br />
+@* Sivun pääotsikko *@
+<h2 class="omattiedot-otsikko">MatchPlay -tulokset</h2>
+
+@* Näytetään pelaajien nimet *@
+<h4>@Model.Pelaaja1Nimi vs @Model.Pelaaja2Nimi</h4>
+
+@* Lasketaan tilanne rei'ittäin *@
+@foreach (var r in Model.ReikaTulokset)
+{
+    @* Jos pelaaja 1 voitti reiän, tilanne kasvaa *@
+    if (r.VoittajaNimi == Model.Pelaaja1Nimi)
+    {
+        tilanne++;
+    }
+    @* Jos pelaaja 2 voitti reiän, tilanne laskee *@
+    else if (r.VoittajaNimi == Model.Pelaaja2Nimi)
+    {
+        tilanne--;
+    }
+
+    @* Päätetään pelaajien tilanne kullakin reiällä *@
+    if (tilanne == 0)
+    {
+        pelaaja1Tilanteet.Add("AS"); @* AS = All Square (tasan) *@
+        pelaaja2Tilanteet.Add("AS");
+    }
+    else if (tilanne > 0)
+    {
+        pelaaja1Tilanteet.Add(tilanne + " UP"); @* UP = Pelaaja 1 johto *@
+        pelaaja2Tilanteet.Add(tilanne + " DN"); @* DN = Pelaaja 2 tappio *@
+    }
+    else
+    {
+        pelaaja1Tilanteet.Add((-tilanne) + " DN"); @* DN = Pelaaja 1 tappio *@
+        pelaaja2Tilanteet.Add((-tilanne) + " UP"); @* UP = Pelaaja 2 johto *@
+    }
+}
+
+@* Näytetään tulokset taulukossa *@
+<table class="table table-bordered text-center">
+    <thead>
+        <tr>
+            <th></th>
+            @* Näytetään kunkin reiän numero *@
+            @for (int i = 0; i < Model.ReikaTulokset.Count; i++)
+            {
+                <th>@($"Reikä {i + 1}")</th>
+            }
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            @* Näytetään pelaajan 1 nimi *@
+            <th>@Model.Pelaaja1Nimi</th>
+            @* Näytetään pelaajan 1 tilanne kullakin reiällä *@
+            @foreach (var t in pelaaja1Tilanteet)
+            {
+                <td>@t</td>
+            }
+        </tr>
+        <tr>
+            @* Näytetään pelaajan 2 nimi *@
+            <th>@Model.Pelaaja2Nimi</th>
+            @* Näytetään pelaajan 2 tilanne kullakin reiällä *@
+            @foreach (var t in pelaaja2Tilanteet)
+            {
+                <td>@t</td>
+            }
+        </tr>
+    </tbody>
+</table>
+
+<hr />
+
+@* Näytetään lopputulos *@
+<h4>Lopputulos</h4>
+@if (Model.Pelaaja1Voitot == Model.Pelaaja2Voitot)
+{
+    @* Jos voitot ovat tasan *@
+    <p><strong>Tasapeli</strong></p>
+}
+else if (Model.Pelaaja1Voitot > Model.Pelaaja2Voitot)
+{
+    @* Jos pelaaja 1 voitti *@
+    <p><strong>@Model.Pelaaja1Nimi voitti</strong> @Model.Pelaaja1Voitot - @Model.Pelaaja2Voitot</p>
+}
+else
+{
+    @* Jos pelaaja 2 voitti *@
+    <p><strong>@Model.Pelaaja2Nimi voitti</strong> @Model.Pelaaja2Voitot - @Model.Pelaaja1Voitot</p>
+}
+
+@* Linkki takaisin edelliselle sivulle *@
+@if (TempData["TakaisinUrl"] != null)
+{
+    <a href="@TempData["TakaisinUrl"]" class="btn btn-danger">Takaisin</a>
+}
+else
+{
+    @* Oletuslinkki takaisin kilpailunäkymään *@
+    @Html.ActionLink("Takaisin", "Index", "Kilpailu", new { area = "" }, new { @class = "pallo_takaisin_linkki" })
+}

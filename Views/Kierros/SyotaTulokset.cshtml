@@ -1,0 +1,148 @@
+﻿@model GolfProjekti.ViewModel.SyotaTuloksetViewModel
+@{    
+    ViewBag.Title = "SyotaTulokset";
+}
+
+<h2>Syötätulokset</h2>
+
+@using (Html.BeginForm())
+{
+    @* Generoi piilotetun kentän estämään väärennetyt pyynnöt *@
+    @Html.AntiForgeryToken()
+    @* Piilottaa kierroksen ID:n *@
+    @Html.HiddenFor(m => m.KierrosID)
+
+    @* Näyttää yhteistuloksen ja eron par *@
+    <div class="alert alert-info">
+        <strong>Yhteistulos:</strong> <span id="yhteistulos">0</span>
+        <strong>Yli/Alle Parin:</strong> <span id="pariero">0</span>
+    </div>
+
+    <div class="row">
+        <div class="col-md-6">        
+            <h4>Etuysi</h4>        
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Reikä</th>
+                        <th>Par</th>
+                        <th>Lyönnit</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @* Loopataan etuysin reiät (0-8) *@
+                    @for (int i = 0; i < 9; i++)
+                    {
+                        <tr>
+                            <td>
+                                @* Näytetään reiän numero *@
+                                @Html.DisplayFor(m => Model.Reikatulokset[i].ReikaNumero)
+                                @* Piilotetut kentät reiän ID:lle, numerolle ja parille *@
+                                @Html.HiddenFor(m => Model.Reikatulokset[i].ReikaID)
+                                @Html.HiddenFor(m => Model.Reikatulokset[i].ReikaNumero)
+                                @Html.HiddenFor(m => Model.Reikatulokset[i].Par)
+                            </td>
+                            @* Näytetään reiän par *@
+                            <td>@Html.DisplayFor(m => Model.Reikatulokset[i].Par)</td>
+                            <td>
+                                @* Tekstikenttä lyöntien syöttämiseen *@
+                                @Html.TextBoxFor(m => Model.Reikatulokset[i].Lyonnit, new
+                                {
+                                    @class = "form-control lyonti",
+                                    type = "number", 
+                                    min = "1", 
+                                    onchange = "paivitaYhteistulos()", @* JavaScript-funktio muutokselle *@
+                                    oninput = "paivitaYhteistulos()" @* JavaScript-funktio arvon muutokselle *@
+                                    })
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+        <div class="col-md-6">
+            @* Takaysin otsikko *@
+            <h4>Takaysi</h4>        
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Reikä</th>
+                        <th>Par</th>
+                        <th>Lyönnit</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @* Loopataan takaysin reiät (9-17) *@
+                    @for (int i = 9; i < 18; i++)
+                    {
+                        <tr>
+                            <td>
+                                @* Näytetään reiän numero *@
+                                @Html.DisplayFor(m => Model.Reikatulokset[i].ReikaNumero)
+                                @* Piilotetut kentät reiän ID:lle, numerolle ja parille *@
+                                @Html.HiddenFor(m => Model.Reikatulokset[i].ReikaID)
+                                @Html.HiddenFor(m => Model.Reikatulokset[i].ReikaNumero)
+                                @Html.HiddenFor(m => Model.Reikatulokset[i].Par)
+                            </td>
+                            @* Näytetään reiän par *@
+                            <td>@Html.DisplayFor(m => Model.Reikatulokset[i].Par)</td>
+                            <td>
+                                @* Tekstikenttä lyöntien syöttämiseen *@
+                                @Html.TextBoxFor(m => Model.Reikatulokset[i].Lyonnit, new
+                                {
+                                    @class = "form-control lyonti",
+                                    type = "number", 
+                                    min = "1", 
+                                    onchange = "paivitaYhteistulos()", @* JavaScript-funktio muutokselle *@
+                                    oninput = "paivitaYhteistulos()" @* JavaScript-funktio arvon muutokselle *@
+                                    })
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+  
+    <button type="submit" class="btn btn-success">Tallenna kierros</button>   
+    @Html.ActionLink("Peruuta Kierros", "PeruutaKierros", "Kierros", new { kierrosId = Model.KierrosID }, new { @class = "btn btn-danger" })
+}
+@section Scripts {
+    <script>
+        @* Funktio yhteistuloksen päivittämiseen *@
+        function paivitaYhteistulos() {
+            let summa = 0;
+            let parSumma = 0;
+
+            @* Haetaan kaikki lyöntimäärän input-kentät *@
+            document.querySelectorAll("input.lyonti").forEach((input, index) => {
+                @* Parsitaan lyönnit numeroksi *@
+                let lyonnit = parseInt(input.value);
+                @* Parsitaan par-luku piilotetusta kentästä *@
+                let par = parseInt(document.getElementsByName(`Reikatulokset[${index}].Par`)[0].value);
+
+                @* Jos lyönnit on validi numero, lisätään summaan *@
+                if (!isNaN(lyonnit)) {
+                    summa += lyonnit;
+                }
+                @* Jos par on validi numero, lisätään parSummaan *@
+                if (!isNaN(par)) {
+                    parSumma += par;
+                }
+            });
+
+            @* Päivitetään yhteistulos *@
+            document.getElementById("yhteistulos").innerText = summa;
+            @* Lasketaan ero pariin *@
+            let ero = summa - parSumma;
+            @* Muotoillaan eron tekstimuoto *@
+            let eroTeksti = ero === 0 ? "Par" : (ero > 0 ? "+" + ero : ero);
+            @* Päivitetään par-ero *@
+            document.getElementById("pariero").innerText = eroTeksti;
+        }
+
+        @* Kutsutaan paivitaYhteistulos() kun sivu on ladattu *@
+        document.addEventListener("DOMContentLoaded", paivitaYhteistulos);
+    </script>
+}

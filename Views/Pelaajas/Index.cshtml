@@ -1,0 +1,76 @@
+﻿@model GolfProjekti.Models.Pelaaja
+
+@{
+    ViewBag.Title = "Index";
+}
+<br />
+<h2 class="omattiedot-otsikko">Omat tiedot</h2>
+
+<div class="pelaaja-tiedot-kortti">
+    <div class="tieto-rivi">
+        <span class="tieto-otsikko">Etunimi:</span>
+        <span class="tieto-arvo">@Model.Etunimi</span>
+    </div>
+    <div class="tieto-rivi">
+        <span class="tieto-otsikko">Sukunimi:</span>
+        <span class="tieto-arvo">@Model.Sukunimi</span>
+    </div>
+    <div class="tieto-rivi">
+        <span class="tieto-otsikko">Syntymäaika:</span>
+        <span class="tieto-arvo">@Model.Syntymaaika.ToShortDateString()</span>
+    </div>
+    <div class="tieto-rivi">
+        <span class="tieto-otsikko">Tasoitus:</span>
+        <span class="tieto-arvo">@Model.Tasoitus</span>
+    </div>
+    <div class="tieto-rivi">
+        <span class="tieto-otsikko">Sähköposti:</span>
+        <span class="tieto-arvo">@Model.Sahkoposti</span>
+    </div>
+    <div class="tieto-rivi">
+        <span class="tieto-otsikko">Puhelin:</span>
+        <span class="tieto-arvo">@Model.Puhelin</span>
+    </div>
+    <div class="tieto-rivi">
+        <span class="tieto-otsikko">Osoite:</span>
+        <span class="tieto-arvo">@Model.Osoite</span>
+    </div>
+    <div class="tieto-rivi">
+        <span class="tieto-otsikko">Postinumero:</span>
+        <span class="tieto-arvo">@Model.Postinumero</span>
+    </div>
+    <div class="tieto-rivi">
+        <span class="tieto-otsikko">Kaupunki:</span>
+        <span class="tieto-arvo">@Model.Kaupunki</span>
+    </div>
+    <div class="tieto-rivi">
+        <span class="tieto-otsikko">Maa:</span>
+        <span class="tieto-arvo">@Model.Maa</span>
+    </div>
+    <div class="tieto-rivi">
+        <span class="tieto-otsikko">Jäsenkenttä:</span>
+        <span class="tieto-arvo">@Model.Jasenkentta</span>
+    </div>
+    <div class="kuva-alue">
+        <span class="tieto-otsikko">Kuva:</span>
+        <span class="tieto-arvo">
+            @if (!string.IsNullOrEmpty(Model.Kuva))
+            {
+                <img src="@Url.Content(Model.Kuva)" alt="Pelaajan kuva" class="profiilikuva" />
+            }
+            else
+            {
+                <span class="text-muted">Ei kuvaa</span>
+            }
+        </span>
+    </div>
+    <div class="profiili-linkit">
+        @Html.ActionLink("Muokkaa", "Edit", new { id = Model.PelaajaID }, new { @class = "btn btn-secondary" })
+        @Html.ActionLink("Omat Kierrokset", "OmatKierrokset", new { id = Model.PelaajaID }, new { @class = "btn btn-secondary" })
+        @Html.ActionLink("Omat Kilpailut", "OmatKilpailut", "Kilpailu", new { id = Model.PelaajaID }, new { @class = "btn btn-secondary" })
+    </div>
+</div>
+
+
+
+

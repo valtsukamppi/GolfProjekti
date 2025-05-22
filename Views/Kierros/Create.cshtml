@@ -1,0 +1,75 @@
+﻿@model GolfProjekti.Models.Kierros
+
+@{    
+    ViewBag.Title = "Create";
+}
+<br />
+<h2 class="omattiedot-otsikko">Uusi kierros</h2>
+
+@* Käyttää Html.BeginFormia lomakkeen luomiseen *@
+@using (Html.BeginForm())
+{
+    @* Generoi piilotetun kentän estämään väärennetyt pyynnöt *@
+    @Html.AntiForgeryToken()
+
+    <div class="uusikierros-form">
+        <h4>Valitse kenttä</h4>
+        <hr />
+
+        <div class="form-group">
+            @* Piilotettu kenttä GolfkenttaID:lle, asetetaan JavaScriptillä *@
+            @Html.HiddenFor(model => model.GolfkenttaID, new { id = "GolfkenttaID" })
+
+            <div class="uusikierros-kentta-kortit">
+                @* Käy läpi golfkentät ja luo kortit niille *@
+                @foreach (var kentta in (IEnumerable<GolfProjekti.Models.Golfkentta>)ViewBag.Golfkentat)
+                {
+                    @* Kenttäkortti, data-kentta-id attribuutti sisältää kentän ID:n *@
+                    <div class="uusikierros-kentta-kortti" data-kentta-id="@kentta.GolfkenttaID">
+                        @kentta.Nimi 
+                    </div>
+                }
+            </div>
+            @* Näyttää validointivirheen GolfkenttaID:lle *@
+            @Html.ValidationMessageFor(model => model.GolfkenttaID, "", new { @class = "text-danger" })
+        </div>
+    </div>
+}
+
+@section scripts {
+    <script>
+        $(document).ready(function () {
+             // Käsittelee kenttäkortin klikkauksen 
+            $('.uusikierros-kentta-kortti').click(function () {
+                 // Hakee kentän ID:n data-kentta-id attribuutista 
+                var kenttaId = $(this).data('kentta-id');
+                var kenttaNimi = $(this).text().trim();
+
+                 // Vahvistusviesti 
+                var confirmStart = confirm("Haluatko varmasti aloittaa kierroksen kentällä \"" + kenttaNimi + "\"?");
+                if (!confirmStart) {
+                    return; @* Älä tee mitään jos käyttäjä peruuttaa *@
+                }
+
+                 // Aseta valittu kenttä ja lähetä lomake 
+                $('#GolfkenttaID').val(kenttaId); @* Asettaa piilotetun kentän arvon *@
+                $('.uusikierros-kentta-kortti').removeClass('active'); @* Poistaa aktiivisen luokan kaikilta korteilta *@
+                $(this).addClass('active'); @* Lisää aktiivisen luokan valitulle kortille *@
+                $(this).closest('form').submit(); @* Lähettää lomakkeen *@
+            });
+
+             @* Käsittelee GolfkenttaID:n muutoksen (esim. jos arvo on asetettu URL:n kautta) *@
+            $('#GolfkenttaID').change(function () {
+                var kenttaId = $(this).val(); @* Hakee kentän ID:n piilotetusta kentästä *@
+                $('.uusikierros-kentta-kortti').removeClass('active'); @* Poistaa aktiivisen luokan *@
+                $(`.uusikierros-kentta-kortti[data-kentta-id="${kenttaId}"]`).addClass('active'); @* Lisää aktiivisen luokan oikealle kortille *@
+            });
+
+             @* Asettaa aktiivisen luokan alkuperäiselle valitulle kentälle (jos sellainen on) *@
+             var initialKenttaId = $('#GolfkenttaID').val();
+            if (initialKenttaId) {
+                $(`.uusikierros-kentta-kortti[data-kentta-id="${initialKenttaId}"]`).addClass('active');
+            }
+        });
+    </script>
+}

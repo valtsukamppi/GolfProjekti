@@ -1,0 +1,1763 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+    <Schema Namespace="GolfTulosModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="Arvostelu">
+          <Key>
+            <PropertyRef Name="ArvosteluID" />
+          </Key>
+          <Property Name="ArvosteluID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="PelaajaID" Type="int" Nullable="false" />
+          <Property Name="GolfkenttaID" Type="int" Nullable="false" />
+          <Property Name="Arvosana" Type="int" Nullable="false" />
+          <Property Name="Kommentti" Type="text" />
+          <Property Name="Arvostelupaivamaara" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Golfkentta">
+          <Key>
+            <PropertyRef Name="GolfkenttaID" />
+          </Key>
+          <Property Name="GolfkenttaID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Nimi" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="Sijainti" Type="nvarchar" MaxLength="255" Nullable="false" />
+          <Property Name="Kuvaus" Type="text" />
+          <Property Name="GoogleMapsUrl" Type="nvarchar" MaxLength="500" />
+          <Property Name="LisaysPvm" Type="datetime" />
+        </EntityType>
+        <EntityType Name="Joukkue">
+          <Key>
+            <PropertyRef Name="JoukkueID" />
+          </Key>
+          <Property Name="JoukkueID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Nimi" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="KilpailuID" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="JoukkueenPelaaja">
+          <Key>
+            <PropertyRef Name="JoukkueenPelaajaID" />
+          </Key>
+          <Property Name="JoukkueenPelaajaID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="JoukkueID" Type="int" Nullable="false" />
+          <Property Name="PelaajaID" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Kierros">
+          <Key>
+            <PropertyRef Name="KierrosID" />
+          </Key>
+          <Property Name="KierrosID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="PelaajaID" Type="int" Nullable="false" />
+          <Property Name="GolfkenttaID" Type="int" Nullable="false" />
+          <Property Name="Pelipaivamaara" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="KierrosOsallistujat">
+          <Key>
+            <PropertyRef Name="KierrosOsallistujatID" />
+          </Key>
+          <Property Name="KierrosOsallistujatID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="KierrosID" Type="int" Nullable="false" />
+          <Property Name="PelaajaID" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="KierrosTulos">
+          <Key>
+            <PropertyRef Name="KierrosTulosID" />
+          </Key>
+          <Property Name="KierrosTulosID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="KierrosID" Type="int" Nullable="false" />
+          <Property Name="ReikaID" Type="int" Nullable="false" />
+          <Property Name="Lyonnit" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Kilpailu">
+          <Key>
+            <PropertyRef Name="KilpailuID" />
+          </Key>
+          <Property Name="KilpailuID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Nimi" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="GolfkenttaID" Type="int" Nullable="false" />
+          <Property Name="PelimuotoID" Type="int" Nullable="false" />
+          <Property Name="Alkupaivamaara" Type="date" Nullable="false" />
+          <Property Name="Loppupaivamaara" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="KilpailunOsallistuja">
+          <Key>
+            <PropertyRef Name="OsallistujaID" />
+          </Key>
+          <Property Name="OsallistujaID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="KilpailuID" Type="int" Nullable="false" />
+          <Property Name="PelaajaID" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="KilpailuTulos">
+          <Key>
+            <PropertyRef Name="TulosID" />
+          </Key>
+          <Property Name="TulosID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="KilpailuID" Type="int" Nullable="false" />
+          <Property Name="PelaajaID" Type="int" Nullable="false" />
+          <Property Name="Pisteet" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Login">
+          <Key>
+            <PropertyRef Name="LoginID" />
+          </Key>
+          <Property Name="LoginID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="PelaajaID" Type="int" />
+          <Property Name="Kayttajatunnus" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="SalasanaHash" Type="nvarchar" MaxLength="255" Nullable="false" />
+        </EntityType>
+        <EntityType Name="MatchPlayTulos">
+          <Key>
+            <PropertyRef Name="TulosID" />
+          </Key>
+          <Property Name="TulosID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="KilpailuID" Type="int" Nullable="false" />
+          <Property Name="Pelaaja1ID" Type="int" Nullable="false" />
+          <Property Name="Pelaaja2ID" Type="int" Nullable="false" />
+          <Property Name="ReikaID" Type="int" Nullable="false" />
+          <Property Name="VoittajaPelaajaID" Type="int" />
+        </EntityType>
+        <EntityType Name="NormaaliTulos">
+          <Key>
+            <PropertyRef Name="TulosID" />
+          </Key>
+          <Property Name="TulosID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="KilpailuID" Type="int" Nullable="false" />
+          <Property Name="PelaajaID" Type="int" Nullable="false" />
+          <Property Name="ReikaID" Type="int" Nullable="false" />
+          <Property Name="Lyonnit" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Pelaaja">
+          <Key>
+            <PropertyRef Name="PelaajaID" />
+          </Key>
+          <Property Name="PelaajaID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Etunimi" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="Sukunimi" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="Syntymaaika" Type="date" Nullable="false" />
+          <Property Name="Tasoitus" Type="float" />
+          <Property Name="Sahkoposti" Type="nvarchar" MaxLength="255" Nullable="false" />
+          <Property Name="Puhelin" Type="nvarchar" MaxLength="20" />
+          <Property Name="Osoite" Type="nvarchar" MaxLength="255" />
+          <Property Name="Postinumero" Type="char" MaxLength="5" />
+          <Property Name="Kaupunki" Type="nvarchar" MaxLength="100" />
+          <Property Name="Maa" Type="nvarchar" MaxLength="100" />
+          <Property Name="Jasenkentta" Type="nvarchar" MaxLength="100" />
+          <Property Name="Kuva" Type="nvarchar" MaxLength="255" />
+        </EntityType>
+        <EntityType Name="Pelimuoto">
+          <Key>
+            <PropertyRef Name="PelimuotoID" />
+          </Key>
+          <Property Name="PelimuotoID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Nimi" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="Kuvaus" Type="text" />
+        </EntityType>
+        <EntityType Name="PistebogeyReikaTulos">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="KilpailuID" Type="int" Nullable="false" />
+          <Property Name="PelaajaID" Type="int" Nullable="false" />
+          <Property Name="ReikaID" Type="int" Nullable="false" />
+          <Property Name="Pisteet" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Reika">
+          <Key>
+            <PropertyRef Name="ReikaID" />
+          </Key>
+          <Property Name="ReikaID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="GolfkenttaID" Type="int" Nullable="false" />
+          <Property Name="ReikaNumero" Type="int" Nullable="false" />
+          <Property Name="Par" Type="int" Nullable="false" />
+          <Property Name="Pituus" Type="int" />
+        </EntityType>
+        <EntityType Name="ScrambleTulos">
+          <Key>
+            <PropertyRef Name="TulosID" />
+          </Key>
+          <Property Name="TulosID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="KilpailuID" Type="int" Nullable="false" />
+          <Property Name="JoukkueID" Type="int" Nullable="false" />
+          <Property Name="Lyonnit" Type="int" Nullable="false" />
+          <Property Name="ReikaID" Type="int" />
+        </EntityType>
+        <Association Name="FK__KierrosOs__Kierr__0A9D95DB">
+          <End Role="Kierros" Type="Self.Kierros" Multiplicity="1" />
+          <End Role="KierrosOsallistujat" Type="Self.KierrosOsallistujat" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Kierros">
+              <PropertyRef Name="KierrosID" />
+            </Principal>
+            <Dependent Role="KierrosOsallistujat">
+              <PropertyRef Name="KierrosID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__KierrosOs__Pelaa__0B91BA14">
+          <End Role="Pelaaja" Type="Self.Pelaaja" Multiplicity="1" />
+          <End Role="KierrosOsallistujat" Type="Self.KierrosOsallistujat" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Pelaaja">
+              <PropertyRef Name="PelaajaID" />
+            </Principal>
+            <Dependent Role="KierrosOsallistujat">
+              <PropertyRef Name="PelaajaID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__MatchPlay__Kilpa__236943A5">
+          <End Role="Kilpailu" Type="Self.Kilpailu" Multiplicity="1" />
+          <End Role="MatchPlayTulos" Type="Self.MatchPlayTulos" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Kilpailu">
+              <PropertyRef Name="KilpailuID" />
+            </Principal>
+            <Dependent Role="MatchPlayTulos">
+              <PropertyRef Name="KilpailuID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__MatchPlay__Pelaa__245D67DE">
+          <End Role="Pelaaja" Type="Self.Pelaaja" Multiplicity="1" />
+          <End Role="MatchPlayTulos" Type="Self.MatchPlayTulos" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Pelaaja">
+              <PropertyRef Name="PelaajaID" />
+            </Principal>
+            <Dependent Role="MatchPlayTulos">
+              <PropertyRef Name="Pelaaja1ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__MatchPlay__Pelaa__25518C17">
+          <End Role="Pelaaja" Type="Self.Pelaaja" Multiplicity="1" />
+          <End Role="MatchPlayTulos" Type="Self.MatchPlayTulos" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Pelaaja">
+              <PropertyRef Name="PelaajaID" />
+            </Principal>
+            <Dependent Role="MatchPlayTulos">
+              <PropertyRef Name="Pelaaja2ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__MatchPlay__Reika__2739D489">
+          <End Role="Reika" Type="Self.Reika" Multiplicity="1" />
+          <End Role="MatchPlayTulos" Type="Self.MatchPlayTulos" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Reika">
+              <PropertyRef Name="ReikaID" />
+            </Principal>
+            <Dependent Role="MatchPlayTulos">
+              <PropertyRef Name="ReikaID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__MatchPlay__Voitt__2645B050">
+          <End Role="Pelaaja" Type="Self.Pelaaja" Multiplicity="0..1" />
+          <End Role="MatchPlayTulos" Type="Self.MatchPlayTulos" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Pelaaja">
+              <PropertyRef Name="PelaajaID" />
+            </Principal>
+            <Dependent Role="MatchPlayTulos">
+              <PropertyRef Name="VoittajaPelaajaID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Arvostelu_Golfkentta">
+          <End Role="Golfkentta" Type="Self.Golfkentta" Multiplicity="1" />
+          <End Role="Arvostelu" Type="Self.Arvostelu" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Golfkentta">
+              <PropertyRef Name="GolfkenttaID" />
+            </Principal>
+            <Dependent Role="Arvostelu">
+              <PropertyRef Name="GolfkenttaID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Arvostelu_Pelaaja">
+          <End Role="Pelaaja" Type="Self.Pelaaja" Multiplicity="1" />
+          <End Role="Arvostelu" Type="Self.Arvostelu" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Pelaaja">
+              <PropertyRef Name="PelaajaID" />
+            </Principal>
+            <Dependent Role="Arvostelu">
+              <PropertyRef Name="PelaajaID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Joukkue_Kilpailu">
+          <End Role="Kilpailu" Type="Self.Kilpailu" Multiplicity="1" />
+          <End Role="Joukkue" Type="Self.Joukkue" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Kilpailu">
+              <PropertyRef Name="KilpailuID" />
+            </Principal>
+            <Dependent Role="Joukkue">
+              <PropertyRef Name="KilpailuID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_JoukkueenPelaaja_Joukkue">
+          <End Role="Joukkue" Type="Self.Joukkue" Multiplicity="1" />
+          <End Role="JoukkueenPelaaja" Type="Self.JoukkueenPelaaja" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Joukkue">
+              <PropertyRef Name="JoukkueID" />
+            </Principal>
+            <Dependent Role="JoukkueenPelaaja">
+              <PropertyRef Name="JoukkueID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_JoukkueenPelaaja_Pelaaja">
+          <End Role="Pelaaja" Type="Self.Pelaaja" Multiplicity="1" />
+          <End Role="JoukkueenPelaaja" Type="Self.JoukkueenPelaaja" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Pelaaja">
+              <PropertyRef Name="PelaajaID" />
+            </Principal>
+            <Dependent Role="JoukkueenPelaaja">
+              <PropertyRef Name="PelaajaID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Kierros_Golfkentta">
+          <End Role="Golfkentta" Type="Self.Golfkentta" Multiplicity="1" />
+          <End Role="Kierros" Type="Self.Kierros" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Golfkentta">
+              <PropertyRef Name="GolfkenttaID" />
+            </Principal>
+            <Dependent Role="Kierros">
+              <PropertyRef Name="GolfkenttaID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Kierros_Pelaaja">
+          <End Role="Pelaaja" Type="Self.Pelaaja" Multiplicity="1" />
+          <End Role="Kierros" Type="Self.Kierros" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Pelaaja">
+              <PropertyRef Name="PelaajaID" />
+            </Principal>
+            <Dependent Role="Kierros">
+              <PropertyRef Name="PelaajaID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_KierrosTulos_Kierros">
+          <End Role="Kierros" Type="Self.Kierros" Multiplicity="1" />
+          <End Role="KierrosTulos" Type="Self.KierrosTulos" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Kierros">
+              <PropertyRef Name="KierrosID" />
+            </Principal>
+            <Dependent Role="KierrosTulos">
+              <PropertyRef Name="KierrosID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_KierrosTulos_Reika">
+          <End Role="Reika" Type="Self.Reika" Multiplicity="1" />
+          <End Role="KierrosTulos" Type="Self.KierrosTulos" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Reika">
+              <PropertyRef Name="ReikaID" />
+            </Principal>
+            <Dependent Role="KierrosTulos">
+              <PropertyRef Name="ReikaID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Kilpailu_Golfkentta">
+          <End Role="Golfkentta" Type="Self.Golfkentta" Multiplicity="1" />
+          <End Role="Kilpailu" Type="Self.Kilpailu" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Golfkentta">
+              <PropertyRef Name="GolfkenttaID" />
+            </Principal>
+            <Dependent Role="Kilpailu">
+              <PropertyRef Name="GolfkenttaID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Kilpailu_Pelimuoto">
+          <End Role="Pelimuoto" Type="Self.Pelimuoto" Multiplicity="1" />
+          <End Role="Kilpailu" Type="Self.Kilpailu" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Pelimuoto">
+              <PropertyRef Name="PelimuotoID" />
+            </Principal>
+            <Dependent Role="Kilpailu">
+              <PropertyRef Name="PelimuotoID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_KilpailunOsallistuja_Kilpailu">
+          <End Role="Kilpailu" Type="Self.Kilpailu" Multiplicity="1" />
+          <End Role="KilpailunOsallistuja" Type="Self.KilpailunOsallistuja" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Kilpailu">
+              <PropertyRef Name="KilpailuID" />
+            </Principal>
+            <Dependent Role="KilpailunOsallistuja">
+              <PropertyRef Name="KilpailuID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_KilpailunOsallistuja_Pelaaja">
+          <End Role="Pelaaja" Type="Self.Pelaaja" Multiplicity="1" />
+          <End Role="KilpailunOsallistuja" Type="Self.KilpailunOsallistuja" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Pelaaja">
+              <PropertyRef Name="PelaajaID" />
+            </Principal>
+            <Dependent Role="KilpailunOsallistuja">
+              <PropertyRef Name="PelaajaID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_KilpailuTulos_Kilpailu">
+          <End Role="Kilpailu" Type="Self.Kilpailu" Multiplicity="1" />
+          <End Role="KilpailuTulos" Type="Self.KilpailuTulos" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Kilpailu">
+              <PropertyRef Name="KilpailuID" />
+            </Principal>
+            <Dependent Role="KilpailuTulos">
+              <PropertyRef Name="KilpailuID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_KilpailuTulos_Pelaaja">
+          <End Role="Pelaaja" Type="Self.Pelaaja" Multiplicity="1" />
+          <End Role="KilpailuTulos" Type="Self.KilpailuTulos" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Pelaaja">
+              <PropertyRef Name="PelaajaID" />
+            </Principal>
+            <Dependent Role="KilpailuTulos">
+              <PropertyRef Name="PelaajaID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Login_Pelaaja">
+          <End Role="Pelaaja" Type="Self.Pelaaja" Multiplicity="0..1" />
+          <End Role="Login" Type="Self.Login" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Pelaaja">
+              <PropertyRef Name="PelaajaID" />
+            </Principal>
+            <Dependent Role="Login">
+              <PropertyRef Name="PelaajaID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_NormaaliTulos_Kilpailu">
+          <End Role="Kilpailu" Type="Self.Kilpailu" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="NormaaliTulos" Type="Self.NormaaliTulos" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Kilpailu">
+              <PropertyRef Name="KilpailuID" />
+            </Principal>
+            <Dependent Role="NormaaliTulos">
+              <PropertyRef Name="KilpailuID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_NormaaliTulos_Pelaaja">
+          <End Role="Pelaaja" Type="Self.Pelaaja" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="NormaaliTulos" Type="Self.NormaaliTulos" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Pelaaja">
+              <PropertyRef Name="PelaajaID" />
+            </Principal>
+            <Dependent Role="NormaaliTulos">
+              <PropertyRef Name="PelaajaID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_NormaaliTulos_Reika">
+          <End Role="Reika" Type="Self.Reika" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="NormaaliTulos" Type="Self.NormaaliTulos" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Reika">
+              <PropertyRef Name="ReikaID" />
+            </Principal>
+            <Dependent Role="NormaaliTulos">
+              <PropertyRef Name="ReikaID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_PistebogeyReikaTulos_Kilpailu">
+          <End Role="Kilpailu" Type="Self.Kilpailu" Multiplicity="1" />
+          <End Role="PistebogeyReikaTulos" Type="Self.PistebogeyReikaTulos" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Kilpailu">
+              <PropertyRef Name="KilpailuID" />
+            </Principal>
+            <Dependent Role="PistebogeyReikaTulos">
+              <PropertyRef Name="KilpailuID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_PistebogeyReikaTulos_Pelaaja">
+          <End Role="Pelaaja" Type="Self.Pelaaja" Multiplicity="1" />
+          <End Role="PistebogeyReikaTulos" Type="Self.PistebogeyReikaTulos" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Pelaaja">
+              <PropertyRef Name="PelaajaID" />
+            </Principal>
+            <Dependent Role="PistebogeyReikaTulos">
+              <PropertyRef Name="PelaajaID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_PistebogeyReikaTulos_Reika">
+          <End Role="Reika" Type="Self.Reika" Multiplicity="1" />
+          <End Role="PistebogeyReikaTulos" Type="Self.PistebogeyReikaTulos" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Reika">
+              <PropertyRef Name="ReikaID" />
+            </Principal>
+            <Dependent Role="PistebogeyReikaTulos">
+              <PropertyRef Name="ReikaID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Reika_Golfkentta">
+          <End Role="Golfkentta" Type="Self.Golfkentta" Multiplicity="1" />
+          <End Role="Reika" Type="Self.Reika" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Golfkentta">
+              <PropertyRef Name="GolfkenttaID" />
+            </Principal>
+            <Dependent Role="Reika">
+              <PropertyRef Name="GolfkenttaID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_ScrambleTulos_Joukkue">
+          <End Role="Joukkue" Type="Self.Joukkue" Multiplicity="1" />
+          <End Role="ScrambleTulos" Type="Self.ScrambleTulos" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Joukkue">
+              <PropertyRef Name="JoukkueID" />
+            </Principal>
+            <Dependent Role="ScrambleTulos">
+              <PropertyRef Name="JoukkueID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_ScrambleTulos_Kilpailu">
+          <End Role="Kilpailu" Type="Self.Kilpailu" Multiplicity="1" />
+          <End Role="ScrambleTulos" Type="Self.ScrambleTulos" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Kilpailu">
+              <PropertyRef Name="KilpailuID" />
+            </Principal>
+            <Dependent Role="ScrambleTulos">
+              <PropertyRef Name="KilpailuID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_ScrambleTulos_Reika">
+          <End Role="Reika" Type="Self.Reika" Multiplicity="0..1" />
+          <End Role="ScrambleTulos" Type="Self.ScrambleTulos" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Reika">
+              <PropertyRef Name="ReikaID" />
+            </Principal>
+            <Dependent Role="ScrambleTulos">
+              <PropertyRef Name="ReikaID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="GolfTulosModelStoreContainer">
+          <EntitySet Name="Arvostelu" EntityType="Self.Arvostelu" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Golfkentta" EntityType="Self.Golfkentta" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Joukkue" EntityType="Self.Joukkue" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="JoukkueenPelaaja" EntityType="Self.JoukkueenPelaaja" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Kierros" EntityType="Self.Kierros" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="KierrosOsallistujat" EntityType="Self.KierrosOsallistujat" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="KierrosTulos" EntityType="Self.KierrosTulos" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Kilpailu" EntityType="Self.Kilpailu" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="KilpailunOsallistuja" EntityType="Self.KilpailunOsallistuja" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="KilpailuTulos" EntityType="Self.KilpailuTulos" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Login" EntityType="Self.Login" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="MatchPlayTulos" EntityType="Self.MatchPlayTulos" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="NormaaliTulos" EntityType="Self.NormaaliTulos" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Pelaaja" EntityType="Self.Pelaaja" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Pelimuoto" EntityType="Self.Pelimuoto" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="PistebogeyReikaTulos" EntityType="Self.PistebogeyReikaTulos" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Reika" EntityType="Self.Reika" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="ScrambleTulos" EntityType="Self.ScrambleTulos" Schema="dbo" store:Type="Tables" />
+          <AssociationSet Name="FK__KierrosOs__Kierr__0A9D95DB" Association="Self.FK__KierrosOs__Kierr__0A9D95DB">
+            <End Role="Kierros" EntitySet="Kierros" />
+            <End Role="KierrosOsallistujat" EntitySet="KierrosOsallistujat" />
+          </AssociationSet>
+          <AssociationSet Name="FK__KierrosOs__Pelaa__0B91BA14" Association="Self.FK__KierrosOs__Pelaa__0B91BA14">
+            <End Role="Pelaaja" EntitySet="Pelaaja" />
+            <End Role="KierrosOsallistujat" EntitySet="KierrosOsallistujat" />
+          </AssociationSet>
+          <AssociationSet Name="FK__MatchPlay__Kilpa__236943A5" Association="Self.FK__MatchPlay__Kilpa__236943A5">
+            <End Role="Kilpailu" EntitySet="Kilpailu" />
+            <End Role="MatchPlayTulos" EntitySet="MatchPlayTulos" />
+          </AssociationSet>
+          <AssociationSet Name="FK__MatchPlay__Pelaa__245D67DE" Association="Self.FK__MatchPlay__Pelaa__245D67DE">
+            <End Role="Pelaaja" EntitySet="Pelaaja" />
+            <End Role="MatchPlayTulos" EntitySet="MatchPlayTulos" />
+          </AssociationSet>
+          <AssociationSet Name="FK__MatchPlay__Pelaa__25518C17" Association="Self.FK__MatchPlay__Pelaa__25518C17">
+            <End Role="Pelaaja" EntitySet="Pelaaja" />
+            <End Role="MatchPlayTulos" EntitySet="MatchPlayTulos" />
+          </AssociationSet>
+          <AssociationSet Name="FK__MatchPlay__Reika__2739D489" Association="Self.FK__MatchPlay__Reika__2739D489">
+            <End Role="Reika" EntitySet="Reika" />
+            <End Role="MatchPlayTulos" EntitySet="MatchPlayTulos" />
+          </AssociationSet>
+          <AssociationSet Name="FK__MatchPlay__Voitt__2645B050" Association="Self.FK__MatchPlay__Voitt__2645B050">
+            <End Role="Pelaaja" EntitySet="Pelaaja" />
+            <End Role="MatchPlayTulos" EntitySet="MatchPlayTulos" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Arvostelu_Golfkentta" Association="Self.FK_Arvostelu_Golfkentta">
+            <End Role="Golfkentta" EntitySet="Golfkentta" />
+            <End Role="Arvostelu" EntitySet="Arvostelu" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Arvostelu_Pelaaja" Association="Self.FK_Arvostelu_Pelaaja">
+            <End Role="Pelaaja" EntitySet="Pelaaja" />
+            <End Role="Arvostelu" EntitySet="Arvostelu" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Joukkue_Kilpailu" Association="Self.FK_Joukkue_Kilpailu">
+            <End Role="Kilpailu" EntitySet="Kilpailu" />
+            <End Role="Joukkue" EntitySet="Joukkue" />
+          </AssociationSet>
+          <AssociationSet Name="FK_JoukkueenPelaaja_Joukkue" Association="Self.FK_JoukkueenPelaaja_Joukkue">
+            <End Role="Joukkue" EntitySet="Joukkue" />
+            <End Role="JoukkueenPelaaja" EntitySet="JoukkueenPelaaja" />
+          </AssociationSet>
+          <AssociationSet Name="FK_JoukkueenPelaaja_Pelaaja" Association="Self.FK_JoukkueenPelaaja_Pelaaja">
+            <End Role="Pelaaja" EntitySet="Pelaaja" />
+            <End Role="JoukkueenPelaaja" EntitySet="JoukkueenPelaaja" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Kierros_Golfkentta" Association="Self.FK_Kierros_Golfkentta">
+            <End Role="Golfkentta" EntitySet="Golfkentta" />
+            <End Role="Kierros" EntitySet="Kierros" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Kierros_Pelaaja" Association="Self.FK_Kierros_Pelaaja">
+            <End Role="Pelaaja" EntitySet="Pelaaja" />
+            <End Role="Kierros" EntitySet="Kierros" />
+          </AssociationSet>
+          <AssociationSet Name="FK_KierrosTulos_Kierros" Association="Self.FK_KierrosTulos_Kierros">
+            <End Role="Kierros" EntitySet="Kierros" />
+            <End Role="KierrosTulos" EntitySet="KierrosTulos" />
+          </AssociationSet>
+          <AssociationSet Name="FK_KierrosTulos_Reika" Association="Self.FK_KierrosTulos_Reika">
+            <End Role="Reika" EntitySet="Reika" />
+            <End Role="KierrosTulos" EntitySet="KierrosTulos" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Kilpailu_Golfkentta" Association="Self.FK_Kilpailu_Golfkentta">
+            <End Role="Golfkentta" EntitySet="Golfkentta" />
+            <End Role="Kilpailu" EntitySet="Kilpailu" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Kilpailu_Pelimuoto" Association="Self.FK_Kilpailu_Pelimuoto">
+            <End Role="Pelimuoto" EntitySet="Pelimuoto" />
+            <End Role="Kilpailu" EntitySet="Kilpailu" />
+          </AssociationSet>
+          <AssociationSet Name="FK_KilpailunOsallistuja_Kilpailu" Association="Self.FK_KilpailunOsallistuja_Kilpailu">
+            <End Role="Kilpailu" EntitySet="Kilpailu" />
+            <End Role="KilpailunOsallistuja" EntitySet="KilpailunOsallistuja" />
+          </AssociationSet>
+          <AssociationSet Name="FK_KilpailunOsallistuja_Pelaaja" Association="Self.FK_KilpailunOsallistuja_Pelaaja">
+            <End Role="Pelaaja" EntitySet="Pelaaja" />
+            <End Role="KilpailunOsallistuja" EntitySet="KilpailunOsallistuja" />
+          </AssociationSet>
+          <AssociationSet Name="FK_KilpailuTulos_Kilpailu" Association="Self.FK_KilpailuTulos_Kilpailu">
+            <End Role="Kilpailu" EntitySet="Kilpailu" />
+            <End Role="KilpailuTulos" EntitySet="KilpailuTulos" />
+          </AssociationSet>
+          <AssociationSet Name="FK_KilpailuTulos_Pelaaja" Association="Self.FK_KilpailuTulos_Pelaaja">
+            <End Role="Pelaaja" EntitySet="Pelaaja" />
+            <End Role="KilpailuTulos" EntitySet="KilpailuTulos" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Login_Pelaaja" Association="Self.FK_Login_Pelaaja">
+            <End Role="Pelaaja" EntitySet="Pelaaja" />
+            <End Role="Login" EntitySet="Login" />
+          </AssociationSet>
+          <AssociationSet Name="FK_NormaaliTulos_Kilpailu" Association="Self.FK_NormaaliTulos_Kilpailu">
+            <End Role="Kilpailu" EntitySet="Kilpailu" />
+            <End Role="NormaaliTulos" EntitySet="NormaaliTulos" />
+          </AssociationSet>
+          <AssociationSet Name="FK_NormaaliTulos_Pelaaja" Association="Self.FK_NormaaliTulos_Pelaaja">
+            <End Role="Pelaaja" EntitySet="Pelaaja" />
+            <End Role="NormaaliTulos" EntitySet="NormaaliTulos" />
+          </AssociationSet>
+          <AssociationSet Name="FK_NormaaliTulos_Reika" Association="Self.FK_NormaaliTulos_Reika">
+            <End Role="Reika" EntitySet="Reika" />
+            <End Role="NormaaliTulos" EntitySet="NormaaliTulos" />
+          </AssociationSet>
+          <AssociationSet Name="FK_PistebogeyReikaTulos_Kilpailu" Association="Self.FK_PistebogeyReikaTulos_Kilpailu">
+            <End Role="Kilpailu" EntitySet="Kilpailu" />
+            <End Role="PistebogeyReikaTulos" EntitySet="PistebogeyReikaTulos" />
+          </AssociationSet>
+          <AssociationSet Name="FK_PistebogeyReikaTulos_Pelaaja" Association="Self.FK_PistebogeyReikaTulos_Pelaaja">
+            <End Role="Pelaaja" EntitySet="Pelaaja" />
+            <End Role="PistebogeyReikaTulos" EntitySet="PistebogeyReikaTulos" />
+          </AssociationSet>
+          <AssociationSet Name="FK_PistebogeyReikaTulos_Reika" Association="Self.FK_PistebogeyReikaTulos_Reika">
+            <End Role="Reika" EntitySet="Reika" />
+            <End Role="PistebogeyReikaTulos" EntitySet="PistebogeyReikaTulos" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Reika_Golfkentta" Association="Self.FK_Reika_Golfkentta">
+            <End Role="Golfkentta" EntitySet="Golfkentta" />
+            <End Role="Reika" EntitySet="Reika" />
+          </AssociationSet>
+          <AssociationSet Name="FK_ScrambleTulos_Joukkue" Association="Self.FK_ScrambleTulos_Joukkue">
+            <End Role="Joukkue" EntitySet="Joukkue" />
+            <End Role="ScrambleTulos" EntitySet="ScrambleTulos" />
+          </AssociationSet>
+          <AssociationSet Name="FK_ScrambleTulos_Kilpailu" Association="Self.FK_ScrambleTulos_Kilpailu">
+            <End Role="Kilpailu" EntitySet="Kilpailu" />
+            <End Role="ScrambleTulos" EntitySet="ScrambleTulos" />
+          </AssociationSet>
+          <AssociationSet Name="FK_ScrambleTulos_Reika" Association="Self.FK_ScrambleTulos_Reika">
+            <End Role="Reika" EntitySet="Reika" />
+            <End Role="ScrambleTulos" EntitySet="ScrambleTulos" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema></edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="GolfTulosModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="Arvostelu">
+          <Key>
+            <PropertyRef Name="ArvosteluID" />
+          </Key>
+          <Property Name="ArvosteluID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="PelaajaID" Type="Int32" Nullable="false" />
+          <Property Name="GolfkenttaID" Type="Int32" Nullable="false" />
+          <Property Name="Arvosana" Type="Int32" Nullable="false" />
+          <Property Name="Kommentti" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="Arvostelupaivamaara" Type="DateTime" Nullable="false" Precision="0" />
+          <NavigationProperty Name="Golfkentta" Relationship="Self.FK_Arvostelu_Golfkentta" FromRole="Arvostelu" ToRole="Golfkentta" />
+          <NavigationProperty Name="Pelaaja" Relationship="Self.FK_Arvostelu_Pelaaja" FromRole="Arvostelu" ToRole="Pelaaja" />
+        </EntityType>
+        <EntityType Name="Golfkentta">
+          <Key>
+            <PropertyRef Name="GolfkenttaID" />
+          </Key>
+          <Property Name="GolfkenttaID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Nimi" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Sijainti" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Kuvaus" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="Arvostelu" Relationship="Self.FK_Arvostelu_Golfkentta" FromRole="Golfkentta" ToRole="Arvostelu" />
+          <NavigationProperty Name="Kierros" Relationship="Self.FK_Kierros_Golfkentta" FromRole="Golfkentta" ToRole="Kierros" />
+          <NavigationProperty Name="Kilpailu" Relationship="Self.FK_Kilpailu_Golfkentta" FromRole="Golfkentta" ToRole="Kilpailu" />
+          <NavigationProperty Name="Reika" Relationship="Self.FK_Reika_Golfkentta" FromRole="Golfkentta" ToRole="Reika" />
+          <Property Name="GoogleMapsUrl" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="LisaysPvm" Type="DateTime" Precision="3" />
+        </EntityType>
+        <EntityType Name="Joukkue">
+          <Key>
+            <PropertyRef Name="JoukkueID" />
+          </Key>
+          <Property Name="JoukkueID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Nimi" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="KilpailuID" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="Kilpailu" Relationship="Self.FK_Joukkue_Kilpailu" FromRole="Joukkue" ToRole="Kilpailu" />
+          <NavigationProperty Name="JoukkueenPelaaja" Relationship="Self.FK_JoukkueenPelaaja_Joukkue" FromRole="Joukkue" ToRole="JoukkueenPelaaja" />
+          <NavigationProperty Name="ScrambleTulos" Relationship="Self.FK_ScrambleTulos_Joukkue" FromRole="Joukkue" ToRole="ScrambleTulos" />
+        </EntityType>
+        <EntityType Name="JoukkueenPelaaja">
+          <Key>
+            <PropertyRef Name="JoukkueenPelaajaID" />
+          </Key>
+          <Property Name="JoukkueenPelaajaID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="JoukkueID" Type="Int32" Nullable="false" />
+          <Property Name="PelaajaID" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="Joukkue" Relationship="Self.FK_JoukkueenPelaaja_Joukkue" FromRole="JoukkueenPelaaja" ToRole="Joukkue" />
+          <NavigationProperty Name="Pelaaja" Relationship="Self.FK_JoukkueenPelaaja_Pelaaja" FromRole="JoukkueenPelaaja" ToRole="Pelaaja" />
+        </EntityType>
+        <EntityType Name="Kierros">
+          <Key>
+            <PropertyRef Name="KierrosID" />
+          </Key>
+          <Property Name="KierrosID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="PelaajaID" Type="Int32" Nullable="false" />
+          <Property Name="GolfkenttaID" Type="Int32" Nullable="false" />
+          <Property Name="Pelipaivamaara" Type="DateTime" Nullable="false" Precision="0" />
+          <NavigationProperty Name="Golfkentta" Relationship="Self.FK_Kierros_Golfkentta" FromRole="Kierros" ToRole="Golfkentta" />
+          <NavigationProperty Name="Pelaaja" Relationship="Self.FK_Kierros_Pelaaja" FromRole="Kierros" ToRole="Pelaaja" />
+          <NavigationProperty Name="KierrosTulos" Relationship="Self.FK_KierrosTulos_Kierros" FromRole="Kierros" ToRole="KierrosTulos" />
+          <NavigationProperty Name="KierrosOsallistujat" Relationship="GolfTulosModel.FK__KierrosOs__Kierr__0A9D95DB" FromRole="Kierros" ToRole="KierrosOsallistujat" />
+        </EntityType>
+        <EntityType Name="KierrosTulos">
+          <Key>
+            <PropertyRef Name="KierrosTulosID" />
+          </Key>
+          <Property Name="KierrosTulosID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="KierrosID" Type="Int32" Nullable="false" />
+          <Property Name="ReikaID" Type="Int32" Nullable="false" />
+          <Property Name="Lyonnit" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="Kierros" Relationship="Self.FK_KierrosTulos_Kierros" FromRole="KierrosTulos" ToRole="Kierros" />
+          <NavigationProperty Name="Reika" Relationship="Self.FK_KierrosTulos_Reika" FromRole="KierrosTulos" ToRole="Reika" />
+        </EntityType>
+        <EntityType Name="Kilpailu">
+          <Key>
+            <PropertyRef Name="KilpailuID" />
+          </Key>
+          <Property Name="KilpailuID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Nimi" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="GolfkenttaID" Type="Int32" Nullable="false" />
+          <Property Name="PelimuotoID" Type="Int32" Nullable="false" />
+          <Property Name="Alkupaivamaara" Type="DateTime" Nullable="false" Precision="0" />
+          <Property Name="Loppupaivamaara" Type="DateTime" Nullable="false" Precision="0" />
+          <NavigationProperty Name="Golfkentta" Relationship="Self.FK_Kilpailu_Golfkentta" FromRole="Kilpailu" ToRole="Golfkentta" />
+          <NavigationProperty Name="Joukkue" Relationship="Self.FK_Joukkue_Kilpailu" FromRole="Kilpailu" ToRole="Joukkue" />
+          <NavigationProperty Name="Pelimuoto" Relationship="Self.FK_Kilpailu_Pelimuoto" FromRole="Kilpailu" ToRole="Pelimuoto" />
+          <NavigationProperty Name="KilpailunOsallistuja" Relationship="Self.FK_KilpailunOsallistuja_Kilpailu" FromRole="Kilpailu" ToRole="KilpailunOsallistuja" />
+          <NavigationProperty Name="KilpailuTulos" Relationship="Self.FK_KilpailuTulos_Kilpailu" FromRole="Kilpailu" ToRole="KilpailuTulos" />
+          <NavigationProperty Name="MatchPlayTulos" Relationship="Self.FK_MatchPlayTulos_Kilpailu" FromRole="Kilpailu" ToRole="MatchPlayTulos" />
+          <NavigationProperty Name="ScrambleTulos" Relationship="Self.FK_ScrambleTulos_Kilpailu" FromRole="Kilpailu" ToRole="ScrambleTulos" />
+          <NavigationProperty Name="NormaaliTulos" Relationship="GolfTulosModel.FK_NormaaliTulos_Kilpailu" FromRole="Kilpailu" ToRole="NormaaliTulos" />
+          <NavigationProperty Name="PistebogeyReikaTulos" Relationship="GolfTulosModel.FK_PistebogeyReikaTulos_Kilpailu" FromRole="Kilpailu" ToRole="PistebogeyReikaTulos" />
+        </EntityType>
+        <EntityType Name="KilpailunOsallistuja">
+          <Key>
+            <PropertyRef Name="OsallistujaID" />
+          </Key>
+          <Property Name="OsallistujaID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="KilpailuID" Type="Int32" Nullable="false" />
+          <Property Name="PelaajaID" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="Kilpailu" Relationship="Self.FK_KilpailunOsallistuja_Kilpailu" FromRole="KilpailunOsallistuja" ToRole="Kilpailu" />
+          <NavigationProperty Name="Pelaaja" Relationship="Self.FK_KilpailunOsallistuja_Pelaaja" FromRole="KilpailunOsallistuja" ToRole="Pelaaja" />
+        </EntityType>
+        <EntityType Name="KilpailuTulos">
+          <Key>
+            <PropertyRef Name="TulosID" />
+          </Key>
+          <Property Name="TulosID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="KilpailuID" Type="Int32" Nullable="false" />
+          <Property Name="PelaajaID" Type="Int32" Nullable="false" />
+          <Property Name="Pisteet" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="Kilpailu" Relationship="Self.FK_KilpailuTulos_Kilpailu" FromRole="KilpailuTulos" ToRole="Kilpailu" />
+          <NavigationProperty Name="Pelaaja" Relationship="Self.FK_KilpailuTulos_Pelaaja" FromRole="KilpailuTulos" ToRole="Pelaaja" />
+        </EntityType>
+        <EntityType Name="Login">
+          <Key>
+            <PropertyRef Name="LoginID" />
+          </Key>
+          <Property Name="LoginID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="PelaajaID" Type="Int32" />
+          <Property Name="Kayttajatunnus" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="SalasanaHash" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
+          <NavigationProperty Name="Pelaaja" Relationship="Self.FK_Login_Pelaaja" FromRole="Login" ToRole="Pelaaja" />
+        </EntityType>
+        <EntityType Name="MatchPlayTulos">
+          <Key>
+            <PropertyRef Name="TulosID" />
+          </Key>
+          <Property Name="TulosID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="KilpailuID" Type="Int32" Nullable="false" />
+          <Property Name="Pelaaja1ID" Type="Int32" Nullable="false" />
+          <Property Name="Pelaaja2ID" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="Kilpailu" Relationship="Self.FK_MatchPlayTulos_Kilpailu" FromRole="MatchPlayTulos" ToRole="Kilpailu" />
+          <NavigationProperty Name="Pelaaja" Relationship="Self.FK_MatchPlayTulos_Pelaaja1" FromRole="MatchPlayTulos" ToRole="Pelaaja" />
+          <NavigationProperty Name="Pelaaja1" Relationship="Self.FK_MatchPlayTulos_Pelaaja2" FromRole="MatchPlayTulos" ToRole="Pelaaja" />
+          <Property Name="ReikaID" Type="Int32" Nullable="false" />
+          <Property Name="VoittajaPelaajaID" Type="Int32" />
+          <NavigationProperty Name="Reika" Relationship="GolfTulosModel.FK__MatchPlay__Reika__2739D489" FromRole="MatchPlayTulos" ToRole="Reika" />
+          <NavigationProperty Name="Pelaaja2" Relationship="GolfTulosModel.FK__MatchPlay__Voitt__2645B050" FromRole="MatchPlayTulos" ToRole="Pelaaja" />
+        </EntityType>
+        <EntityType Name="Pelaaja">
+          <Key>
+            <PropertyRef Name="PelaajaID" />
+          </Key>
+          <Property Name="PelaajaID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Etunimi" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Sukunimi" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Syntymaaika" Type="DateTime" Nullable="false" Precision="0" />
+          <Property Name="Tasoitus" Type="Double" />
+          <Property Name="Sahkoposti" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Puhelin" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="Osoite" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="Postinumero" Type="String" MaxLength="5" FixedLength="true" Unicode="false" />
+          <Property Name="Kaupunki" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="Maa" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="Jasenkentta" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="Kuva" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Arvostelu" Relationship="Self.FK_Arvostelu_Pelaaja" FromRole="Pelaaja" ToRole="Arvostelu" />
+          <NavigationProperty Name="JoukkueenPelaaja" Relationship="Self.FK_JoukkueenPelaaja_Pelaaja" FromRole="Pelaaja" ToRole="JoukkueenPelaaja" />
+          <NavigationProperty Name="Kierros" Relationship="Self.FK_Kierros_Pelaaja" FromRole="Pelaaja" ToRole="Kierros" />
+          <NavigationProperty Name="KilpailunOsallistuja" Relationship="Self.FK_KilpailunOsallistuja_Pelaaja" FromRole="Pelaaja" ToRole="KilpailunOsallistuja" />
+          <NavigationProperty Name="KilpailuTulos" Relationship="Self.FK_KilpailuTulos_Pelaaja" FromRole="Pelaaja" ToRole="KilpailuTulos" />
+          <NavigationProperty Name="Login" Relationship="Self.FK_Login_Pelaaja" FromRole="Pelaaja" ToRole="Login" />
+          <NavigationProperty Name="MatchPlayTulos" Relationship="Self.FK_MatchPlayTulos_Pelaaja1" FromRole="Pelaaja" ToRole="MatchPlayTulos" />
+          <NavigationProperty Name="MatchPlayTulos1" Relationship="Self.FK_MatchPlayTulos_Pelaaja2" FromRole="Pelaaja" ToRole="MatchPlayTulos" />
+          <NavigationProperty Name="KierrosOsallistujat" Relationship="GolfTulosModel.FK__KierrosOs__Pelaa__0B91BA14" FromRole="Pelaaja" ToRole="KierrosOsallistujat" />
+          <NavigationProperty Name="NormaaliTulos" Relationship="GolfTulosModel.FK_NormaaliTulos_Pelaaja" FromRole="Pelaaja" ToRole="NormaaliTulos" />
+          <NavigationProperty Name="MatchPlayTulos2" Relationship="GolfTulosModel.FK__MatchPlay__Voitt__2645B050" FromRole="Pelaaja" ToRole="MatchPlayTulos" />
+          <NavigationProperty Name="PistebogeyReikaTulos" Relationship="GolfTulosModel.FK_PistebogeyReikaTulos_Pelaaja" FromRole="Pelaaja" ToRole="PistebogeyReikaTulos" />
+        </EntityType>
+        <EntityType Name="Pelimuoto">
+          <Key>
+            <PropertyRef Name="PelimuotoID" />
+          </Key>
+          <Property Name="PelimuotoID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Nimi" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Kuvaus" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="Kilpailu" Relationship="Self.FK_Kilpailu_Pelimuoto" FromRole="Pelimuoto" ToRole="Kilpailu" />
+        </EntityType>
+        <EntityType Name="Reika">
+          <Key>
+            <PropertyRef Name="ReikaID" />
+          </Key>
+          <Property Name="ReikaID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="GolfkenttaID" Type="Int32" Nullable="false" />
+          <Property Name="ReikaNumero" Type="Int32" Nullable="false" />
+          <Property Name="Par" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="Golfkentta" Relationship="Self.FK_Reika_Golfkentta" FromRole="Reika" ToRole="Golfkentta" />
+          <NavigationProperty Name="KierrosTulos" Relationship="Self.FK_KierrosTulos_Reika" FromRole="Reika" ToRole="KierrosTulos" />
+          <Property Name="Pituus" Type="Int32" />
+          <NavigationProperty Name="NormaaliTulos" Relationship="GolfTulosModel.FK_NormaaliTulos_Reika" FromRole="Reika" ToRole="NormaaliTulos" />
+          <NavigationProperty Name="ScrambleTulos" Relationship="GolfTulosModel.FK_ScrambleTulos_Reika" FromRole="Reika" ToRole="ScrambleTulos" />
+          <NavigationProperty Name="MatchPlayTulos" Relationship="GolfTulosModel.FK__MatchPlay__Reika__2739D489" FromRole="Reika" ToRole="MatchPlayTulos" />
+          <NavigationProperty Name="PistebogeyReikaTulos" Relationship="GolfTulosModel.FK_PistebogeyReikaTulos_Reika" FromRole="Reika" ToRole="PistebogeyReikaTulos" />
+        </EntityType>
+        <EntityType Name="ScrambleTulos">
+          <Key>
+            <PropertyRef Name="TulosID" />
+          </Key>
+          <Property Name="TulosID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="KilpailuID" Type="Int32" Nullable="false" />
+          <Property Name="JoukkueID" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="Joukkue" Relationship="Self.FK_ScrambleTulos_Joukkue" FromRole="ScrambleTulos" ToRole="Joukkue" />
+          <NavigationProperty Name="Kilpailu" Relationship="Self.FK_ScrambleTulos_Kilpailu" FromRole="ScrambleTulos" ToRole="Kilpailu" />
+          <Property Name="Lyonnit" Type="Int32" Nullable="false" />
+          <Property Name="ReikaID" Type="Int32" />
+          <NavigationProperty Name="Reika" Relationship="GolfTulosModel.FK_ScrambleTulos_Reika" FromRole="ScrambleTulos" ToRole="Reika" />
+        </EntityType>
+        <Association Name="FK_Arvostelu_Golfkentta">
+          <End Role="Golfkentta" Type="Self.Golfkentta" Multiplicity="1" />
+          <End Role="Arvostelu" Type="Self.Arvostelu" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Golfkentta">
+              <PropertyRef Name="GolfkenttaID" />
+            </Principal>
+            <Dependent Role="Arvostelu">
+              <PropertyRef Name="GolfkenttaID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Arvostelu_Pelaaja">
+          <End Role="Pelaaja" Type="Self.Pelaaja" Multiplicity="1" />
+          <End Role="Arvostelu" Type="Self.Arvostelu" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Pelaaja">
+              <PropertyRef Name="PelaajaID" />
+            </Principal>
+            <Dependent Role="Arvostelu">
+              <PropertyRef Name="PelaajaID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Kierros_Golfkentta">
+          <End Role="Golfkentta" Type="Self.Golfkentta" Multiplicity="1" />
+          <End Role="Kierros" Type="Self.Kierros" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Golfkentta">
+              <PropertyRef Name="GolfkenttaID" />
+            </Principal>
+            <Dependent Role="Kierros">
+              <PropertyRef Name="GolfkenttaID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Kilpailu_Golfkentta">
+          <End Role="Golfkentta" Type="Self.Golfkentta" Multiplicity="1" />
+          <End Role="Kilpailu" Type="Self.Kilpailu" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Golfkentta">
+              <PropertyRef Name="GolfkenttaID" />
+            </Principal>
+            <Dependent Role="Kilpailu">
+              <PropertyRef Name="GolfkenttaID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Reika_Golfkentta">
+          <End Role="Golfkentta" Type="Self.Golfkentta" Multiplicity="1" />
+          <End Role="Reika" Type="Self.Reika" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Golfkentta">
+              <PropertyRef Name="GolfkenttaID" />
+            </Principal>
+            <Dependent Role="Reika">
+              <PropertyRef Name="GolfkenttaID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Joukkue_Kilpailu">
+          <End Role="Kilpailu" Type="Self.Kilpailu" Multiplicity="1" />
+          <End Role="Joukkue" Type="Self.Joukkue" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Kilpailu">
+              <PropertyRef Name="KilpailuID" />
+            </Principal>
+            <Dependent Role="Joukkue">
+              <PropertyRef Name="KilpailuID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_JoukkueenPelaaja_Joukkue">
+          <End Role="Joukkue" Type="Self.Joukkue" Multiplicity="1" />
+          <End Role="JoukkueenPelaaja" Type="Self.JoukkueenPelaaja" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Joukkue">
+              <PropertyRef Name="JoukkueID" />
+            </Principal>
+            <Dependent Role="JoukkueenPelaaja">
+              <PropertyRef Name="JoukkueID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_ScrambleTulos_Joukkue">
+          <End Role="Joukkue" Type="Self.Joukkue" Multiplicity="1" />
+          <End Role="ScrambleTulos" Type="Self.ScrambleTulos" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Joukkue">
+              <PropertyRef Name="JoukkueID" />
+            </Principal>
+            <Dependent Role="ScrambleTulos">
+              <PropertyRef Name="JoukkueID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_JoukkueenPelaaja_Pelaaja">
+          <End Role="Pelaaja" Type="Self.Pelaaja" Multiplicity="1" />
+          <End Role="JoukkueenPelaaja" Type="Self.JoukkueenPelaaja" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Pelaaja">
+              <PropertyRef Name="PelaajaID" />
+            </Principal>
+            <Dependent Role="JoukkueenPelaaja">
+              <PropertyRef Name="PelaajaID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Kierros_Pelaaja">
+          <End Role="Pelaaja" Type="Self.Pelaaja" Multiplicity="1" />
+          <End Role="Kierros" Type="Self.Kierros" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Pelaaja">
+              <PropertyRef Name="PelaajaID" />
+            </Principal>
+            <Dependent Role="Kierros">
+              <PropertyRef Name="PelaajaID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_KierrosTulos_Kierros">
+          <End Role="Kierros" Type="Self.Kierros" Multiplicity="1" />
+          <End Role="KierrosTulos" Type="Self.KierrosTulos" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Kierros">
+              <PropertyRef Name="KierrosID" />
+            </Principal>
+            <Dependent Role="KierrosTulos">
+              <PropertyRef Name="KierrosID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_KierrosTulos_Reika">
+          <End Role="Reika" Type="Self.Reika" Multiplicity="1" />
+          <End Role="KierrosTulos" Type="Self.KierrosTulos" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Reika">
+              <PropertyRef Name="ReikaID" />
+            </Principal>
+            <Dependent Role="KierrosTulos">
+              <PropertyRef Name="ReikaID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Kilpailu_Pelimuoto">
+          <End Role="Pelimuoto" Type="Self.Pelimuoto" Multiplicity="1" />
+          <End Role="Kilpailu" Type="Self.Kilpailu" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Pelimuoto">
+              <PropertyRef Name="PelimuotoID" />
+            </Principal>
+            <Dependent Role="Kilpailu">
+              <PropertyRef Name="PelimuotoID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_KilpailunOsallistuja_Kilpailu">
+          <End Role="Kilpailu" Type="Self.Kilpailu" Multiplicity="1" />
+          <End Role="KilpailunOsallistuja" Type="Self.KilpailunOsallistuja" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Kilpailu">
+              <PropertyRef Name="KilpailuID" />
+            </Principal>
+            <Dependent Role="KilpailunOsallistuja">
+              <PropertyRef Name="KilpailuID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_KilpailuTulos_Kilpailu">
+          <End Role="Kilpailu" Type="Self.Kilpailu" Multiplicity="1" />
+          <End Role="KilpailuTulos" Type="Self.KilpailuTulos" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Kilpailu">
+              <PropertyRef Name="KilpailuID" />
+            </Principal>
+            <Dependent Role="KilpailuTulos">
+              <PropertyRef Name="KilpailuID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_MatchPlayTulos_Kilpailu">
+          <End Role="Kilpailu" Type="Self.Kilpailu" Multiplicity="1" />
+          <End Role="MatchPlayTulos" Type="Self.MatchPlayTulos" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Kilpailu">
+              <PropertyRef Name="KilpailuID" />
+            </Principal>
+            <Dependent Role="MatchPlayTulos">
+              <PropertyRef Name="KilpailuID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_ScrambleTulos_Kilpailu">
+          <End Role="Kilpailu" Type="Self.Kilpailu" Multiplicity="1" />
+          <End Role="ScrambleTulos" Type="Self.ScrambleTulos" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Kilpailu">
+              <PropertyRef Name="KilpailuID" />
+            </Principal>
+            <Dependent Role="ScrambleTulos">
+              <PropertyRef Name="KilpailuID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_KilpailunOsallistuja_Pelaaja">
+          <End Role="Pelaaja" Type="Self.Pelaaja" Multiplicity="1" />
+          <End Role="KilpailunOsallistuja" Type="Self.KilpailunOsallistuja" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Pelaaja">
+              <PropertyRef Name="PelaajaID" />
+            </Principal>
+            <Dependent Role="KilpailunOsallistuja">
+              <PropertyRef Name="PelaajaID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_KilpailuTulos_Pelaaja">
+          <End Role="Pelaaja" Type="Self.Pelaaja" Multiplicity="1" />
+          <End Role="KilpailuTulos" Type="Self.KilpailuTulos" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Pelaaja">
+              <PropertyRef Name="PelaajaID" />
+            </Principal>
+            <Dependent Role="KilpailuTulos">
+              <PropertyRef Name="PelaajaID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Login_Pelaaja">
+          <End Role="Pelaaja" Type="Self.Pelaaja" Multiplicity="0..1" />
+          <End Role="Login" Type="Self.Login" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Pelaaja">
+              <PropertyRef Name="PelaajaID" />
+            </Principal>
+            <Dependent Role="Login">
+              <PropertyRef Name="PelaajaID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_MatchPlayTulos_Pelaaja1">
+          <End Role="Pelaaja" Type="Self.Pelaaja" Multiplicity="1" />
+          <End Role="MatchPlayTulos" Type="Self.MatchPlayTulos" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Pelaaja">
+              <PropertyRef Name="PelaajaID" />
+            </Principal>
+            <Dependent Role="MatchPlayTulos">
+              <PropertyRef Name="Pelaaja1ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_MatchPlayTulos_Pelaaja2">
+          <End Role="Pelaaja" Type="Self.Pelaaja" Multiplicity="1" />
+          <End Role="MatchPlayTulos" Type="Self.MatchPlayTulos" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Pelaaja">
+              <PropertyRef Name="PelaajaID" />
+            </Principal>
+            <Dependent Role="MatchPlayTulos">
+              <PropertyRef Name="Pelaaja2ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="GolfTulosEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="Arvostelu" EntityType="Self.Arvostelu" />
+          <EntitySet Name="Golfkentta" EntityType="Self.Golfkentta" />
+          <EntitySet Name="Joukkue" EntityType="Self.Joukkue" />
+          <EntitySet Name="JoukkueenPelaaja" EntityType="Self.JoukkueenPelaaja" />
+          <EntitySet Name="Kierros" EntityType="Self.Kierros" />
+          <EntitySet Name="KierrosTulos" EntityType="Self.KierrosTulos" />
+          <EntitySet Name="Kilpailu" EntityType="Self.Kilpailu" />
+          <EntitySet Name="KilpailunOsallistuja" EntityType="Self.KilpailunOsallistuja" />
+          <EntitySet Name="KilpailuTulos" EntityType="Self.KilpailuTulos" />
+          <EntitySet Name="Login" EntityType="Self.Login" />
+          <EntitySet Name="MatchPlayTulos" EntityType="Self.MatchPlayTulos" />
+          <EntitySet Name="Pelaaja" EntityType="Self.Pelaaja" />
+          <EntitySet Name="Pelimuoto" EntityType="Self.Pelimuoto" />
+          <EntitySet Name="Reika" EntityType="Self.Reika" />
+          <EntitySet Name="ScrambleTulos" EntityType="Self.ScrambleTulos" />
+          <AssociationSet Name="FK_Arvostelu_Golfkentta" Association="Self.FK_Arvostelu_Golfkentta">
+            <End Role="Golfkentta" EntitySet="Golfkentta" />
+            <End Role="Arvostelu" EntitySet="Arvostelu" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Arvostelu_Pelaaja" Association="Self.FK_Arvostelu_Pelaaja">
+            <End Role="Pelaaja" EntitySet="Pelaaja" />
+            <End Role="Arvostelu" EntitySet="Arvostelu" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Kierros_Golfkentta" Association="Self.FK_Kierros_Golfkentta">
+            <End Role="Golfkentta" EntitySet="Golfkentta" />
+            <End Role="Kierros" EntitySet="Kierros" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Kilpailu_Golfkentta" Association="Self.FK_Kilpailu_Golfkentta">
+            <End Role="Golfkentta" EntitySet="Golfkentta" />
+            <End Role="Kilpailu" EntitySet="Kilpailu" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Reika_Golfkentta" Association="Self.FK_Reika_Golfkentta">
+            <End Role="Golfkentta" EntitySet="Golfkentta" />
+            <End Role="Reika" EntitySet="Reika" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Joukkue_Kilpailu" Association="Self.FK_Joukkue_Kilpailu">
+            <End Role="Kilpailu" EntitySet="Kilpailu" />
+            <End Role="Joukkue" EntitySet="Joukkue" />
+          </AssociationSet>
+          <AssociationSet Name="FK_JoukkueenPelaaja_Joukkue" Association="Self.FK_JoukkueenPelaaja_Joukkue">
+            <End Role="Joukkue" EntitySet="Joukkue" />
+            <End Role="JoukkueenPelaaja" EntitySet="JoukkueenPelaaja" />
+          </AssociationSet>
+          <AssociationSet Name="FK_ScrambleTulos_Joukkue" Association="Self.FK_ScrambleTulos_Joukkue">
+            <End Role="Joukkue" EntitySet="Joukkue" />
+            <End Role="ScrambleTulos" EntitySet="ScrambleTulos" />
+          </AssociationSet>
+          <AssociationSet Name="FK_JoukkueenPelaaja_Pelaaja" Association="Self.FK_JoukkueenPelaaja_Pelaaja">
+            <End Role="Pelaaja" EntitySet="Pelaaja" />
+            <End Role="JoukkueenPelaaja" EntitySet="JoukkueenPelaaja" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Kierros_Pelaaja" Association="Self.FK_Kierros_Pelaaja">
+            <End Role="Pelaaja" EntitySet="Pelaaja" />
+            <End Role="Kierros" EntitySet="Kierros" />
+          </AssociationSet>
+          <AssociationSet Name="FK_KierrosTulos_Kierros" Association="Self.FK_KierrosTulos_Kierros">
+            <End Role="Kierros" EntitySet="Kierros" />
+            <End Role="KierrosTulos" EntitySet="KierrosTulos" />
+          </AssociationSet>
+          <AssociationSet Name="FK_KierrosTulos_Reika" Association="Self.FK_KierrosTulos_Reika">
+            <End Role="Reika" EntitySet="Reika" />
+            <End Role="KierrosTulos" EntitySet="KierrosTulos" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Kilpailu_Pelimuoto" Association="Self.FK_Kilpailu_Pelimuoto">
+            <End Role="Pelimuoto" EntitySet="Pelimuoto" />
+            <End Role="Kilpailu" EntitySet="Kilpailu" />
+          </AssociationSet>
+          <AssociationSet Name="FK_KilpailunOsallistuja_Kilpailu" Association="Self.FK_KilpailunOsallistuja_Kilpailu">
+            <End Role="Kilpailu" EntitySet="Kilpailu" />
+            <End Role="KilpailunOsallistuja" EntitySet="KilpailunOsallistuja" />
+          </AssociationSet>
+          <AssociationSet Name="FK_KilpailuTulos_Kilpailu" Association="Self.FK_KilpailuTulos_Kilpailu">
+            <End Role="Kilpailu" EntitySet="Kilpailu" />
+            <End Role="KilpailuTulos" EntitySet="KilpailuTulos" />
+          </AssociationSet>
+          <AssociationSet Name="FK_MatchPlayTulos_Kilpailu" Association="Self.FK_MatchPlayTulos_Kilpailu">
+            <End Role="Kilpailu" EntitySet="Kilpailu" />
+            <End Role="MatchPlayTulos" EntitySet="MatchPlayTulos" />
+          </AssociationSet>
+          <AssociationSet Name="FK_ScrambleTulos_Kilpailu" Association="Self.FK_ScrambleTulos_Kilpailu">
+            <End Role="Kilpailu" EntitySet="Kilpailu" />
+            <End Role="ScrambleTulos" EntitySet="ScrambleTulos" />
+          </AssociationSet>
+          <AssociationSet Name="FK_KilpailunOsallistuja_Pelaaja" Association="Self.FK_KilpailunOsallistuja_Pelaaja">
+            <End Role="Pelaaja" EntitySet="Pelaaja" />
+            <End Role="KilpailunOsallistuja" EntitySet="KilpailunOsallistuja" />
+          </AssociationSet>
+          <AssociationSet Name="FK_KilpailuTulos_Pelaaja" Association="Self.FK_KilpailuTulos_Pelaaja">
+            <End Role="Pelaaja" EntitySet="Pelaaja" />
+            <End Role="KilpailuTulos" EntitySet="KilpailuTulos" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Login_Pelaaja" Association="Self.FK_Login_Pelaaja">
+            <End Role="Pelaaja" EntitySet="Pelaaja" />
+            <End Role="Login" EntitySet="Login" />
+          </AssociationSet>
+          <AssociationSet Name="FK_MatchPlayTulos_Pelaaja1" Association="Self.FK_MatchPlayTulos_Pelaaja1">
+            <End Role="Pelaaja" EntitySet="Pelaaja" />
+            <End Role="MatchPlayTulos" EntitySet="MatchPlayTulos" />
+          </AssociationSet>
+          <AssociationSet Name="FK_MatchPlayTulos_Pelaaja2" Association="Self.FK_MatchPlayTulos_Pelaaja2">
+            <End Role="Pelaaja" EntitySet="Pelaaja" />
+            <End Role="MatchPlayTulos" EntitySet="MatchPlayTulos" />
+          </AssociationSet>
+          <EntitySet Name="KierrosOsallistujat" EntityType="GolfTulosModel.KierrosOsallistujat" />
+          <AssociationSet Name="FK__KierrosOs__Kierr__0A9D95DB" Association="GolfTulosModel.FK__KierrosOs__Kierr__0A9D95DB">
+            <End Role="Kierros" EntitySet="Kierros" />
+            <End Role="KierrosOsallistujat" EntitySet="KierrosOsallistujat" />
+          </AssociationSet>
+          <AssociationSet Name="FK__KierrosOs__Pelaa__0B91BA14" Association="GolfTulosModel.FK__KierrosOs__Pelaa__0B91BA14">
+            <End Role="Pelaaja" EntitySet="Pelaaja" />
+            <End Role="KierrosOsallistujat" EntitySet="KierrosOsallistujat" />
+          </AssociationSet>
+          <EntitySet Name="NormaaliTulos" EntityType="GolfTulosModel.NormaaliTulos" />
+          <AssociationSet Name="FK_NormaaliTulos_Kilpailu" Association="GolfTulosModel.FK_NormaaliTulos_Kilpailu">
+            <End Role="Kilpailu" EntitySet="Kilpailu" />
+            <End Role="NormaaliTulos" EntitySet="NormaaliTulos" />
+          </AssociationSet>
+          <AssociationSet Name="FK_NormaaliTulos_Pelaaja" Association="GolfTulosModel.FK_NormaaliTulos_Pelaaja">
+            <End Role="Pelaaja" EntitySet="Pelaaja" />
+            <End Role="NormaaliTulos" EntitySet="NormaaliTulos" />
+          </AssociationSet>
+          <AssociationSet Name="FK_NormaaliTulos_Reika" Association="GolfTulosModel.FK_NormaaliTulos_Reika">
+            <End Role="Reika" EntitySet="Reika" />
+            <End Role="NormaaliTulos" EntitySet="NormaaliTulos" />
+          </AssociationSet>
+          <AssociationSet Name="FK_ScrambleTulos_Reika" Association="GolfTulosModel.FK_ScrambleTulos_Reika">
+            <End Role="Reika" EntitySet="Reika" />
+            <End Role="ScrambleTulos" EntitySet="ScrambleTulos" />
+          </AssociationSet>
+          <AssociationSet Name="FK__MatchPlay__Reika__2739D489" Association="GolfTulosModel.FK__MatchPlay__Reika__2739D489">
+            <End Role="Reika" EntitySet="Reika" />
+            <End Role="MatchPlayTulos" EntitySet="MatchPlayTulos" />
+          </AssociationSet>
+          <AssociationSet Name="FK__MatchPlay__Voitt__2645B050" Association="GolfTulosModel.FK__MatchPlay__Voitt__2645B050">
+            <End Role="Pelaaja" EntitySet="Pelaaja" />
+            <End Role="MatchPlayTulos" EntitySet="MatchPlayTulos" />
+          </AssociationSet>
+          <EntitySet Name="PistebogeyReikaTulos" EntityType="GolfTulosModel.PistebogeyReikaTulos" />
+          <AssociationSet Name="FK_PistebogeyReikaTulos_Kilpailu" Association="GolfTulosModel.FK_PistebogeyReikaTulos_Kilpailu">
+            <End Role="Kilpailu" EntitySet="Kilpailu" />
+            <End Role="PistebogeyReikaTulos" EntitySet="PistebogeyReikaTulos" />
+          </AssociationSet>
+          <AssociationSet Name="FK_PistebogeyReikaTulos_Pelaaja" Association="GolfTulosModel.FK_PistebogeyReikaTulos_Pelaaja">
+            <End Role="Pelaaja" EntitySet="Pelaaja" />
+            <End Role="PistebogeyReikaTulos" EntitySet="PistebogeyReikaTulos" />
+          </AssociationSet>
+          <AssociationSet Name="FK_PistebogeyReikaTulos_Reika" Association="GolfTulosModel.FK_PistebogeyReikaTulos_Reika">
+            <End Role="Reika" EntitySet="Reika" />
+            <End Role="PistebogeyReikaTulos" EntitySet="PistebogeyReikaTulos" />
+          </AssociationSet>
+        </EntityContainer>
+        <EntityType Name="KierrosOsallistujat">
+          <Key>
+            <PropertyRef Name="KierrosOsallistujatID" />
+          </Key>
+          <Property Name="KierrosOsallistujatID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="KierrosID" Type="Int32" Nullable="false" />
+          <Property Name="PelaajaID" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="Kierros" Relationship="GolfTulosModel.FK__KierrosOs__Kierr__0A9D95DB" FromRole="KierrosOsallistujat" ToRole="Kierros" />
+          <NavigationProperty Name="Pelaaja" Relationship="GolfTulosModel.FK__KierrosOs__Pelaa__0B91BA14" FromRole="KierrosOsallistujat" ToRole="Pelaaja" />
+        </EntityType>
+        <Association Name="FK__KierrosOs__Kierr__0A9D95DB">
+          <End Type="GolfTulosModel.Kierros" Role="Kierros" Multiplicity="1" />
+          <End Type="GolfTulosModel.KierrosOsallistujat" Role="KierrosOsallistujat" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Kierros">
+              <PropertyRef Name="KierrosID" />
+            </Principal>
+            <Dependent Role="KierrosOsallistujat">
+              <PropertyRef Name="KierrosID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__KierrosOs__Pelaa__0B91BA14">
+          <End Type="GolfTulosModel.Pelaaja" Role="Pelaaja" Multiplicity="1" />
+          <End Type="GolfTulosModel.KierrosOsallistujat" Role="KierrosOsallistujat" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Pelaaja">
+              <PropertyRef Name="PelaajaID" />
+            </Principal>
+            <Dependent Role="KierrosOsallistujat">
+              <PropertyRef Name="PelaajaID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="NormaaliTulos">
+          <Key>
+            <PropertyRef Name="TulosID" />
+          </Key>
+          <Property Name="TulosID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="KilpailuID" Type="Int32" Nullable="false" />
+          <Property Name="PelaajaID" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="Kilpailu" Relationship="GolfTulosModel.FK_NormaaliTulos_Kilpailu" FromRole="NormaaliTulos" ToRole="Kilpailu" />
+          <NavigationProperty Name="Pelaaja" Relationship="GolfTulosModel.FK_NormaaliTulos_Pelaaja" FromRole="NormaaliTulos" ToRole="Pelaaja" />
+          <Property Name="ReikaID" Type="Int32" Nullable="false" />
+          <Property Name="Lyonnit" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="Reika" Relationship="GolfTulosModel.FK_NormaaliTulos_Reika" FromRole="NormaaliTulos" ToRole="Reika" />
+        </EntityType>
+        <Association Name="FK_NormaaliTulos_Kilpailu">
+          <End Type="GolfTulosModel.Kilpailu" Role="Kilpailu" Multiplicity="1" />
+          <End Type="GolfTulosModel.NormaaliTulos" Role="NormaaliTulos" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Kilpailu">
+              <PropertyRef Name="KilpailuID" />
+            </Principal>
+            <Dependent Role="NormaaliTulos">
+              <PropertyRef Name="KilpailuID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_NormaaliTulos_Pelaaja">
+          <End Type="GolfTulosModel.Pelaaja" Role="Pelaaja" Multiplicity="1" />
+          <End Type="GolfTulosModel.NormaaliTulos" Role="NormaaliTulos" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Pelaaja">
+              <PropertyRef Name="PelaajaID" />
+            </Principal>
+            <Dependent Role="NormaaliTulos">
+              <PropertyRef Name="PelaajaID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_NormaaliTulos_Reika">
+          <End Type="GolfTulosModel.Reika" Role="Reika" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Type="GolfTulosModel.NormaaliTulos" Role="NormaaliTulos" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Reika">
+              <PropertyRef Name="ReikaID" />
+            </Principal>
+            <Dependent Role="NormaaliTulos">
+              <PropertyRef Name="ReikaID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_ScrambleTulos_Reika">
+          <End Type="GolfTulosModel.Reika" Role="Reika" Multiplicity="0..1" />
+          <End Type="GolfTulosModel.ScrambleTulos" Role="ScrambleTulos" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Reika">
+              <PropertyRef Name="ReikaID" />
+            </Principal>
+            <Dependent Role="ScrambleTulos">
+              <PropertyRef Name="ReikaID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__MatchPlay__Reika__2739D489">
+          <End Type="GolfTulosModel.Reika" Role="Reika" Multiplicity="1" />
+          <End Type="GolfTulosModel.MatchPlayTulos" Role="MatchPlayTulos" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Reika">
+              <PropertyRef Name="ReikaID" />
+            </Principal>
+            <Dependent Role="MatchPlayTulos">
+              <PropertyRef Name="ReikaID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__MatchPlay__Voitt__2645B050">
+          <End Type="GolfTulosModel.Pelaaja" Role="Pelaaja" Multiplicity="0..1" />
+          <End Type="GolfTulosModel.MatchPlayTulos" Role="MatchPlayTulos" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Pelaaja">
+              <PropertyRef Name="PelaajaID" />
+            </Principal>
+            <Dependent Role="MatchPlayTulos">
+              <PropertyRef Name="VoittajaPelaajaID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="PistebogeyReikaTulos">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="KilpailuID" Type="Int32" Nullable="false" />
+          <Property Name="PelaajaID" Type="Int32" Nullable="false" />
+          <Property Name="ReikaID" Type="Int32" Nullable="false" />
+          <Property Name="Pisteet" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="Kilpailu" Relationship="GolfTulosModel.FK_PistebogeyReikaTulos_Kilpailu" FromRole="PistebogeyReikaTulos" ToRole="Kilpailu" />
+          <NavigationProperty Name="Pelaaja" Relationship="GolfTulosModel.FK_PistebogeyReikaTulos_Pelaaja" FromRole="PistebogeyReikaTulos" ToRole="Pelaaja" />
+          <NavigationProperty Name="Reika" Relationship="GolfTulosModel.FK_PistebogeyReikaTulos_Reika" FromRole="PistebogeyReikaTulos" ToRole="Reika" />
+        </EntityType>
+        <Association Name="FK_PistebogeyReikaTulos_Kilpailu">
+          <End Type="GolfTulosModel.Kilpailu" Role="Kilpailu" Multiplicity="1" />
+          <End Type="GolfTulosModel.PistebogeyReikaTulos" Role="PistebogeyReikaTulos" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Kilpailu">
+              <PropertyRef Name="KilpailuID" />
+            </Principal>
+            <Dependent Role="PistebogeyReikaTulos">
+              <PropertyRef Name="KilpailuID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_PistebogeyReikaTulos_Pelaaja">
+          <End Type="GolfTulosModel.Pelaaja" Role="Pelaaja" Multiplicity="1" />
+          <End Type="GolfTulosModel.PistebogeyReikaTulos" Role="PistebogeyReikaTulos" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Pelaaja">
+              <PropertyRef Name="PelaajaID" />
+            </Principal>
+            <Dependent Role="PistebogeyReikaTulos">
+              <PropertyRef Name="PelaajaID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_PistebogeyReikaTulos_Reika">
+          <End Type="GolfTulosModel.Reika" Role="Reika" Multiplicity="1" />
+          <End Type="GolfTulosModel.PistebogeyReikaTulos" Role="PistebogeyReikaTulos" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Reika">
+              <PropertyRef Name="ReikaID" />
+            </Principal>
+            <Dependent Role="PistebogeyReikaTulos">
+              <PropertyRef Name="ReikaID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="GolfTulosModelStoreContainer" CdmEntityContainer="GolfTulosEntities">
+          <EntitySetMapping Name="Arvostelu">
+            <EntityTypeMapping TypeName="GolfTulosModel.Arvostelu">
+              <MappingFragment StoreEntitySet="Arvostelu">
+                <ScalarProperty Name="ArvosteluID" ColumnName="ArvosteluID" />
+                <ScalarProperty Name="PelaajaID" ColumnName="PelaajaID" />
+                <ScalarProperty Name="GolfkenttaID" ColumnName="GolfkenttaID" />
+                <ScalarProperty Name="Arvosana" ColumnName="Arvosana" />
+                <ScalarProperty Name="Kommentti" ColumnName="Kommentti" />
+                <ScalarProperty Name="Arvostelupaivamaara" ColumnName="Arvostelupaivamaara" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Golfkentta">
+            <EntityTypeMapping TypeName="GolfTulosModel.Golfkentta">
+              <MappingFragment StoreEntitySet="Golfkentta">
+                <ScalarProperty Name="LisaysPvm" ColumnName="LisaysPvm" />
+                <ScalarProperty Name="GoogleMapsUrl" ColumnName="GoogleMapsUrl" />
+                <ScalarProperty Name="GolfkenttaID" ColumnName="GolfkenttaID" />
+                <ScalarProperty Name="Nimi" ColumnName="Nimi" />
+                <ScalarProperty Name="Sijainti" ColumnName="Sijainti" />
+                <ScalarProperty Name="Kuvaus" ColumnName="Kuvaus" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Joukkue">
+            <EntityTypeMapping TypeName="GolfTulosModel.Joukkue">
+              <MappingFragment StoreEntitySet="Joukkue">
+                <ScalarProperty Name="JoukkueID" ColumnName="JoukkueID" />
+                <ScalarProperty Name="Nimi" ColumnName="Nimi" />
+                <ScalarProperty Name="KilpailuID" ColumnName="KilpailuID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="JoukkueenPelaaja">
+            <EntityTypeMapping TypeName="GolfTulosModel.JoukkueenPelaaja">
+              <MappingFragment StoreEntitySet="JoukkueenPelaaja">
+                <ScalarProperty Name="JoukkueenPelaajaID" ColumnName="JoukkueenPelaajaID" />
+                <ScalarProperty Name="JoukkueID" ColumnName="JoukkueID" />
+                <ScalarProperty Name="PelaajaID" ColumnName="PelaajaID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Kierros">
+            <EntityTypeMapping TypeName="GolfTulosModel.Kierros">
+              <MappingFragment StoreEntitySet="Kierros">
+                <ScalarProperty Name="KierrosID" ColumnName="KierrosID" />
+                <ScalarProperty Name="PelaajaID" ColumnName="PelaajaID" />
+                <ScalarProperty Name="GolfkenttaID" ColumnName="GolfkenttaID" />
+                <ScalarProperty Name="Pelipaivamaara" ColumnName="Pelipaivamaara" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="KierrosTulos">
+            <EntityTypeMapping TypeName="GolfTulosModel.KierrosTulos">
+              <MappingFragment StoreEntitySet="KierrosTulos">
+                <ScalarProperty Name="KierrosTulosID" ColumnName="KierrosTulosID" />
+                <ScalarProperty Name="KierrosID" ColumnName="KierrosID" />
+                <ScalarProperty Name="ReikaID" ColumnName="ReikaID" />
+                <ScalarProperty Name="Lyonnit" ColumnName="Lyonnit" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Kilpailu">
+            <EntityTypeMapping TypeName="GolfTulosModel.Kilpailu">
+              <MappingFragment StoreEntitySet="Kilpailu">
+                <ScalarProperty Name="KilpailuID" ColumnName="KilpailuID" />
+                <ScalarProperty Name="Nimi" ColumnName="Nimi" />
+                <ScalarProperty Name="GolfkenttaID" ColumnName="GolfkenttaID" />
+                <ScalarProperty Name="PelimuotoID" ColumnName="PelimuotoID" />
+                <ScalarProperty Name="Alkupaivamaara" ColumnName="Alkupaivamaara" />
+                <ScalarProperty Name="Loppupaivamaara" ColumnName="Loppupaivamaara" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="KilpailunOsallistuja">
+            <EntityTypeMapping TypeName="GolfTulosModel.KilpailunOsallistuja">
+              <MappingFragment StoreEntitySet="KilpailunOsallistuja">
+                <ScalarProperty Name="OsallistujaID" ColumnName="OsallistujaID" />
+                <ScalarProperty Name="KilpailuID" ColumnName="KilpailuID" />
+                <ScalarProperty Name="PelaajaID" ColumnName="PelaajaID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="KilpailuTulos">
+            <EntityTypeMapping TypeName="GolfTulosModel.KilpailuTulos">
+              <MappingFragment StoreEntitySet="KilpailuTulos">
+                <ScalarProperty Name="TulosID" ColumnName="TulosID" />
+                <ScalarProperty Name="KilpailuID" ColumnName="KilpailuID" />
+                <ScalarProperty Name="PelaajaID" ColumnName="PelaajaID" />
+                <ScalarProperty Name="Pisteet" ColumnName="Pisteet" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Login">
+            <EntityTypeMapping TypeName="GolfTulosModel.Login">
+              <MappingFragment StoreEntitySet="Login">
+                <ScalarProperty Name="LoginID" ColumnName="LoginID" />
+                <ScalarProperty Name="PelaajaID" ColumnName="PelaajaID" />
+                <ScalarProperty Name="Kayttajatunnus" ColumnName="Kayttajatunnus" />
+                <ScalarProperty Name="SalasanaHash" ColumnName="SalasanaHash" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="MatchPlayTulos">
+            <EntityTypeMapping TypeName="GolfTulosModel.MatchPlayTulos">
+              <MappingFragment StoreEntitySet="MatchPlayTulos">
+                <ScalarProperty Name="VoittajaPelaajaID" ColumnName="VoittajaPelaajaID" />
+                <ScalarProperty Name="ReikaID" ColumnName="ReikaID" />
+                <ScalarProperty Name="TulosID" ColumnName="TulosID" />
+                <ScalarProperty Name="KilpailuID" ColumnName="KilpailuID" />
+                <ScalarProperty Name="Pelaaja1ID" ColumnName="Pelaaja1ID" />
+                <ScalarProperty Name="Pelaaja2ID" ColumnName="Pelaaja2ID" />
+                </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Pelaaja">
+            <EntityTypeMapping TypeName="GolfTulosModel.Pelaaja">
+              <MappingFragment StoreEntitySet="Pelaaja">
+                <ScalarProperty Name="PelaajaID" ColumnName="PelaajaID" />
+                <ScalarProperty Name="Etunimi" ColumnName="Etunimi" />
+                <ScalarProperty Name="Sukunimi" ColumnName="Sukunimi" />
+                <ScalarProperty Name="Syntymaaika" ColumnName="Syntymaaika" />
+                <ScalarProperty Name="Tasoitus" ColumnName="Tasoitus" />
+                <ScalarProperty Name="Sahkoposti" ColumnName="Sahkoposti" />
+                <ScalarProperty Name="Puhelin" ColumnName="Puhelin" />
+                <ScalarProperty Name="Osoite" ColumnName="Osoite" />
+                <ScalarProperty Name="Postinumero" ColumnName="Postinumero" />
+                <ScalarProperty Name="Kaupunki" ColumnName="Kaupunki" />
+                <ScalarProperty Name="Maa" ColumnName="Maa" />
+                <ScalarProperty Name="Jasenkentta" ColumnName="Jasenkentta" />
+                <ScalarProperty Name="Kuva" ColumnName="Kuva" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Pelimuoto">
+            <EntityTypeMapping TypeName="GolfTulosModel.Pelimuoto">
+              <MappingFragment StoreEntitySet="Pelimuoto">
+                <ScalarProperty Name="PelimuotoID" ColumnName="PelimuotoID" />
+                <ScalarProperty Name="Nimi" ColumnName="Nimi" />
+                <ScalarProperty Name="Kuvaus" ColumnName="Kuvaus" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Reika">
+            <EntityTypeMapping TypeName="GolfTulosModel.Reika">
+              <MappingFragment StoreEntitySet="Reika">
+                <ScalarProperty Name="Pituus" ColumnName="Pituus" />
+                <ScalarProperty Name="ReikaID" ColumnName="ReikaID" />
+                <ScalarProperty Name="GolfkenttaID" ColumnName="GolfkenttaID" />
+                <ScalarProperty Name="ReikaNumero" ColumnName="ReikaNumero" />
+                <ScalarProperty Name="Par" ColumnName="Par" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="ScrambleTulos">
+            <EntityTypeMapping TypeName="GolfTulosModel.ScrambleTulos">
+              <MappingFragment StoreEntitySet="ScrambleTulos">
+                <ScalarProperty Name="ReikaID" ColumnName="ReikaID" />
+                <ScalarProperty Name="Lyonnit" ColumnName="Lyonnit" />
+                <ScalarProperty Name="TulosID" ColumnName="TulosID" />
+                <ScalarProperty Name="KilpailuID" ColumnName="KilpailuID" />
+                <ScalarProperty Name="JoukkueID" ColumnName="JoukkueID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="KierrosOsallistujat">
+            <EntityTypeMapping TypeName="GolfTulosModel.KierrosOsallistujat">
+              <MappingFragment StoreEntitySet="KierrosOsallistujat">
+                <ScalarProperty Name="PelaajaID" ColumnName="PelaajaID" />
+                <ScalarProperty Name="KierrosID" ColumnName="KierrosID" />
+                <ScalarProperty Name="KierrosOsallistujatID" ColumnName="KierrosOsallistujatID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="NormaaliTulos">
+            <EntityTypeMapping TypeName="GolfTulosModel.NormaaliTulos">
+              <MappingFragment StoreEntitySet="NormaaliTulos">
+                <ScalarProperty Name="Lyonnit" ColumnName="Lyonnit" />
+                <ScalarProperty Name="ReikaID" ColumnName="ReikaID" />
+                <ScalarProperty Name="PelaajaID" ColumnName="PelaajaID" />
+                <ScalarProperty Name="KilpailuID" ColumnName="KilpailuID" />
+                <ScalarProperty Name="TulosID" ColumnName="TulosID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PistebogeyReikaTulos">
+            <EntityTypeMapping TypeName="GolfTulosModel.PistebogeyReikaTulos">
+              <MappingFragment StoreEntitySet="PistebogeyReikaTulos">
+                <ScalarProperty Name="Pisteet" ColumnName="Pisteet" />
+                <ScalarProperty Name="ReikaID" ColumnName="ReikaID" />
+                <ScalarProperty Name="PelaajaID" ColumnName="PelaajaID" />
+                <ScalarProperty Name="KilpailuID" ColumnName="KilpailuID" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="false" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="None" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>

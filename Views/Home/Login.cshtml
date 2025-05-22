@@ -1,0 +1,74 @@
+﻿@model GolfProjekti.Models.Login
+
+@{
+    
+    ViewBag.Title = "Login";
+}
+
+@* Kontaineri koko kirjautumissivulle *@
+<div class="login-container">
+   
+    <h2>Login</h2>
+
+    @* Aloitetaan lomake, joka lähettää tiedot "Authorize"-metodiin "Home"-kontrollerissa POST-muodossa *@
+    @using (Html.BeginForm("Authorize", "Home", FormMethod.Post))
+    {
+        @* CSRF-suojaus *@
+        @Html.AntiForgeryToken()
+
+        @* Piilotettu kenttä mahdolliselle paluu-URL:lle *@
+        @Html.Hidden("returnUrl", ViewBag.ReturnUrl as string)
+
+        <div class="form-horizontal">
+            <hr />
+
+            @* Yleisvalidointivirheet näkyviin *@
+            @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+            @* Piilotettu LoginID (esim. muokkaustilanteita varten, jos käytetään uudelleenkäytettävää näkymää) *@
+            @Html.HiddenFor(model => model.LoginID)
+
+            @* Käyttäjätunnus-kenttä *@
+            <div class="form-group">
+                @Html.LabelFor(model => model.Kayttajatunnus)  @* Kentän nimi *@
+                <div class="col-md-10">
+                    @Html.EditorFor(model => model.Kayttajatunnus, new { htmlAttributes = new { @class = "form-control" } }) @* Syöttökenttä *@
+                    @Html.ValidationMessageFor(model => model.Kayttajatunnus, "", new { @class = "text-danger" }) @* Mahdollinen virheilmoitus *@
+                </div>
+            </div>
+
+            @* Salasana-kenttä *@
+            <div class="form-group">
+                Salasana @* Ei käytetä LabelFor tässä, vaan suora teksti *@
+                <div class="col-md-10">
+                    @Html.EditorFor(model => model.SalasanaHash, new { htmlAttributes = new { @class = "form-control" } })
+                    @Html.ValidationMessageFor(model => model.SalasanaHash, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+            @* Mahdollinen kirjautumisvirheilmoitus (esim. väärä käyttäjätunnus/salasana) *@
+            <div class="form-group">
+                @Html.DisplayFor(model => model.LoginErrorMessage, new { htmlAttributes = new { @class = "text-bg-danger" } })
+            </div>
+
+            @* Kirjaudu-painike ja linkki etusivulle *@
+        <div class="button-container">
+            <input type="submit" value="Log in" class="btn login-button mr-2" />
+            @if (TempData["TakaisinUrl"] != null)
+            {
+                <a href="@TempData["TakaisinUrl"]" class="btn btn-danger">Takaisin</a>
+            }
+            else
+            {
+                @Html.ActionLink("Takaisin", "Index", "Home", new { area = "" }, new { @class = "btn btn-warning" })
+            }
+            </div>
+
+            <br />
+
+            @* Rekisteröitymislinkki *@
+            @Html.ActionLink("Register", "Register", "Home", new { area = "" }, new { @class = "btn btn-primary-register" })
+        </div>
+    }
+</div>
+
