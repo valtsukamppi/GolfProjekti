@@ -1774,3 +1774,12 @@ footer {
     font-size: 1rem;
     margin-bottom: 1rem;
 }
+.table-header-link {
+    color: inherit; /* Perii värin vanhemmaltaan (th-elementiltä) */
+    text-decoration: none; /* Poistaa alleviivauksen */
+}
+
+    .table-header-link:hover {
+        color: inherit; /* Säilyttää värin hoverilla */
+        text-decoration: underline; /* Lisää alleviivauksen hoverilla, jos halutaan interaktiivisuutta */
+    }

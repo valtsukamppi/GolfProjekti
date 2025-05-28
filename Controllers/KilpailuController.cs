@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Data;
 using System.Data.Entity;
+using System.Data.SqlClient;
 using System.Linq;
 using System.Net;
 using System.Web;
@@ -16,7 +17,7 @@ namespace GolfProjekti.Controllers
         private GolfTulosEntities db = new GolfTulosEntities();
 
         // GET: Kilpailu
-        public ActionResult Index(string tila, int? golfkenttaId, int? pelimuotoId, int sivu = 1)
+        public ActionResult Index(string tila, int? golfkenttaId, int? pelimuotoId, string sortOrder = "asc", int sivu = 1)
         {
             // Määritellään kilpailujen määrä per sivu.
             int kilpailujaPerSivu = 10;
@@ -54,9 +55,13 @@ namespace GolfProjekti.Controllers
 
             // Lasketaan suodatettujen kilpailujen kokonaismäärä.
             var kilpailutYhteensa = kilpailutQuery.Count();
+
+            kilpailutQuery = (sortOrder == "desc")
+                ? kilpailutQuery.OrderByDescending(k => k.Alkupaivamaara)
+                : kilpailutQuery.OrderBy(k => k.Alkupaivamaara);
+
             // Haetaan kilpailut sivutettuna ja järjestettynä alkamispäivän mukaan.
-            var kilpailut = kilpailutQuery
-            .OrderBy(k => k.Alkupaivamaara)
+            var kilpailut = kilpailutQuery           
             .Skip((sivu - 1) * kilpailujaPerSivu)
             .Take(kilpailujaPerSivu)
             .ToList();
@@ -70,6 +75,8 @@ namespace GolfProjekti.Controllers
             ViewBag.ValittuGolfkenttaId = golfkenttaId;      // Asetetaan valittu golfkenttä, jotta se säilyy näkymässä.
             ViewBag.Pelimuodot = new SelectList(db.Pelimuoto.ToList(), "PelimuotoID", "Nimi", pelimuotoId);
             ViewBag.ValittuPelimuotoId = pelimuotoId;      // Asetetaan valittu pelimuoto, jotta se säilyy näkymässä.
+            ViewBag.SortOrder = sortOrder;
+            ViewBag.CurrentTila = tila;
 
             // Jos pelaaja on kirjautunut sisään, haetaan hänen liittymänsä kilpailut.
             if (Session["PelaajaID"] != null)

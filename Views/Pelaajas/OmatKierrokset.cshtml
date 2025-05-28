@@ -51,10 +51,24 @@
     <table class="table kentta-arvostelu-taulukko">
         <thead class="kentta-taulukko-otsikko">
             <tr>
-                <th>Pelipaivamaara</th>
+                <th>
+                    @Html.ActionLink("Pelipaivamaara", "OmatKierrokset", new
+                   {
+                       sortOrder = ViewBag.SortOrder == "date_asc" ? "date_desc" : "date_asc",
+                       golfkenttaId = Model.ValittuGolfkenttaId,
+                       pelipaiva = Model.ValittuPelipaiva,
+                   }, new { @class = "table-header-link" }) @* Lisätty uusi luokka linkille. Näyttä samalta kuin muut *@
+                </th>
                 <th>Golfkenttä</th>
                 <th>Pelaaja</th>
-                <th>Yhteistulos</th>
+                <th>
+                    @Html.ActionLink("Yhteistulos", "OmatKierrokset", new
+                    {
+                        sortOrder = ViewBag.SortOrder == "total_asc" ? "total_desc" : "total_asc",
+                        golfkenttaId = Model.ValittuGolfkenttaId,
+                        pelipaiva = Model.ValittuPelipaiva
+                    }, new { @class = "table-header-link" })
+                </th>
                 <th></th>
 
             </tr>
@@ -64,7 +78,7 @@
             @foreach (var item in Model.Kierrokset)
             {
                 <tr>
-                    <td>@Html.DisplayFor(modelItem => item.Pelipaiva)</td>                    
+                    <td>@item.Pelipaiva.ToString("dd.MM.yyyy")</td>                    
                     <td>@Html.DisplayFor(modelItem => item.Golfkentta)</td>                   
                     <td>@Html.DisplayFor(modelItem => item.PelaajaNimi)</td>                   
                     <td>@Html.DisplayFor(modelItem => item.Yhteistulos)</td>
@@ -87,6 +101,7 @@
                 <li class="page-item">
                     <a class="page-link" href="@Url.Action("OmatKierrokset", new {
                     sivu = Model.NykyinenSivu - 1,
+                    sortOrder = ViewBag.SortOrder,
                     golfkenttaId = Model.ValittuGolfkenttaId,
                     pelipaiva = Model.ValittuPelipaiva?.ToString("yyyy-MM-dd")
                     })">Edellinen</a>
@@ -99,6 +114,7 @@
                 <li class="page-item @(i == Model.NykyinenSivu ? "active" : "")">
                     <a class="page-link" href="@Url.Action("OmatKierrokset", new {
                     sivu = i,
+                    sortOrder = ViewBag.SortOrder,
                     golfkenttaId = Model.ValittuGolfkenttaId,
                     pelipaiva = Model.ValittuPelipaiva?.ToString("yyyy-MM-dd")
                     })">@i</a>
@@ -111,6 +127,7 @@
                 <li class="page-item">
                     <a class="page-link" href="@Url.Action("OmatKierrokset", new {
                     sivu = Model.NykyinenSivu + 1,
+                    sortOrder = ViewBag.SortOrder,
                     golfkenttaId = Model.ValittuGolfkenttaId,
                     pelipaiva = Model.ValittuPelipaiva?.ToString("yyyy-MM-dd")
                     })">Seuraava</a>

@@ -99,7 +99,7 @@ namespace GolfProjekti.Controllers
         }
 
 
-        public ActionResult OmatKierrokset(int? golfkenttaId, DateTime? pelipaiva, int sivu = 1)
+        public ActionResult OmatKierrokset(int? golfkenttaId, DateTime? pelipaiva, string sortOrder = "date_asc", int sivu = 1)
         {
             // Määritetään sivukoko, eli kuinka monta kierrosta näytetään per sivu.
             int pageSize = 10;
@@ -129,8 +129,7 @@ namespace GolfProjekti.Controllers
             // Jos golfkenttä on valittu, suodatetaan kierrokset sen perusteella.
             if (golfkenttaId.HasValue)
             {
-                omatKierrokset = omatKierrokset.Where(k => k.GolfkenttaID == golfkenttaId.Value);
-                //Debug.WriteLine($"Suodatetaan golfkentällä: {golfkenttaId.Value}");
+                omatKierrokset = omatKierrokset.Where(k => k.GolfkenttaID == golfkenttaId.Value);              
             }
             // Jos pelipäivä on valittu, suodatetaan kierrokset sen perusteella.
             if (pelipaiva.HasValue)
@@ -141,6 +140,10 @@ namespace GolfProjekti.Controllers
                 omatKierrokset = omatKierrokset.Where(k => k.Pelipaivamaara >= paivaAlku && k.Pelipaivamaara < paivaLoppu);
                 //Debug.WriteLine($"Suodatetaan pelipäivällä: {pelipaiva.Value.Date}");
             }
+
+           // omatKierrokset = (sortOrder == "desc")
+               // ? omatKierrokset.OrderByDescending(k => k.Pelipaivamaara)
+                //: omatKierrokset.OrderBy(k => k.Pelipaivamaara);
 
             // Muutetaan tulokset sopivaan muotoon (KaikkiViewModel) ja lasketaan yhteistulos.
             var kaikkiTulokset = omatKierrokset
@@ -154,6 +157,23 @@ namespace GolfProjekti.Controllers
                         Yhteistulos = kierros.KierrosTulos.Sum(kt => kt.Lyonnit) // Lasketaan kierroksen kokonaistulos.
                     })
               .ToList();
+
+            switch (sortOrder)
+            {
+                case "total_desc":
+                    kaikkiTulokset = kaikkiTulokset.OrderByDescending(k => k.Yhteistulos).ToList();
+                    break;
+                case "total_asc":
+                    kaikkiTulokset = kaikkiTulokset.OrderBy(k => k.Yhteistulos).ToList();
+                    break;
+                case "date_desc":
+                    kaikkiTulokset = kaikkiTulokset.OrderByDescending(k => k.Pelipaiva).ToList();
+                    break;
+                case "date_asc":
+                default:
+                    kaikkiTulokset = kaikkiTulokset.OrderBy(k => k.Pelipaiva).ToList();
+                    break;
+            }
 
             // Lasketaan kokonaismäärä ja sivujen määrä.
             int totalItems = kaikkiTulokset.Count;
@@ -188,6 +208,7 @@ namespace GolfProjekti.Controllers
             // Lähetetään golfkentät ja pelipäivä näkymälle.
             ViewBag.Golfkentat = new SelectList(db.Golfkentta.ToList(), "GolfkenttaID", "Nimi");
             ViewBag.Pelipaiva = pelipaiva?.ToString("yyyy-MM-dd");
+            ViewBag.SortOrder = sortOrder;
 
             // Lähetetään kirjautumistila näkymälle.
             if (Session["Kayttajatunnus"] == null)

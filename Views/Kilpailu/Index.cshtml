@@ -36,15 +36,15 @@
                     @Html.DropDownList("pelimuotoId", (SelectList)ViewBag.Pelimuodot, "Kaikki", new { @class = "form-control" })
                 </div>
                 @* Piilotettu kenttä tilan säilyttämiseksi (jos tila on olemassa) *@
-                @if (!string.IsNullOrEmpty(Request.QueryString["tila"]))
+                @if (!string.IsNullOrEmpty(ViewBag.CurrentTila))
                 {
-                    <input type="hidden" name="tila" value="@Request.QueryString["tila"]" />
+                    <input type="hidden" name="tila" value="ViewBag.CurrentTila]" />
                 }
             </div>
             @* Lähetyspainike suodattimien käyttämiseksi *@
             <button type="submit" class="btn gt-btn-green">Hae</button>
             @* Linkki suodattimien tyhjentämiseksi *@
-            <a href="@Url.Action("Index", "Kilpailu", new { tila = Request.QueryString["tila"] })" class="btn gt-btn-secondary">Tyhjennä</a>
+            <a href="@Url.Action("Index", "Kilpailu", new { tila = ViewBag.CurrentTila })" class="btn gt-btn-secondary">Tyhjennä</a>
         }
     </div>
 </div>
@@ -72,7 +72,13 @@
                     Kilpailunimi
                 </th>
                 <th>
-                    @Html.DisplayNameFor(model => model.Alkupaivamaara)
+                    @Html.ActionLink("Alkupaivamaara", "Index", new
+               {
+                   sortOrder = ViewBag.SortOrder == "asc" ? "desc" : "asc",
+                   golfkenttaId = ViewBag.ValittuGolfkenttaId,
+                   pelimuotoId  = ViewBag.ValittuPelimuotoId,
+                   tila = ViewBag.CurrentTila
+               }, new { @class = "table-header-link" }) @* Lisätty uusi luokka linkille. Näyttä samalta kuin muut *@
                 </th>
                 <th>
                     @Html.DisplayNameFor(model => model.Loppupaivamaara)
@@ -267,7 +273,8 @@
                 <li class="page-item">
                     <a class="page-link" href="@Url.Action("Index", new {
                         sivu = ViewBag.NykyinenSivu - 1,
-                        tila = Request.QueryString["tila"],
+                        sortOrder = ViewBag.SortOrder,
+                        tila = ViewBag.CurrentTila,
                         golfkenttaId = ViewBag.ValittuGolfkenttaId,
                         pelimuotoId = ViewBag.ValittuPelimuotoId
                     })">Edellinen</a>
@@ -280,7 +287,8 @@
                 <li class="page-item @(i == ViewBag.NykyinenSivu ? "active" : "")">
                     <a class="page-link" href="@Url.Action("Index", new {
                         sivu = i,
-                        tila = Request.QueryString["tila"],
+                        sortOrder = ViewBag.SortOrder,
+                        tila = ViewBag.CurrentTila,
                         golfkenttaId = ViewBag.ValittuGolfkenttaId,
                         pelimuotoId = ViewBag.ValittuPelimuotoId
                     })">@i</a>
@@ -292,7 +300,8 @@
                 <li class="page-item">
                     <a class="page-link" href="@Url.Action("Index", new {
                         sivu = ViewBag.NykyinenSivu + 1,
-                        tila = Request.QueryString["tila"],
+                        sortOrder = ViewBag.SortOrder,
+                        tila = ViewBag.CurrentTila,
                         golfkenttaId = ViewBag.ValittuGolfkenttaId,
                         pelimuotoId = ViewBag.ValittuPelimuotoId
                     })">Seuraava</a>

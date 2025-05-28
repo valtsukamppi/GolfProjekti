@@ -17,7 +17,7 @@ namespace GolfProjekti.Controllers
         private GolfTulosEntities db = new GolfTulosEntities();
 
         // Hakee kaikkien pelaajien kierrokset ja niiden suodattamisen ja sivuttamisen.
-        public ActionResult Index(int? golfkenttaId, DateTime? pelipaiva, string pelaajaNimi, int sivu = 1)
+        public ActionResult Index(int? golfkenttaId, DateTime? pelipaiva, string pelaajaNimi, string sortOrder = "asc", int sivu = 1)
         {
             int pageSize = 10; // Määritetään sivukoko
 
@@ -48,6 +48,11 @@ namespace GolfProjekti.Controllers
                 string lower = pelaajaNimi.ToLower();
                 query = query.Where(k => (k.Pelaaja.Etunimi + " " + k.Pelaaja.Sukunimi).ToLower().Contains(lower));
             }
+
+            // Järjestetään pelipäivän mukaan
+            query = (sortOrder == "desc")
+                ? query.OrderByDescending(k => k.Pelipaivamaara)
+                : query.OrderBy(k => k.Pelipaivamaara);
 
             // Muunnetaan tulokset ViewModel-muotoon
             var kaikkiTulokset = query
@@ -89,9 +94,10 @@ namespace GolfProjekti.Controllers
                 };
 
             // Lähetetään tiedot näkymälle
-            ViewBag.Golfkentat = new SelectList(db.Golfkentta.ToList(), "GolfkenttaID", "Nimi");
+            ViewBag.Golfkentat = new SelectList(db.Golfkentta.ToList(), "GolfkenttaID", "Nimi", golfkenttaId);           
             ViewBag.Pelipaiva = pelipaiva?.ToString("yyyy-MM-dd"); // Muotoillaan päivämäärä näkymälle sopivaan muotoon
             ViewBag.PelaajaNimi = pelaajaNimi;
+            ViewBag.SortOrder = sortOrder;
 
             if (Session["Kayttajatunnus"] == null)
             {

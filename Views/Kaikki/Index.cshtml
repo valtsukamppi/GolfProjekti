@@ -1,6 +1,6 @@
 ﻿@model GolfProjekti.ViewModel.KierrosIndexViewModel
 @{ 
-    ViewBag.Title = "Kaikki kierrokset";
+    ViewBag.Title = "Kaikki kierrokset";    
 }
 <br />
 <h2 class="omattiedot-otsikko">Kaikki kierrokset</h2>
@@ -21,7 +21,7 @@
                 @* Golfkenttä-dropdown *@
                 <div class="gt-form-group gt-col-md-4">
                     @Html.Label("Golfkenttä", new { @class = "col-form-label" })
-                    @Html.DropDownList("golfkenttaId", ViewBag.Golfkentat as SelectList, "Kaikki kentät", new { @class = "form-control" })
+                    @Html.DropDownList("golfkenttaId", ViewBag.Golfkentat as SelectList, "Kaikki kentät", new { @class = "form-control", @selected = Model.ValittuGolfkenttaId })
                 </div>
                 @* Pelipäivä-valitsin *@
                 <div class="gt-form-group gt-col-md-4">
@@ -57,7 +57,15 @@
             <tr>
                 <th class="kentta-pelaaja-sarake">Pelaaja</th>
                 <th class="kentta-kommentti-sarake">Golfkenttä</th>
-                <th class="kentta-pelaaja-sarake">Pelipäivä</th>
+                <th class="kentta-pelaaja-sarake">
+                    @Html.ActionLink("Pelipäivä", "Index", new
+                    {
+                        sortOrder = ViewBag.SortOrder == "asc" ? "desc" : "asc",
+                        golfkenttaId = Model.ValittuGolfkenttaId, 
+                        pelipaiva = Model.ValittuPelipaiva, 
+                        pelaajaNimi = Model.PelaajaNimi 
+                    }, new { @class = "table-header-link" }) @* Lisätty uusi luokka linkille. Näyttä samalta kuin muut *@
+                </th>
                 <th class="kentta-pelaaja-sarake">Yhteistulos</th>
                 <th class="kentta-paivamaara-sarake">Lisätiedot</th>
             </tr>
@@ -96,6 +104,7 @@
             <li class="page-item">
                 <a class="page-link" href="@Url.Action("Index", new {
                     sivu = Model.NykyinenSivu - 1,
+                    sortOrder = ViewBag.SortOrder,
                     golfkenttaId = Model.ValittuGolfkenttaId,
                     pelipaiva = Model.ValittuPelipaiva?.ToString("yyyy-MM-dd"),
                     pelaajaNimi = Model.PelaajaNimi
@@ -109,6 +118,7 @@
             <li class="page-item @(i == Model.NykyinenSivu ? "active" : "")">
                 <a class="page-link" href="@Url.Action("Index", new {
                     sivu = i,
+                    sortOrder = ViewBag.SortOrder,
                     golfkenttaId = Model.ValittuGolfkenttaId,
                     pelipaiva = Model.ValittuPelipaiva?.ToString("yyyy-MM-dd"),
                     pelaajaNimi = Model.PelaajaNimi
@@ -122,6 +132,7 @@
             <li class="page-item">
                 <a class="page-link" href="@Url.Action("Index", new {
                     sivu = Model.NykyinenSivu + 1,
+                    sortOrder = ViewBag.SortOrder,
                     golfkenttaId = Model.ValittuGolfkenttaId,
                     pelipaiva = Model.ValittuPelipaiva?.ToString("yyyy-MM-dd"),
                     pelaajaNimi = Model.PelaajaNimi

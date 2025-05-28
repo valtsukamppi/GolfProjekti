@@ -180,6 +180,7 @@ namespace GolfProjekti.Controllers
             using (GolfTulosEntities db = new GolfTulosEntities())
             {
                 var LoggedUser = db.Login.SingleOrDefault(x => x.Kayttajatunnus == LoginModel.Kayttajatunnus);
+
                 if (LoggedUser == null || LoggedUser.SalasanaHash != LoginModel.SalasanaHash)
                 {
                     ViewBag.LoginMessage = "Login unsuccessful";
@@ -188,29 +189,38 @@ namespace GolfProjekti.Controllers
                     return View("Login", LoginModel);
                 }
 
-                // Kirjautuminen onnistui
+                // Kirjautuminen onnistui tallentaa sessioon käyttätunniksen ja pelaajaID
                 Session["Kayttajatunnus"] = LoggedUser.Kayttajatunnus;
                 Session["PelaajaID"] = LoggedUser.PelaajaID;
 
                 // Haetaan profiilikuva ja tallennetaan sessioon koko polku
                 var pelaaja = db.Pelaaja.FirstOrDefault(p => p.PelaajaID == LoggedUser.PelaajaID);
+
+                // Tarkistetaan, löytyikö pelaaja ja onko hänen Kuva-ominaisuutensa (profiilikuvan polku) olemassa ja ei tyhjä.
                 if (pelaaja != null && !string.IsNullOrEmpty(pelaaja.Kuva))
                 {
+                    // Jos pelaaja löytyy ja hänellä on kuva, muodostetaan täydellinen kuvapolku.
+                    // Kuvat sijaitsevat "Images/Pelaajat/" -kansiossa sovelluksen juurihakemistossa.
                     string kuvaPolku = "/Images/Pelaajat/" + pelaaja.Kuva;
                     Session["Profiilikuva"] = pelaaja.Kuva;
                     Session["ProfiilikuvaUrl"] = kuvaPolku;
                 }
                 else
                 {
+                    // Jos pelaajaa ei löydy tai hänellä ei ole kuvaa, asetetaan sessiomuuttujat nulliksi.
                     Session["Profiilikuva"] = null;
                     Session["ProfiilikuvaUrl"] = null;
                 }
+
                 if (pelaaja != null && pelaaja.Kuva != null)
                 {
+                    // Jos pelaaja löytyy ja hänellä on kuva (tässä tarkistetaan vain null, ei tyhjää merkkijonoa),
+                    // asetetaan "ProfiilikuvaUrl" sessioon.
                     Session["ProfiilikuvaUrl"] = pelaaja.Kuva; // Tämä on esim. "/Images/Pelaajat/youtube-7594973_1280.jpg"
                 }
                 else
                 {
+                    // Jos pelaajaa ei löydy tai hänellä ei ole kuvaa, asetetaan oletuskuvan polku sessioon.
                     Session["ProfiilikuvaUrl"] = "/Images/default_profile.png"; // Oletuskuva
                 }
 
