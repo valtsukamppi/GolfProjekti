@@ -32,7 +32,7 @@ GolfScore sivulla on kirjautuminen, rekisteröityminen ja uloskirjautuminen mahd
 
 # Toiminnot 
 
-Tietokanta	Entity Framework, Code First
+Tietokanta	Entity Framework
 
 Mallit	Pelaaja, Kierros, KierrosTulos, Golfkentta, Reika, Arvostelu, Kilpailu, NormaaliTulos, MatchPlayTulos, PistebogeyTulos, ScrambleTulos, Joukkue, MatchPlayJoukkue, KierrosOsallistujat 
 
